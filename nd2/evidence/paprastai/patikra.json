@@ -1,0 +1,29 @@
+{
+  "result": "passed",
+  "commands": [
+    "ND2.cmd mokytis",
+    "ND2.cmd cc",
+    "ND2.cmd testai",
+    "ND2.cmd viskas"
+  ],
+  "educationalExample": {
+    "cc": [
+      4,
+      4
+    ],
+    "cognitive": [
+      6,
+      3
+    ],
+    "booleanInputsVerified": 8
+  },
+  "unitTestsPerVersion": 124,
+  "legacyTestsPerVersion": 107,
+  "coverageScope": "three backend files plus loadJobs and fetchAllJobs",
+  "coveragePct": 100,
+  "slidesReviewed": 17,
+  "notesEverySlide": true,
+  "programBefore": "c9d328a08c4bdb3d41038ea140d777074767a981",
+  "programAfter": "fcc0a2c172bfc0f5ade980bcbe9397ca9aa6aa0c",
+  "productionFilesChanged": false
+}

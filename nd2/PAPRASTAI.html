@@ -1,0 +1,45 @@
+<!doctype html><html lang="lt"><meta charset="utf-8"><title>ND2 paprastai – pradėk nuo čia</title><style>body{font:20px/1.6 'Segoe UI',Arial;max-width:980px;padding:35px;margin:auto;color:#153746}h1{font-size:38px;line-height:1.2}h2{font-size:28px;margin-top:45px}pre{background:#143747;color:white;padding:22px;white-space:pre-wrap;font:18px/1.6 Consolas}table{border-collapse:collapse;width:100%}td,th{padding:10px;border:1px solid #bed3de;text-align:left}th{background:#e2f1f5}a{color:#006e96}details{margin-top:30px;background:#eff6f8;padding:20px}li{margin:12px 0}@media print{body{font-size:14px}pre{font-size:12px}}</style>
+<h1>ND2 paprastai: pirmiausia suprask vieną pavyzdį</h1>
+<p>Pradėk nuo CV tikrinimo. Ten vieną taisyklę buvome pakartoję tris kartus. Dabar ją parašėme vienoje funkcijoje ir iškviečiame trims laukams. Tai lengviausias tavo tikro refaktoringo pavyzdys.</p>
+<h2>1. Kuo skiriasi CC ir Cognitive?</h2>
+<p><b>CC</b> padeda įvertinti sprendimų ir vykdymo kelių skaičių. Šiame mažame pavyzdyje trys <code>if</code> duoda CC = 1 + 3 = 4.</p>
+<pre>if (!a) return false;
+if (!b) return false;
+if (!c) return false;
+return true;</pre>
+<p><b>Cognitive</b> vertina, kiek sunku sekti logiką. Kai <code>if</code> yra vienas kito viduje, reikia sekti daugiau lygių.</p>
+<pre>if (a) {
+  if (b) {
+    if (c) {
+      return true;
+    }
+  }
+}
+return false;</pre>
+<p>Abu variantai grąžina <code>true</code> tik kai a, b ir c teisingi. Abu turi CC <b>4</b>. Cognitive: atskirų if <b>3</b>, įdėtinių <b>6</b>. Šiame pavyzdyje įdėtinumas prideda 1 + 2 + 3. Tai pamatuota tikrais įrankiais. Pavyzdys skirtas mokymuisi, jis nepriskirtas prie keturių projekto pakeitimų.</p>
+<h2>2. Ką pakeitėme tikrame CV kode?</h2>
+<p>Trys CV laukai: patirtis (<code>experience</code>), išsilavinimas (<code>education</code>) ir įgūdžiai (<code>skills</code>). Visiems reikėjo tos pačios patikros: ar pateiktas tekstas arba masyvas ir ar tekstas ne per ilgas.</p>
+<p><b>Prieš:</b> trys panašūs tikrinimo blokai. <b>Po:</b> viena funkcija ir trys jos iškvietimai.</p>
+<pre>validateTextOrArray(experience, 'experience', errors);
+validateTextOrArray(education, 'education', errors);
+validateTextOrArray(skills, 'skills', errors);</pre>
+<p>Ką sakyti: <b>„Tą pačią taisyklę buvome parašę tris kartus. Iškėliau ją į vieną funkciją. Dabar taisyklę keisčiau vienoje vietoje. Testai patikrino, kad tie patys duomenys vis dar duoda tuos pačius rezultatus.“</b></p>
+<table><tr><th>CV kodas</th><th>CC</th><th>Cognitive</th></tr><tr><td>Prieš: visa funkcija</td><td>26</td><td>26</td></tr><tr><td>Po: pagrindinė funkcija</td><td>11</td><td>8</td></tr><tr><td>Po: nauja pagalbinė funkcija</td><td>6</td><td>5</td></tr><tr><td>Po: abiejų suma</td><td>17</td><td>13</td></tr></table>
+<p>Svarbu: nesakyk, kad visas failas sumažėjo iki CC11. Nauja funkcija irgi skaičiuojama, todėl suma17.</p>
+<h2>3. Ką pačiam įvesti terminale?</h2>
+<p>Atidaryk PowerShell ir įvesk:</p>
+<pre>cd "C:/Users/manta/Documents/ChatGPT/Studijos/JobSeeker"
+.\ND2.cmd mokytis</pre>
+<p>Komanda parodys abu mažus if pavyzdžius ir jų skaičius. Tada:</p>
+<pre>.\ND2.cmd cc</pre>
+<p>Komanda pati perskaitys tikras išsaugotas versijas <code>c9d328a</code> ir <code>fcc0a2c</code>, paleis analizę ir parodys aukščiau esančius CV rezultatus. Šakų keisti nereikia.</p>
+<pre>.\ND2.cmd testai</pre>
+<p>Komanda paleis tuos pačius 124 vienetų testus prieš ir po. Abiem tikimės <b>124/124</b> ir <b>100 % pasirinktos srities</b> padengimo. Tai nėra viso projekto100 %.</p>
+<h2>4. Kiti trys pakeitimai vienu sakiniu</h2>
+<ul><li><b>CV atsakymas:</b> tris kartus kartojamus laukus sudėjome į vieną <code>toCv</code> funkciją.</li><li><b>Skelbimų gavimas:</b> atskyrėme duomenų gavimą nuo puslapio būsenos valdymo.</li><li><b>Skelbimų filtrai:</b> atlyginimo, atrankos sąlygų ir puslapiavimo tikrinimai gavo atskiras funkcijas.</li></ul>
+<p>Visos keturios vietos reikalingos ND2. Pristatymui palikome paprastus paaiškinimus, o pilnas lenteles – priede. Žodis <b>DRY</b> čia reiškia nekartoti tos pačios taisyklės kopijų. <b>SRP</b> – funkcijai duoti aiškią užduotį.</p>
+<h2>5. Trumpa repeticija</h2>
+<ol><li>Paleisk <code>mokytis</code> ir parodyk, iš kur atsiranda CC4.</li><li>Paaiškink, kodėl įdėtiniai if šiame pavyzdyje turi Cognitive6, o atskiri3.</li><li>Paleisk <code>cc</code> ir pasakyk CV pakeitimo paaiškinimą iš2 skyriaus.</li><li>Paleisk <code>testai</code> ir parodyk, kad rezultatas abiem versijoms sėkmingas.</li></ol>
+<p>Rodiklius skaičiuoja ESLint ir SonarJS. <code>ND2.cmd</code> tik trumpina jų paleidimą. Testų ir matavimo kodas jau buvo išsaugotas prieš refaktoringą. Nauja pagalbinė komanda nekeičia ankstesnių programos versijų.</p>
+<details><summary>Jei dėstytojas paprašo visų rodiklių</summary><p>Paleisk:</p><pre>.\ND2.cmd viskas</pre><p>Tai pakartoja124 vienetų ir107 esamus testus kiekvienai versijai, padengimą, CC, Cognitive, MI ir statinę analizę. Visi kiekvienos funkcijos rezultatai ir sumos išsaugomi <code>nd2/runs/paprastai-viskas</code> kiekvienos demonstracinės versijos aplanke.</p><p><a href="REZULTATAI.html">Pilnos rezultatų lentelės</a>. <a href="ND2_GYNIMO_VADOVAS.html">Išsamus vadovas</a>. Svarbus ribotumas: jobs failo sumos padidėjo, o loadJobs ir jo helperio Cognitive suma liko15. MI gerėjo visuose keturiuose failuose. Liko5 statiniai radiniai.</p><p>Programos bibliotekų aplinkos ribos aprašytos išsamiame vadove. Jei trūksta Node ar įdiegtų įrankių, naudok jo3 skyrių. Jokio remote push neatlikta. AI padėjo parašyti kodą, testus ir dokumentus. Tai deklaruok ir pats pakartok komandas.</p></details>
+</html>

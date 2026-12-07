@@ -1,20 +1,31 @@
-PSK ND2 – JobSeeker kodo refaktoringas
+PSK ND2 – paprastesnės skaidrės
 
-Išsaugotas 25 skaidrių Spaces pristatymas:
+Atnaujintas tas pats Spaces pristatymas:
 page://page_84dcfe925aac8191b485c343510bb00a
-
-Codex dokumento nuoroda (artifactRef):
 artifact_external_5a915d9a-3f0b-4917-9e4d-1160ad67595a
 
-Pristatymo lange galima eksportuoti .pptx PowerPoint failą.
+Dabar jame 15 pagrindinių skaidrių ir 2 priedo skaidrės.
+Maži if pavyzdžiai, paprastas CV paaiškinimas, trys demonstravimo komandos.
 Skaidrės ir lentelės redaguojamos. Kiekvienoje yra pranešėjo pastabos.
-Visos 25 skaidrės atvaizduotos ir vizualiai peržiūrėtos.
+Visos 17 skaidrių atvaizduotos ir vizualiai peržiūrėtos.
+Pristatymo lange galima eksportuoti į PowerPoint .pptx.
 PowerPoint programoje pristatymas nebuvo atidarytas.
 
-Skaidrių tekstas ir pastabos: nd2/slides.json.
-Kūrimo kodas: nd2/slides.mjs (callback gyvai Artifact Session aplinkai).
-Skaidrių stilius paremtas nd2/sources/PSK ND1.pptx:
-tamsus fonas, žydras schemos motyvas, Tw Cen MT, juodos/pilkos lentelės.
+Pradėk nuo nd2/PAPRASTAI.html.
+Komandos iš JobSeeker aplanko:
+.\ND2.cmd mokytis
+.\ND2.cmd cc
+.\ND2.cmd testai
+Pilnam matavimui: .\ND2.cmd viskas
 
-Gynimo vadovas: nd2/ND2_GYNIMO_VADOVAS.html.
-Visos prieš/po lentelės: nd2/REZULTATAI.html.
+Naujų skaidrių tekstas ir pastabos: nd2/paprastos-skaidres.json.
+Kūrimo kodas: nd2/paprastos-skaidres.mjs.
+Peržiūra: nd2/ND2_PAPRASTOS_SKAIDRES.html.
+
+Ankstesnė išsami medžiaga išsaugota:
+nd2/ND2_GYNIMO_VADOVAS.html – ilgas vadovas.
+nd2/REZULTATAI.html – visos funkcijų metrikos ir radiniai.
+nd2/ND2_SKAIDRIU_PERZIURA.html – ankstesnės 25 skaidrės.
+
+Programos kodas, originalūs testai ir palyginimo commit nepakeisti.
+Visos keturios ND2 refaktoringo vietos išlaikytos.

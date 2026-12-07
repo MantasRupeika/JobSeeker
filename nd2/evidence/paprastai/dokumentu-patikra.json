@@ -1,0 +1,20 @@
+{
+  "result": "passed",
+  "results": [
+    {
+      "file": "PAPRASTAI.html",
+      "localLinksChecked": 2,
+      "horizontalOverflow": false
+    },
+    {
+      "file": "ND2_PAPRASTOS_SKAIDRES.html",
+      "localLinksChecked": 1,
+      "horizontalOverflow": false
+    },
+    {
+      "file": "index.html",
+      "localLinksChecked": 9,
+      "horizontalOverflow": false
+    }
+  ]
+}

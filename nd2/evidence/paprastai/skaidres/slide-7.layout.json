@@ -1,0 +1,9 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/jwerhc","index":6,"layout":{"id":"ly/8z6hcny1","name":"Blank"},"backgroundColor":"rgba(23,35,43,1)","position":{"left":0,"top":0,"width":1280,"height":720}},
+"elements":[
+{"id":"sh/7uxk3mt0","kind":"shape","position":{"left":35,"top":40,"width":4,"height":640},"geometry":"rect","fillColor":"#82FFFF","lineWidth":0},
+{"id":"sh/6tojuhsf","kind":"textbox","name":"Title","position":{"left":100,"top":60,"width":1080,"height":90},"text":"Tikras CV pavyzdys: rezultatai","style":{"fontSize":42.67,"typeface":"Arial","color":"#FFFFFF","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"tb/6x0ja90j","kind":"table","position":{"left":105,"top":210,"width":1040,"height":335},"text":"Ką matuojame\tCC\tCognitive\nPrieš: validateCvInput\t26\t26\nPo: validateCvInput\t11\t8\nPo: bendra pagalbinė funkcija\t6\t5\nPo: abiejų funkcijų suma\t17\t13","rows":5,"cols":3},
+{"id":"sh/gzq10rah","kind":"textbox","name":"Qualification","position":{"left":105,"top":585,"width":1060,"height":65},"text":"Komanda .\\ND2.cmd cc pati pamatuoja seną ir naują kodą.","style":{"fontSize":26.67,"typeface":"Arial","color":"#BDECF5","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/0fidszm5","kind":"textbox","name":"Source","position":{"left":105,"top":672,"width":1020,"height":28},"text":"Šaltinis: nd2/evidence/before ir after/metrics.json","style":{"fontSize":14,"typeface":"Arial","color":"#A9BFCA","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/lgrul4nq","kind":"textbox","name":"Page","position":{"left":1195,"top":670,"width":40,"height":30},"text":"7","style":{"fontSize":16,"typeface":"Arial","color":"#A9BFCA","alignment":"left"},"geometry":"rect","lineWidth":0}
+]}

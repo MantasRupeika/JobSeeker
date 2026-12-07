@@ -1,0 +1,22 @@
+{
+  "kind": "Mokomasis pavyzdys, ne JobSeeker refaktoringas",
+  "rows": [
+    {
+      "name": "idetiniai",
+      "cc": 4,
+      "cognitive": 6,
+      "code": "function idetiniai(a, b, c) {\n    if (a) {\n      if (b) {\n        if (c) {\n          return true;\n        }\n      }\n    }\n    return false;\n  }"
+    },
+    {
+      "name": "atskiri",
+      "cc": 4,
+      "cognitive": 3,
+      "code": "function atskiri(a, b, c) {\n    if (!a) return false;\n    if (!b) return false;\n    if (!c) return false;\n    return true;\n  }"
+    }
+  ],
+  "sameResultsForBooleanInputs": 8,
+  "tools": {
+    "eslint": "9.39.1",
+    "sonarjs": "3.0.5"
+  }
+}

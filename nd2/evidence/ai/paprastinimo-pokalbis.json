@@ -1,0 +1,40 @@
+{
+  "source": "read_thread, user-facing messages only",
+  "snapshot": "Paprastinimo darbas iki galutinio pakavimo",
+  "messages": [
+    {
+      "type": "userMessage",
+      "id": "01a2520d-e7a0-7413-964d-b358daf19f79",
+      "content": [
+        {
+          "type": "text",
+          "text": "man cia labai sunku suprasti, gal gali paprastesnes skaidres padaryti kad as galeciau suprasti ir kad tuos cc ir cognitive lengva man butu paciam parodyti, nes cia labai man sudetingi dalykai as nieko nesuprantu. gal kokius lengvesnius dalykus padaryti?\n"
+        }
+      ]
+    },
+    {
+      "type": "agentMessage",
+      "id": "msg_0b1f15c6a8291893016b170dd22f5087d2b1d63491b622ce08",
+      "text": "Taip. Supaprastinsiu skaidres ir paruošiu trumpą demonstravimą, kad galėtum pats paleisti komandą ir paaiškinti jos rezultatą. Pirmiausia patikrinsiu, kurios iš jau pakeistų vietų lengviausiai suprantamos; keturių vietų reikalavimą išlaikysime.\n",
+      "phase": "commentary"
+    },
+    {
+      "type": "agentMessage",
+      "id": "msg_0b1f15c6a8291893016b170e71bba087d2b2403226bdb0bc50",
+      "text": "Lengviausias pavyzdys jau yra mūsų darbe: CV laukai „patirtis“, „išsilavinimas“ ir „įgūdžiai“ buvo tikrinami trimis panašiais kodo blokais. Juos pakeitėme viena bendra funkcija.\n\nNaujas skaidres pradėsiu nuo mažo `if` pavyzdžio, tada parodysiu šį tikrą CV pakeitimą. Pridėsiu trumpą komandą, kuri pati pamatuos abi išsaugotas versijas, kad nereikėtų rinkti ilgų komandų ar keisti šakų.\n",
+      "phase": "commentary"
+    },
+    {
+      "type": "agentMessage",
+      "id": "msg_0b1f15c6a8291893016b170fd4521087d2bbfe1ed1f1672fef",
+      "text": "Trumpąsias komandas jau patikrinau. Mokomasis pavyzdys rodo **CC 4 abiem variantams**, bet **Cognitive 6 įdėtiniams `if` ir 3 atskiriems `if`**.\n\nKomanda `.\\ND2.cmd cc` parodo tikrą CV pakeitimą, o `.\\ND2.cmd testai` abiem versijoms sėkmingai paleido po 124 testus. Skaidrėse prie šių rezultatų bus trumpai parašyta, ką jie reiškia ir ką gali pasakyti gynime.\n",
+      "phase": "commentary"
+    },
+    {
+      "type": "agentMessage",
+      "id": "msg_0b1f15c6a8291893016b1710b76ad887d294daf03736c5c5ad",
+      "text": "Pristatymą jau sutrumpinau iki **15 pagrindinių skaidrių ir 2 priedo skaidrių**. Pradžioje paaiškinti CC ir Cognitive su mažais pavyzdžiais, po jų – tikras CV pakeitimas.\n\nPridėjau ir trumpą failą „PAPRASTAI“, nuo kurio galėsi pradėti. Ilgas vadovas ir ankstesni įrodymai liko kaip papildoma medžiaga.\n",
+      "phase": "commentary"
+    }
+  ]
+}

@@ -1,0 +1,585 @@
+{
+  "head": "fcc0a2c172bfc0f5ade980bcbe9397ca9aa6aa0c",
+  "tree": "03af7eb3a7340d0e90279a662b7e1dcce760574a",
+  "status": "",
+  "node": "v24.22.3",
+  "tools": {
+    "eslint": "9.39.1",
+    "sonarjs": "3.0.5",
+    "plato": "1.2.3",
+    "engine": "0.0.12",
+    "parser": "7.29.0"
+  },
+  "method": "ESLint classic CC; SonarJS per-function cognitive; es6-plato engine + Babel AST, default newmi:false, 0-171; static findings only from nonzero production thresholds.",
+  "staticRules": {
+    "complexity": [
+      "warn",
+      {
+        "max": 15,
+        "variant": "classic"
+      }
+    ],
+    "sonarjs/cognitive-complexity": [
+      "warn",
+      10
+    ],
+    "max-lines-per-function": [
+      "warn",
+      {
+        "max": 40,
+        "skipBlankLines": true,
+        "skipComments": true,
+        "IIFEs": false
+      }
+    ],
+    "sonarjs/no-identical-functions": "warn",
+    "sonarjs/no-collapsible-if": "warn",
+    "no-unreachable": "error",
+    "no-dupe-args": "error",
+    "no-constant-condition": "warn"
+  },
+  "files": [
+    {
+      "file": "frontend/job-search.js",
+      "sha256": "bea339f2b2f2aafd2a3b2c947eacde5baae8d0c4ee6888dae463e1a4396b63e8",
+      "mi171": 109.2,
+      "mi100": 63.85964912280702,
+      "engineCC": 83,
+      "logicalLines": 293,
+      "allFunctions": {
+        "functions": 34,
+        "ccMax": 9,
+        "ccSum": 118,
+        "cognitiveMax": 9,
+        "cognitiveSum": 69
+      },
+      "selectedFunctions": {
+        "functions": 2,
+        "ccMax": 8,
+        "ccSum": 14,
+        "cognitiveMax": 9,
+        "cognitiveSum": 15
+      },
+      "functions": [
+        {
+          "name": "callback",
+          "line": 1,
+          "column": 2,
+          "endLine": 507,
+          "cc": 5,
+          "cognitive": 2
+        },
+        {
+          "name": "setStatus",
+          "line": 31,
+          "column": 3,
+          "endLine": 39,
+          "cc": 3,
+          "cognitive": 1
+        },
+        {
+          "name": "setMapStatus",
+          "line": 41,
+          "column": 3,
+          "endLine": 48,
+          "cc": 3,
+          "cognitive": 1
+        },
+        {
+          "name": "formatSalary",
+          "line": 50,
+          "column": 3,
+          "endLine": 69,
+          "cc": 5,
+          "cognitive": 4
+        },
+        {
+          "name": "normalizeText",
+          "line": 71,
+          "column": 3,
+          "endLine": 73,
+          "cc": 2,
+          "cognitive": 0
+        },
+        {
+          "name": "hasValidLocation",
+          "line": 75,
+          "column": 3,
+          "endLine": 77,
+          "cc": 2,
+          "cognitive": 1
+        },
+        {
+          "name": "parseNumberFilter",
+          "line": 79,
+          "column": 3,
+          "endLine": 91,
+          "cc": 4,
+          "cognitive": 3
+        },
+        {
+          "name": "getFilterState",
+          "line": 93,
+          "column": 3,
+          "endLine": 100,
+          "cc": 3,
+          "cognitive": 2
+        },
+        {
+          "name": "validateFilterState",
+          "line": 102,
+          "column": 3,
+          "endLine": 112,
+          "cc": 4,
+          "cognitive": 2
+        },
+        {
+          "name": "buildJobsUrl",
+          "line": 114,
+          "column": 3,
+          "endLine": 136,
+          "cc": 5,
+          "cognitive": 4
+        },
+        {
+          "name": "formatJobTypeLabel",
+          "line": 138,
+          "column": 3,
+          "endLine": 146,
+          "cc": 1,
+          "cognitive": 0
+        },
+        {
+          "name": "map",
+          "line": 142,
+          "column": 12,
+          "endLine": 144,
+          "cc": 1,
+          "cognitive": 0
+        },
+        {
+          "name": "updateJobTypeFilterOptions",
+          "line": 148,
+          "column": 3,
+          "endLine": 191,
+          "cc": 4,
+          "cognitive": 3
+        },
+        {
+          "name": "forEach",
+          "line": 157,
+          "column": 18,
+          "endLine": 167,
+          "cc": 3,
+          "cognitive": 1
+        },
+        {
+          "name": "sort",
+          "line": 180,
+          "column": 24,
+          "endLine": 182,
+          "cc": 1,
+          "cognitive": 0
+        },
+        {
+          "name": "forEach",
+          "line": 182,
+          "column": 16,
+          "endLine": 187,
+          "cc": 1,
+          "cognitive": 0
+        },
+        {
+          "name": "escapeHtml",
+          "line": 193,
+          "column": 3,
+          "endLine": 200,
+          "cc": 2,
+          "cognitive": 0
+        },
+        {
+          "name": "getToken",
+          "line": 202,
+          "column": 3,
+          "endLine": 204,
+          "cc": 1,
+          "cognitive": 0
+        },
+        {
+          "name": "saveJob",
+          "line": 206,
+          "column": 3,
+          "endLine": 234,
+          "cc": 6,
+          "cognitive": 3
+        },
+        {
+          "name": "initializeMap",
+          "line": 236,
+          "column": 3,
+          "endLine": 253,
+          "cc": 4,
+          "cognitive": 1
+        },
+        {
+          "name": "buildPopupHtml",
+          "line": 255,
+          "column": 3,
+          "endLine": 268,
+          "cc": 5,
+          "cognitive": 2
+        },
+        {
+          "name": "getJobCoordinates",
+          "line": 270,
+          "column": 3,
+          "endLine": 285,
+          "cc": 7,
+          "cognitive": 6
+        },
+        {
+          "name": "updateMap",
+          "line": 287,
+          "column": 3,
+          "endLine": 356,
+          "cc": 9,
+          "cognitive": 7
+        },
+        {
+          "name": "map",
+          "line": 309,
+          "column": 16,
+          "endLine": 320,
+          "cc": 2,
+          "cognitive": 1
+        },
+        {
+          "name": "forEach",
+          "line": 336,
+          "column": 25,
+          "endLine": 344,
+          "cc": 1,
+          "cognitive": 0
+        },
+        {
+          "name": "renderJobs",
+          "line": 358,
+          "column": 3,
+          "endLine": 410,
+          "cc": 3,
+          "cognitive": 2
+        },
+        {
+          "name": "forEach",
+          "line": 375,
+          "column": 26,
+          "endLine": 406,
+          "cc": 8,
+          "cognitive": 5
+        },
+        {
+          "name": "addEventListener",
+          "line": 400,
+          "column": 46,
+          "endLine": 402,
+          "cc": 1,
+          "cognitive": 0
+        },
+        {
+          "name": "fetchJobsPage",
+          "line": 412,
+          "column": 3,
+          "endLine": 421,
+          "cc": 3,
+          "cognitive": 1
+        },
+        {
+          "name": "fetchAllJobs",
+          "line": 423,
+          "column": 3,
+          "endLine": 436,
+          "cc": 6,
+          "cognitive": 6
+        },
+        {
+          "name": "loadJobs",
+          "line": 438,
+          "column": 3,
+          "endLine": 485,
+          "cc": 8,
+          "cognitive": 9
+        },
+        {
+          "name": "scheduleLoadJobs",
+          "line": 487,
+          "column": 3,
+          "endLine": 495,
+          "cc": 2,
+          "cognitive": 1
+        },
+        {
+          "name": "setTimeout",
+          "line": 492,
+          "column": 42,
+          "endLine": 494,
+          "cc": 1,
+          "cognitive": 0
+        },
+        {
+          "name": "forEach",
+          "line": 497,
+          "column": 77,
+          "endLine": 504,
+          "cc": 2,
+          "cognitive": 1
+        }
+      ],
+      "findings": [
+        {
+          "ruleId": "max-lines-per-function",
+          "severity": 1,
+          "message": "Async function 'updateMap' has too many lines (55). Maximum allowed is 40.",
+          "line": 287,
+          "column": 3,
+          "nodeType": "FunctionDeclaration",
+          "messageId": "exceed",
+          "endLine": 356,
+          "endColumn": 4
+        },
+        {
+          "ruleId": "max-lines-per-function",
+          "severity": 1,
+          "message": "Function 'renderJobs' has too many lines (41). Maximum allowed is 40.",
+          "line": 358,
+          "column": 3,
+          "nodeType": "FunctionDeclaration",
+          "messageId": "exceed",
+          "endLine": 410,
+          "endColumn": 4
+        }
+      ]
+    },
+    {
+      "file": "backend/routes/jobs.js",
+      "sha256": "4e53b429d5db8f1d8ced954e744c02beb4c49c72b43a0acf613079c5776b1743",
+      "mi171": 90.079,
+      "mi100": 52.67777777777778,
+      "engineCC": 30,
+      "logicalLines": 110,
+      "allFunctions": {
+        "functions": 5,
+        "ccMax": 12,
+        "ccSum": 35,
+        "cognitiveMax": 10,
+        "cognitiveSum": 26
+      },
+      "selectedFunctions": {
+        "functions": 5,
+        "ccMax": 12,
+        "ccSum": 35,
+        "cognitiveMax": 10,
+        "cognitiveSum": 26
+      },
+      "functions": [
+        {
+          "name": "parseSalaryRange",
+          "line": 6,
+          "column": 1,
+          "endLine": 23,
+          "cc": 12,
+          "cognitive": 10
+        },
+        {
+          "name": "buildJobFilters",
+          "line": 25,
+          "column": 1,
+          "endLine": 49,
+          "cc": 8,
+          "cognitive": 7
+        },
+        {
+          "name": "parsePagination",
+          "line": 51,
+          "column": 1,
+          "endLine": 63,
+          "cc": 10,
+          "cognitive": 6
+        },
+        {
+          "name": "get",
+          "line": 65,
+          "column": 17,
+          "endLine": 131,
+          "cc": 4,
+          "cognitive": 3
+        },
+        {
+          "name": "map",
+          "line": 104,
+          "column": 27,
+          "endLine": 116,
+          "cc": 1,
+          "cognitive": 0
+        }
+      ],
+      "findings": [
+        {
+          "ruleId": "max-lines-per-function",
+          "severity": 1,
+          "message": "Arrow function has too many lines (61). Maximum allowed is 40.",
+          "line": 65,
+          "column": 17,
+          "nodeType": "ArrowFunctionExpression",
+          "messageId": "exceed",
+          "endLine": 131,
+          "endColumn": 2
+        }
+      ]
+    },
+    {
+      "file": "backend/validation/cv.js",
+      "sha256": "0cc3676d872239f84e03c046c04373069816d79abdf61f17c5f40744bfb2f4c5",
+      "mi171": 96.56,
+      "mi100": 56.46783625730994,
+      "engineCC": 16,
+      "logicalLines": 37,
+      "allFunctions": {
+        "functions": 2,
+        "ccMax": 11,
+        "ccSum": 17,
+        "cognitiveMax": 8,
+        "cognitiveSum": 13
+      },
+      "selectedFunctions": {
+        "functions": 2,
+        "ccMax": 11,
+        "ccSum": 17,
+        "cognitiveMax": 8,
+        "cognitiveSum": 13
+      },
+      "functions": [
+        {
+          "name": "validateTextOrArray",
+          "line": 6,
+          "column": 1,
+          "endLine": 16,
+          "cc": 6,
+          "cognitive": 5
+        },
+        {
+          "name": "validateCvInput",
+          "line": 18,
+          "column": 1,
+          "endLine": 47,
+          "cc": 11,
+          "cognitive": 8
+        }
+      ],
+      "findings": [
+        {
+          "ruleId": "sonarjs/no-collapsible-if",
+          "severity": 1,
+          "message": "Merge this if statement with the nested one.",
+          "line": 29,
+          "column": 3,
+          "nodeType": null,
+          "messageId": "mergeNestedIfStatement",
+          "endLine": 29,
+          "endColumn": 5
+        },
+        {
+          "ruleId": "sonarjs/no-collapsible-if",
+          "severity": 1,
+          "message": "Merge this if statement with the nested one.",
+          "line": 36,
+          "column": 3,
+          "nodeType": null,
+          "messageId": "mergeNestedIfStatement",
+          "endLine": 36,
+          "endColumn": 5
+        }
+      ]
+    },
+    {
+      "file": "backend/routes/cv.js",
+      "sha256": "84ed994c20d6a68a1518a7e6ad165970cd227054a4f83fef67c8ead95d24662b",
+      "mi171": 92.757,
+      "mi100": 54.24385964912281,
+      "engineCC": 22,
+      "logicalLines": 117,
+      "allFunctions": {
+        "functions": 6,
+        "ccMax": 11,
+        "ccSum": 31,
+        "cognitiveMax": 8,
+        "cognitiveSum": 21
+      },
+      "selectedFunctions": {
+        "functions": 6,
+        "ccMax": 11,
+        "ccSum": 31,
+        "cognitiveMax": 8,
+        "cognitiveSum": 21
+      },
+      "functions": [
+        {
+          "name": "toCv",
+          "line": 8,
+          "column": 1,
+          "endLine": 20,
+          "cc": 4,
+          "cognitive": 3
+        },
+        {
+          "name": "get",
+          "line": 22,
+          "column": 33,
+          "endLine": 38,
+          "cc": 2,
+          "cognitive": 1
+        },
+        {
+          "name": "map",
+          "line": 28,
+          "column": 29,
+          "endLine": 31,
+          "cc": 1,
+          "cognitive": 0
+        },
+        {
+          "name": "post",
+          "line": 40,
+          "column": 34,
+          "endLine": 73,
+          "cc": 8,
+          "cognitive": 5
+        },
+        {
+          "name": "put",
+          "line": 75,
+          "column": 36,
+          "endLine": 114,
+          "cc": 11,
+          "cognitive": 8
+        },
+        {
+          "name": "delete",
+          "line": 116,
+          "column": 39,
+          "endLine": 139,
+          "cc": 5,
+          "cognitive": 4
+        }
+      ],
+      "findings": []
+    }
+  ],
+  "totals": {
+    "functions": 47,
+    "ccMax": 12,
+    "ccSum": 201,
+    "cognitiveMax": 10,
+    "cognitiveSum": 129,
+    "findings": 5
+  }
+}
