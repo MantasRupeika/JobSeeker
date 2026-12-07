@@ -1,0 +1,292 @@
+[
+  [
+    "CC / Cyclomatic Complexity",
+    "Ciklomatinis sudėtingumas",
+    "Rodiklis, skaičiuojantis nepriklausomų bazinių vykdymo kelių skaičių pagal įrankio taisykles. Paprastame pavyzdyje bazinis 1 ir trys if duoda CC 4. ESLint skaičiuoja ir &&, ||, ?: bei catch. CC nėra visų įvesčių kombinacijų ar jau parašytų testų skaičius."
+  ],
+  [
+    "Cognitive Complexity",
+    "Kognityvinis sudėtingumas",
+    "Rodiklis, padedantis įvertinti, kiek sunku sekti logiką. Įdėtos sąlygos paprastai didina jį daugiau. Mūsų mokomajame pavyzdyje trys vienas į kitą įdėti if duoda 6, o trys atskiri if –3. Tai skaičiuoja SonarJS."
+  ],
+  [
+    "MI / Maintainability Index",
+    "Prižiūrimumo indeksas",
+    "Sudėtinis rodiklis, apskaičiuojamas iš kodo dydžio, CC ir Halstead rodiklių. Šiame darbe naudojame originalų Plato variklį ir skalę iki 171. Didesnė reikšmė pagal šį modelį reiškia geresnį prižiūrimumą. Žalios reikšmės teoriškai gali būti neigiamos. Tai nėra procentas ar įrodymas, kad kode nėra klaidų."
+  ],
+  [
+    "Halstead",
+    "Operatorių ir operandų rodikliai",
+    "Įrankis analizuoja, kiek ir kokių veiksmų bei duomenų vardų yra kode. Iš jų apskaičiuoja, pavyzdžiui, effort – pastangų įvertį. Šis įvertis dalyvauja MI formulėje. Jo ranka gynime perskaičiuoti neprireikia, bet svarbu žinoti, iš ko MI sudarytas."
+  ],
+  [
+    "LLOC / SLOC",
+    "Loginės ir fizinės kodo eilutės",
+    "Fizinės eilutės yra teksto eilutės faile. Loginės eilutės atspindi vykdomus sakinius pagal įrankio skaičiavimo taisykles. MI naudoja loginį dydį. max-lines-per-function mūsų profilyje vertina fizines funkcijos eilutes be tuščių ir komentarų."
+  ],
+  [
+    "Maksimumas / max",
+    "Didžiausia vienos funkcijos reikšmė",
+    "Jei funkcijų CC yra11 ir6, failo maksimumas yra11. Tai padeda rasti sudėtingiausią funkciją, bet neparodo viso failo sprendimų kiekio."
+  ],
+  [
+    "Suma / sum",
+    "Visų funkcijų reikšmių suma",
+    "Jei funkcijų CC yra11 ir6, suma yra17. Rodydami sumą nepaslepiame kodo, perkelto į helperį. Kiekviena papildoma funkcija turi bent bazinį CC 1, todėl išskaidžius kodą suma gali padidėti."
+  ],
+  [
+    "Statinė analizė",
+    "Kodo tikrinimas jo nepaleidžiant",
+    "Įrankis skaito kodą ir taiko taisykles. Pavyzdžiui, praneša apie per ilgą funkciją ar per didelį sudėtingumą. Ji neįrodo, kad puslapis veikia: tam reikia testų ir tikro paleidimo."
+  ],
+  [
+    "Radinys / finding",
+    "Taisyklės pateikta pastaba",
+    "Vienas analizės pranešimas, viršijantis mūsų kokybės profilio taisyklę. Pvz., CC daugiau15. Kiek radinių gauname, priklauso nuo įjungtų taisyklių ir slenksčių. Tai ne visų programos klaidų skaičius."
+  ],
+  [
+    "Slenkstis / threshold",
+    "Riba, nuo kurios įrankis praneša",
+    "CC slenkstis15 reiškia pranešti viršijus 15. Matavimui naudojame0, kad būtų parodytos visos teigiamos reikšmės. Šių matavimo įspėjimų neskaičiuojame kaip kokybės radinių."
+  ],
+  [
+    "warning / error",
+    "Įspėjimas ir klaida įrankio išraše",
+    "warning yra taisyklės įspėjimas. Su slenksčiu0 jis čia padeda išspausdinti rodiklį. error ar parsing error reikia atskirai perskaityti: jei įrankis nesugebėjo išanalizuoti failo, tokio paleidimo nelaikome sėkmingu matavimu."
+  ],
+  [
+    "Refaktoringas",
+    "Kodo sandaros pertvarkymas",
+    "Keičiame, kaip kodas surašytas ir suskirstytas, išlaikydami sutartą programos elgesį. Pvz., vieną taisyklę iš trijų vietų perkeliame į vieną bendrą funkciją."
+  ],
+  [
+    "Bug fix",
+    "Elgesio klaidos taisymas",
+    "Pakeitimas, po kurio programa tam tikru atveju elgiasi kitaip. Pvz., pradėti rodyti anksčiau filtruotus skelbimus be vietovės. Tokio taisymo nemaišėme su ND2 refaktoringu."
+  ],
+  [
+    "Code smell",
+    "Požymis, kad kodą verta peržiūrėti",
+    "Pavyzdžiui, ilga funkcija ar kartojama taisyklė. Tai nėra automatiškai funkcinė klaida. Pirmiausia reikia suprasti, kodėl tai trukdo keisti arba skaityti kodą."
+  ],
+  [
+    "Funkcija / function",
+    "Pavadinta kodo užduotis",
+    "Kodo dalis, kurią galima iškviesti ir perduoti jai duomenis. Pvz., validateCvInput patikrina CV duomenis ir grąžina klaidų sąrašą."
+  ],
+  [
+    "Helper / pagalbinė funkcija",
+    "Mažesnė bendra užduotis",
+    "Pvz., validateTextOrArray tikrina vieno CV lauko tipą ir ilgį. Pagrindinė funkcija ją iškviečia trims laukams. Helperio rodikliai taip pat turi būti įtraukti į rezultatų sumą."
+  ],
+  [
+    "Handler",
+    "Užklausą apdorojanti funkcija",
+    "API maršrute funkcija gauna req ir paruošia res. Pvz., jobs GET handleris perskaito filtrus ir grąžina skelbimus. Jis gali būti bevardis arrow callback, todėl ESLint išraše nematysi atskiro jo vardo."
+  ],
+  [
+    "Callback / arrow function",
+    "Kitai funkcijai perduota funkcija",
+    "rows.map(row => ...) yra toks pavyzdys. Rodyklė => žymi trumpą funkcijos užrašą. Metrikos matuoja ir šias bevardes funkcijas. Jų vietą atpažinsi pagal failą bei eilutės numerį."
+  ],
+  [
+    "Vienetų testas / unit test",
+    "Mažos kodo dalies patikra",
+    "Testas paruošia įvestį, iškviečia funkciją ir palygina rezultatą su laukiamu. Pvz., tuščias vardas turi grąžinti name yra privalomas. Išorinės priklausomybės gali būti pakeistos dubliais."
+  ],
+  [
+    "Charakterizacijos testas",
+    "Dabartinio elgesio užfiksavimas",
+    "Testas parodo, kaip senas kodas elgiasi dabar. Jį parašome ir sėkmingai paleidžiame prieš refaktoringą, kad paskui galėtume patikrinti tą pačią sutartį."
+  ],
+  [
+    "Regresija / regresijos testas",
+    "Anksčiau veikusio elgesio sugadinimas",
+    "Regresijos testai padeda pastebėti, jei naujas pakeitimas sugadina seną elgesį. Šiame darbe papildomai paleisti 107 jau buvę projekto testai."
+  ],
+  [
+    "Integracinė patikra / smoke",
+    "Kelių tikrų dalių veikimo patikra",
+    "Paleidžiame tikrą serverį, demonstracinę SQLite ir naršyklę. Tikriname pasirinktus pagrindinius srautus. Tai papildo vienetų testus, bet neapima visų įmanomų vartotojo veiksmų."
+  ],
+  [
+    "Coverage",
+    "Testų padengimas",
+    "Procentas, parodantis, kurią instrumentuoto kodo dalį vykdė testai. Mūsų 100 % apima tik pasirinktą sritį: tris backend failus ir loadJobs su jo helperiu. Tai nėra visos programos 100 %."
+  ],
+  [
+    "Line / statement coverage",
+    "Eilučių ir sakinių padengimas",
+    "Line rodo vykdytas kodo eilutes, statement – vykdytus instrumentuotus sakinius. Vienoje eilutėje gali būti daugiau nei vienas sakinys, todėl skaičiai nebūtinai sutampa."
+  ],
+  [
+    "Branch coverage",
+    "Kodo alternatyvų padengimas",
+    "Parodo, ar testai vykdė sprendimų alternatyvas, pavyzdžiui, sąlygos true ir false atvejus. Čia branch reiškia kodo šaką, o ne Git šaką."
+  ],
+  [
+    "Function coverage",
+    "Funkcijų padengimas",
+    "Parodo, kiek instrumentuotų funkcijų testai bent kartą iškvietė. Vien funkcijos iškvietimas neįrodo visų jos įvesčių ar kelių patikrinimo."
+  ],
+  [
+    "Mock",
+    "Testinis priklausomybės dublis",
+    "Pvz., vietoj tikros duomenų bazės testas grąžina iš anksto paruoštą eilutę arba sukelia klaidą. Taip tikriname handlerį neprisijungdami prie vartotojo DB. Tikrą DB atskirai tikrinome demonstracijoje."
+  ],
+  [
+    "Test seam",
+    "Prieiga kodui izoliuotai testuoti",
+    "Vieta arba būdas pakeisti priklausomybę testui. Šiame darbe produkcijos eksporto dėl testų nepridėjome: frontend funkcijas testų aplinka pasiima iš tikro failo AST diapazonų."
+  ],
+  [
+    "DRY",
+    "Nekartoti tos pačios taisyklės kopijų",
+    "Don't Repeat Yourself. CV laukų tikrinimą ir bendrą CV atsakymo formavimą laikome vienoje vietoje, kad taisyklę keistume vieną kartą."
+  ],
+  [
+    "SRP / SOLID",
+    "Viena aiški atsakomybė",
+    "SRP yra vienas SOLID principų. Šiame darbe jį taikome atskirdami puslapių gavimą nuo UI būsenos ir filtrų taisykles nuo bendros handlerio eigos. Neteigiame, kad įgyvendinome visus penkis SOLID principus."
+  ],
+  [
+    "KISS",
+    "Išlaikyti sprendimą paprastą",
+    "Renkamės aiškias nedideles funkcijas, kai jų pakanka. Vien dėl refaktoringo nekuriame didelio klasių ar universalių taisyklių karkaso."
+  ],
+  [
+    "Separation of concerns / SoC",
+    "Skirtingų rūpesčių atskyrimas",
+    "Pvz., duomenų gavimas ir puslapio vaizdo atnaujinimas turi atskiras funkcijas. Tai leidžia skaityti vieną užduotį nesekant visų kitos detalių."
+  ],
+  [
+    "GRASP / Information Expert",
+    "Žinias sutelkti tinkamoje vietoje",
+    "GRASP yra atsakomybių skyrimo gairės. Information Expert šiame darbe paaiškina, kodėl bendrų CV atsakymo laukų žinias sudėjome į toCv. Tai taikymo interpretacija modulinio JavaScript kode."
+  ],
+  [
+    "Cohesion / sanglauda",
+    "Kaip glaudžiai dalies užduotys susijusios",
+    "Didesnė sanglauda paprastai reiškia, kad dalis turi vieną aiškų tikslą. Čia apie ją kalbame pagal atsakomybes, atskiro kiekybinio sanglaudos pagerėjimo nematavome."
+  ],
+  [
+    "Coupling / susiejimas",
+    "Kiek dalys priklauso viena nuo kitos",
+    "Daug priklausomybių gali apsunkinti pakeitimus ir testus. Nauji helperiai liko tuose pačiuose moduliuose, bet funkcijų tarpusavio kvietimų padaugėjo. Kiekybinio coupling pagerėjimo šiame ND2 neteigiame."
+  ],
+  [
+    "OCP / DIP / LSP / ISP",
+    "Kiti SOLID principai",
+    "OCP – atvirumas plėtimui, DIP – priklausymas nuo abstrakcijų, LSP – pakeičiamumas, ISP – mažesnės specializuotos sąsajos. Jie nėra atskirai įgyvendinti šio ND2 rezultatai. Nesakyk, kad visi SOLID principai pritaikyti vien todėl, kad išskyrėme helperius."
+  ],
+  [
+    "API / HTTP",
+    "Programos dalių bendravimas užklausomis",
+    "Naršyklė siunčia serveriui užklausą, pvz., GET /api/jobs, o serveris grąžina atsakymą. GET gauna, POST kuria, PUT atnaujina, DELETE šalina pagal šio projekto maršrutų sutartis."
+  ],
+  [
+    "HTTP status",
+    "Atsakymo būsenos kodas",
+    "200 – sėkmė,201 – sukurta,400 – netinkama įvestis,403 – draudžiama,404 – nerasta,500 – serverio klaida. Refaktoringe išlaikome ankstesnius būsenų kodus ir klaidų tekstus."
+  ],
+  [
+    "JSON",
+    "Tekstinis duomenų formatas",
+    "Objektus ir masyvus galima išsiųsti ar išsaugoti kaip tekstą. JSON.stringify sukuria tekstą, JSON.parse perskaito jį atgal. toCv bendrina šį perskaitymą CV atsakyme."
+  ],
+  [
+    "SQL / SQLite / DB",
+    "Užklausos ir duomenų bazė",
+    "SQL yra kalba duomenims atrinkti ar pakeisti. SQLite yra mūsų naudojamas DB variklis. Demonstracijai sukurtos atskiros bazės, kad nebūtų keičiami vartotojo tikri duomenys."
+  ],
+  [
+    "DOM / UI / frontend / backend",
+    "Puslapis ir serveris",
+    "DOM yra naršyklės puslapio elementų struktūra, UI – vartotojo sąsaja. Frontend rodo puslapį ir priima veiksmus, backend apdoroja API užklausas bei dirba su DB."
+  ],
+  [
+    "async / await / Promise",
+    "Asinchroninio rezultato laukimas",
+    "Duomenų gavimas gali užtrukti. Promise atstovauja būsimam rezultatui, async funkcija jį grąžina, await leidžia sulaukti rezultato prieš tęsiant tos funkcijos veiksmus. Tai savaime neužblokuoja visos naršyklės."
+  ],
+  [
+    "ESLint / SonarJS",
+    "CC ir Cognitive įrankiai",
+    "ESLint 9.39.1 vykdo complexity taisyklę CC rodikliui. SonarJS 3.0.5 yra ESLint papildinys cognitive-complexity taisyklei. Komandos paleidžia tikrus įdiegtus įrankius, ne iš anksto įrašytą lentelę."
+  ],
+  [
+    "Plato / Babel / AST",
+    "MI variklis ir kodo struktūra",
+    "es6-plato 1.2.3 naudoja typhonjs-escomplex 0.0.12 variklį. Babel parser 7.29.0 paverčia kodą į AST – sintaksės medį. Mūsų skriptas paduoda tą medį tikram MI varikliui. AST taip pat naudojamas frontend testų prieigai."
+  ],
+  [
+    "Jest / Istanbul",
+    "Testavimo ir padengimo įrankiai",
+    "Jest 29.7.0 paleidžia testus ir tikrina expect rezultatus. Istanbul instrumentavimas registruoja, kurios kodo vietos buvo vykdytos, ir parengia padengimo ataskaitą."
+  ],
+  [
+    "Node.js / PATH",
+    "JavaScript paleidimas terminale",
+    "Node.js vykdo JavaScript už naršyklės ribų. PATH yra aplankų sąrašas, kuriuose PowerShell ieško programų. Jei node neatpažįstamas, šiame vadove pateikta eilutė prideda jo vietą tik dabartiniam terminalo langui."
+  ],
+  [
+    "pnpm / package / lockfile",
+    "Fiksuotos priklausomybės",
+    "pnpm įdiegia projekto paketus. package.json aprašo tiesiogines priklausomybes, pnpm-lock.yaml fiksuoja ir jų konkrečias versijas. --frozen-lockfile draudžia tyliai pakeisti lock failą."
+  ],
+  [
+    "Git / repository / repo",
+    "Kodo istorijos saugykla",
+    "Git saugo konkrečias failų versijas ir jų ryšius. Saugykloje matome ne tik dabartinį kodą, bet ir testus prieš refaktoringą bei kiekvieną pakeitimą."
+  ],
+  [
+    "Commit / SHA / HEAD",
+    "Konkreti išsaugota versija",
+    "Commit yra išsaugota projekto būsena su istorija. SHA yra jos identifikatorius. HEAD nurodo šiuo metu pasirinktą versiją. Dokumentų commit po refaktoringo nekeičia ankstesnių matuojamų SHA."
+  ],
+  [
+    "Git branch / šaka",
+    "Atskira darbo istorijos kryptis",
+    "Mūsų šaka nd2/individual-refactoring leidžia pateikti ND2 pakeitimus neliečiant main. Tai kita branch reikšmė nei testų šakų padengimas."
+  ],
+  [
+    "Tag / žyma",
+    "Trumpas vardas commit versijai",
+    "nd2-before nurodo c9d328a su testais ir senu programos kodu. nd2-after nurodo fcc0a2c su keturiais refaktoringais. Žyma padeda nereikėti kiekvieną kartą įvesti viso SHA."
+  ],
+  [
+    "git show / vamzdis |",
+    "Išsaugoto failo perdavimas įrankiui",
+    "git show nd2-before:kelias išveda failą iš senos versijos nekeisdamas darbo medžio. PowerShell ženklas | perduoda šį tekstą ESLint įvesčiai."
+  ],
+  [
+    "stdin / --stdin-filename",
+    "Tekstas kaip įrankio įvestis",
+    "--stdin nurodo ESLint skaityti kodą iš įvesties srauto. --stdin-filename suteikia failo vardą išrašui ir analizės kontekstui. Tikrą seną arba naują turinį pateikia git show."
+  ],
+  [
+    "git diff / git log",
+    "Skirtumai ir istorija",
+    "diff parodo, kurios eilutės skiriasi tarp versijų. log parodo commit seką. Gynime jais įrodome, kad testai atsirado prieš refaktoringą ir buvo keturi atskiri pakeitimai."
+  ],
+  [
+    "Worktree / darbo medis",
+    "Atskiras tos pačios saugyklos aplankas",
+    "Worktree leidžia vienu metu turėti prieš ir po versijas skirtinguose aplankuose. Taip demonstracijai nereikia kaitalioti šakų. Įprastas darbo medis taip pat gali turėti dar neįrašytų pakeitimų."
+  ],
+  [
+    "Commit ir push",
+    "Išsaugoti vietoje ir nusiųsti į GitHub",
+    "Commit įrašo versiją tavo kompiuteryje. Push nusiunčia commit į nuotolinę saugyklą. Vien commit neužtenka, kad dėstytojas matytų naują kodą GitHub."
+  ],
+  [
+    "GitHub / origin / main",
+    "Nuotolinė saugykla ir jos nuorodos",
+    "GitHub talpina saugyklą internete. origin yra mūsų nuotolinės saugyklos trumpas vardas. main yra numatytoji projekto šaka. ND2 pateikiamas savo šakoje, main nesujungiama ir neperrašoma."
+  ],
+  [
+    "AI deklaracija",
+    "Atviras pagalbos aprašymas",
+    "Nurodome, kad ChatGPT/Codex padėjo suprasti ir rašyti kodą, testus bei dokumentus. Skaičius tikriname įrankiais, saugome susirašinėjimą ir patys mokomės pakartoti bei paaiškinti rezultatus."
+  ]
+]

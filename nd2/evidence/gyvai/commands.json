@@ -1,0 +1,58 @@
+[
+  {
+    "title": "CV laukų tikrinimas",
+    "file": "backend/validation/cv.js",
+    "version": "before",
+    "tag": "nd2-before",
+    "command": "git show nd2-before:backend/validation/cv.js | node node_modules/eslint/bin/eslint.js --stdin --stdin-filename backend/validation/cv.js --no-config-lookup --plugin sonarjs --rule 'complexity: [\"warn\", 0]' --rule 'sonarjs/cognitive-complexity: [\"warn\", 0]'"
+  },
+  {
+    "title": "CV laukų tikrinimas",
+    "file": "backend/validation/cv.js",
+    "version": "after",
+    "tag": "nd2-after",
+    "command": "git show nd2-after:backend/validation/cv.js | node node_modules/eslint/bin/eslint.js --stdin --stdin-filename backend/validation/cv.js --no-config-lookup --plugin sonarjs --rule 'complexity: [\"warn\", 0]' --rule 'sonarjs/cognitive-complexity: [\"warn\", 0]'"
+  },
+  {
+    "title": "CV atsakymų formavimas",
+    "file": "backend/routes/cv.js",
+    "version": "before",
+    "tag": "nd2-before",
+    "command": "git show nd2-before:backend/routes/cv.js | node node_modules/eslint/bin/eslint.js --stdin --stdin-filename backend/routes/cv.js --no-config-lookup --plugin sonarjs --rule 'complexity: [\"warn\", 0]' --rule 'sonarjs/cognitive-complexity: [\"warn\", 0]'"
+  },
+  {
+    "title": "CV atsakymų formavimas",
+    "file": "backend/routes/cv.js",
+    "version": "after",
+    "tag": "nd2-after",
+    "command": "git show nd2-after:backend/routes/cv.js | node node_modules/eslint/bin/eslint.js --stdin --stdin-filename backend/routes/cv.js --no-config-lookup --plugin sonarjs --rule 'complexity: [\"warn\", 0]' --rule 'sonarjs/cognitive-complexity: [\"warn\", 0]'"
+  },
+  {
+    "title": "Darbo skelbimų puslapis",
+    "file": "frontend/job-search.js",
+    "version": "before",
+    "tag": "nd2-before",
+    "command": "git show nd2-before:frontend/job-search.js | node node_modules/eslint/bin/eslint.js --stdin --stdin-filename frontend/job-search.js --no-config-lookup --plugin sonarjs --rule 'complexity: [\"warn\", 0]' --rule 'sonarjs/cognitive-complexity: [\"warn\", 0]'"
+  },
+  {
+    "title": "Darbo skelbimų puslapis",
+    "file": "frontend/job-search.js",
+    "version": "after",
+    "tag": "nd2-after",
+    "command": "git show nd2-after:frontend/job-search.js | node node_modules/eslint/bin/eslint.js --stdin --stdin-filename frontend/job-search.js --no-config-lookup --plugin sonarjs --rule 'complexity: [\"warn\", 0]' --rule 'sonarjs/cognitive-complexity: [\"warn\", 0]'"
+  },
+  {
+    "title": "Darbo skelbimų filtrai",
+    "file": "backend/routes/jobs.js",
+    "version": "before",
+    "tag": "nd2-before",
+    "command": "git show nd2-before:backend/routes/jobs.js | node node_modules/eslint/bin/eslint.js --stdin --stdin-filename backend/routes/jobs.js --no-config-lookup --plugin sonarjs --rule 'complexity: [\"warn\", 0]' --rule 'sonarjs/cognitive-complexity: [\"warn\", 0]'"
+  },
+  {
+    "title": "Darbo skelbimų filtrai",
+    "file": "backend/routes/jobs.js",
+    "version": "after",
+    "tag": "nd2-after",
+    "command": "git show nd2-after:backend/routes/jobs.js | node node_modules/eslint/bin/eslint.js --stdin --stdin-filename backend/routes/jobs.js --no-config-lookup --plugin sonarjs --rule 'complexity: [\"warn\", 0]' --rule 'sonarjs/cognitive-complexity: [\"warn\", 0]'"
+  }
+]

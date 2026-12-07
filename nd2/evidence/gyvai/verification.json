@@ -1,0 +1,82 @@
+{
+  "result": "passed",
+  "verifiedDirectCommands": [
+    {
+      "file": "backend/validation/cv.js",
+      "version": "before",
+      "functions": 1,
+      "ccMax": 26,
+      "ccSum": 26,
+      "cognitiveMax": 26,
+      "cognitiveSum": 26
+    },
+    {
+      "file": "backend/validation/cv.js",
+      "version": "after",
+      "functions": 2,
+      "ccMax": 11,
+      "ccSum": 17,
+      "cognitiveMax": 8,
+      "cognitiveSum": 13
+    },
+    {
+      "file": "backend/routes/cv.js",
+      "version": "before",
+      "functions": 5,
+      "ccMax": 14,
+      "ccSum": 36,
+      "cognitiveMax": 11,
+      "cognitiveSum": 27
+    },
+    {
+      "file": "backend/routes/cv.js",
+      "version": "after",
+      "functions": 6,
+      "ccMax": 11,
+      "ccSum": 31,
+      "cognitiveMax": 8,
+      "cognitiveSum": 21
+    },
+    {
+      "file": "frontend/job-search.js",
+      "version": "before",
+      "functions": 33,
+      "ccMax": 13,
+      "ccSum": 117,
+      "cognitiveMax": 15,
+      "cognitiveSum": 69
+    },
+    {
+      "file": "frontend/job-search.js",
+      "version": "after",
+      "functions": 34,
+      "ccMax": 9,
+      "ccSum": 118,
+      "cognitiveMax": 9,
+      "cognitiveSum": 69
+    },
+    {
+      "file": "backend/routes/jobs.js",
+      "version": "before",
+      "functions": 2,
+      "ccMax": 29,
+      "ccSum": 30,
+      "cognitiveMax": 24,
+      "cognitiveSum": 24
+    },
+    {
+      "file": "backend/routes/jobs.js",
+      "version": "after",
+      "functions": 5,
+      "ccMax": 12,
+      "ccSum": 35,
+      "cognitiveMax": 10,
+      "cognitiveSum": 26
+    }
+  ],
+  "terms": 58,
+  "copyButton": "passed without changing system clipboard",
+  "termSearch": "passed",
+  "horizontalOverflow": false,
+  "localLinksChecked": 4
+}
