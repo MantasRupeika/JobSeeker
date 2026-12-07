@@ -5,6 +5,20 @@ const { validateCvInput } = require('../validation/cv');
 
 const router = express.Router();
 
+function toCv(cv) {
+  return {
+    id: cv.id,
+    user_id: cv.user_id,
+    name: cv.name,
+    email: cv.email,
+    phone: cv.phone,
+    experience: cv.experience ? JSON.parse(cv.experience) : null,
+    education: cv.education ? JSON.parse(cv.education) : null,
+    skills: cv.skills ? JSON.parse(cv.skills) : null,
+    created_at: cv.created_at,
+  };
+}
+
 router.get('/', authMiddleware, (req, res) => {
   try {
     const rows = db
@@ -12,15 +26,7 @@ router.get('/', authMiddleware, (req, res) => {
       .all(req.user.id);
 
     const result = rows.map((cv) => ({
-      id: cv.id,
-      user_id: cv.user_id,
-      name: cv.name,
-      email: cv.email,
-      phone: cv.phone,
-      experience: cv.experience ? JSON.parse(cv.experience) : null,
-      education: cv.education ? JSON.parse(cv.education) : null,
-      skills: cv.skills ? JSON.parse(cv.skills) : null,
-      created_at: cv.created_at,
+      ...toCv(cv),
       updated_at: cv.updated_at,
     }));
 
@@ -59,17 +65,7 @@ router.post('/', authMiddleware, (req, res) => {
 
     const cv = db.prepare('SELECT * FROM cvs WHERE id = ?').get(result.lastInsertRowid);
 
-    return res.status(201).json({
-      id: cv.id,
-      user_id: cv.user_id,
-      name: cv.name,
-      email: cv.email,
-      phone: cv.phone,
-      experience: cv.experience ? JSON.parse(cv.experience) : null,
-      education: cv.education ? JSON.parse(cv.education) : null,
-      skills: cv.skills ? JSON.parse(cv.skills) : null,
-      created_at: cv.created_at,
-    });
+    return res.status(201).json(toCv(cv));
   } catch (err) {
     console.error(err);
     return res.status(500).json({ error: 'Serverio klaida' });
@@ -110,17 +106,7 @@ router.put('/:id', authMiddleware, (req, res) => {
 
     const updated = db.prepare('SELECT * FROM cvs WHERE id = ?').get(cvId);
 
-    return res.status(200).json({
-      id: updated.id,
-      user_id: updated.user_id,
-      name: updated.name,
-      email: updated.email,
-      phone: updated.phone,
-      experience: updated.experience ? JSON.parse(updated.experience) : null,
-      education: updated.education ? JSON.parse(updated.education) : null,
-      skills: updated.skills ? JSON.parse(updated.skills) : null,
-      created_at: updated.created_at,
-    });
+    return res.status(200).json(toCv(updated));
   } catch (err) {
     console.error(err);
     return res.status(500).json({ error: 'Serverio klaida' });
