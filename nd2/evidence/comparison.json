@@ -1,0 +1,95 @@
+{
+  "original": "595514c643c05a474a13f5c04ce3ba447c140ca4",
+  "before": "c9d328a08c4bdb3d41038ea140d777074767a981",
+  "after": "fcc0a2c172bfc0f5ade980bcbe9397ca9aa6aa0c",
+  "beforeTotals": {
+    "functions": 41,
+    "ccMax": 29,
+    "ccSum": 209,
+    "cognitiveMax": 26,
+    "cognitiveSum": 146,
+    "findings": 13
+  },
+  "afterTotals": {
+    "functions": 47,
+    "ccMax": 12,
+    "ccSum": 201,
+    "cognitiveMax": 10,
+    "cognitiveSum": 129,
+    "findings": 5
+  },
+  "table": [
+    [
+      "Failas",
+      "CC max prieš / po",
+      "CC suma prieš / po",
+      "Cognitive max prieš / po",
+      "Cognitive suma prieš / po",
+      "MI /171 prieš / po",
+      "Radiniai prieš / po"
+    ],
+    [
+      "frontend/job-search.js",
+      "13 / 9",
+      "117 / 118",
+      "15 / 9",
+      "69 / 69",
+      "108,46 / 109,20",
+      "4 / 2"
+    ],
+    [
+      "backend/routes/jobs.js",
+      "29 / 12",
+      "30 / 35",
+      "24 / 10",
+      "24 / 26",
+      "75,22 / 90,08",
+      "3 / 1"
+    ],
+    [
+      "backend/validation/cv.js",
+      "26 / 11",
+      "26 / 17",
+      "26 / 8",
+      "26 / 13",
+      "75,59 / 96,56",
+      "4 / 2"
+    ],
+    [
+      "backend/routes/cv.js",
+      "14 / 11",
+      "36 / 31",
+      "11 / 8",
+      "27 / 21",
+      "85,12 / 92,76",
+      "2 / 0"
+    ]
+  ],
+  "coverage": [
+    [
+      "Rodiklis",
+      "Prieš",
+      "Po"
+    ],
+    [
+      "lines",
+      "178/178 (100 %)",
+      "186/186 (100 %)"
+    ],
+    [
+      "statements",
+      "181/181 (100 %)",
+      "189/189 (100 %)"
+    ],
+    [
+      "functions",
+      "9/9 (100 %)",
+      "15/15 (100 %)"
+    ],
+    [
+      "branches",
+      "175/175 (100 %)",
+      "147/147 (100 %)"
+    ]
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "result": "passed",
+  "results": [
+    {
+      "file": "ND2_GYNIMO_VADOVAS.html",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "title": "PSK ND2 – Manto gynimo vadovas",
+      "headings": 10,
+      "localLinksChecked": 8
+    },
+    {
+      "file": "REZULTATAI.html",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "title": "ND2 matavimų lentelės",
+      "headings": 4,
+      "localLinksChecked": 0
+    },
+    {
+      "file": "ND2_SKAIDRIU_PERZIURA.html",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "title": "PSK ND2 skaidrių peržiūra",
+      "headings": 25,
+      "localLinksChecked": 0
+    }
+  ],
+  "slidesVisuallyReviewed": 25,
+  "slideSize": [
+    1280,
+    720
+  ],
+  "nativeTables": true,
+  "speakerNotesEverySlide": true,
+  "openedInPowerPoint": false
+}

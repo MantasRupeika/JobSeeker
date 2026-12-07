@@ -1,0 +1,37 @@
+{
+  "head": "c9c0e634d7c679b07878f9b5b49539fb08b023fc",
+  "node": "v24.22.3",
+  "label": "step3",
+  "coverage": {
+    "lines": {
+      "total": 174,
+      "covered": 174,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 177,
+      "covered": 177,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 12,
+      "covered": 12,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 143,
+      "covered": 143,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  }
+}

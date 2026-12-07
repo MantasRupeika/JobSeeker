@@ -5,4 +5,5 @@ nd2/build/
 nd2/demo-data/
 backend/data/*.db*
 *.log
+!nd2/evidence/**/*.log
 .env

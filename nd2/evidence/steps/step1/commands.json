@@ -1,0 +1,46 @@
+[
+  {
+    "name": "unit-tests",
+    "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.exe",
+    "args": [
+      "C:\\Users\\manta\\Documents\\ChatGPT\\Studijos\\JobSeeker\\node_modules\\.pnpm\\jest@29.7.0_@types+node@26.6.11_supports-color@8.1.1\\node_modules\\jest\\bin\\jest.js",
+      "--config",
+      "nd2/jest.config.cjs",
+      "--runInBand",
+      "--json",
+      "--outputFile",
+      "C:\\Users\\manta\\Documents\\ChatGPT\\Studijos\\JobSeeker-ND2-step\\nd2\\runs\\step1\\tests.json"
+    ],
+    "cwd": "C:\\Users\\manta\\Documents\\ChatGPT\\Studijos\\JobSeeker-ND2-step",
+    "env": {
+      "ND2_COVERAGE_DIR": "C:\\Users\\manta\\Documents\\ChatGPT\\Studijos\\JobSeeker-ND2-step\\nd2\\runs\\step1\\coverage"
+    }
+  },
+  {
+    "name": "legacy-tests",
+    "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.exe",
+    "args": [
+      "C:\\Users\\manta\\Documents\\ChatGPT\\Studijos\\JobSeeker\\node_modules\\.pnpm\\jest@29.7.0_@types+node@26.6.11_supports-color@8.1.1\\node_modules\\jest\\bin\\jest.js",
+      "--config",
+      "nd2/jest.legacy.cjs",
+      "--runInBand",
+      "--json",
+      "--outputFile",
+      "C:\\Users\\manta\\Documents\\ChatGPT\\Studijos\\JobSeeker-ND2-step\\nd2\\runs\\step1\\legacy-tests.json",
+      "--silent"
+    ],
+    "cwd": "C:\\Users\\manta\\Documents\\ChatGPT\\Studijos\\JobSeeker-ND2-step",
+    "env": {}
+  },
+  {
+    "name": "metrics",
+    "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.exe",
+    "args": [
+      "nd2/measure.cjs",
+      "--out",
+      "C:\\Users\\manta\\Documents\\ChatGPT\\Studijos\\JobSeeker-ND2-step\\nd2\\runs\\step1"
+    ],
+    "cwd": "C:\\Users\\manta\\Documents\\ChatGPT\\Studijos\\JobSeeker-ND2-step",
+    "env": {}
+  }
+]

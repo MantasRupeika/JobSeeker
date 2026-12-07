@@ -1,0 +1,20 @@
+PSK ND2 – JobSeeker kodo refaktoringas
+
+Išsaugotas 25 skaidrių Spaces pristatymas:
+page://page_84dcfe925aac8191b485c343510bb00a
+
+Codex dokumento nuoroda (artifactRef):
+artifact_external_5a915d9a-3f0b-4917-9e4d-1160ad67595a
+
+Pristatymo lange galima eksportuoti .pptx PowerPoint failą.
+Skaidrės ir lentelės redaguojamos. Kiekvienoje yra pranešėjo pastabos.
+Visos 25 skaidrės atvaizduotos ir vizualiai peržiūrėtos.
+PowerPoint programoje pristatymas nebuvo atidarytas.
+
+Skaidrių tekstas ir pastabos: nd2/slides.json.
+Kūrimo kodas: nd2/slides.mjs (callback gyvai Artifact Session aplinkai).
+Skaidrių stilius paremtas nd2/sources/PSK ND1.pptx:
+tamsus fonas, žydras schemos motyvas, Tw Cen MT, juodos/pilkos lentelės.
+
+Gynimo vadovas: nd2/ND2_GYNIMO_VADOVAS.html.
+Visos prieš/po lentelės: nd2/REZULTATAI.html.

@@ -1,0 +1,38 @@
+{
+  "source": "read_thread, user-facing messages only",
+  "threadId": "01a251d7-d6fe-76c0-b7a7-ea4a7cc9af9e",
+  "title": "Atlikti PSK ND2 refaktoringą",
+  "page": 2,
+  "messages": [
+    {
+      "type": "agentMessage",
+      "id": "msg_0b1f15c6a8291893016b170065bd9c87d28e78ae242bbef439",
+      "text": "Radau ir tavo vietinę kopiją darbalaukyje: jos `HEAD` yra `595514c`, šaka `develop`, o darbo medyje yra neįtrauktas failas `Praktine_PS_proceso_diagrama.md`. Šios kopijos nekeisiu. ND2 darysiu atskirame darbo aplanke ir šakoje nuo šio commit.\n\nND1 skaidrės patvirtina visas keturias pasiūlytas vietas. Testuose specialiai užfiksuosiu ir dabartinius ypatumus: skelbimų be vietovės filtravimą bei tai, kad CV sukūrimo ir atnaujinimo atsakymai neturi `updated_at`. Taip šių elgesio pokyčių netyčia neįmaišysime į refaktoringą.\n",
+      "phase": "commentary"
+    },
+    {
+      "type": "agentMessage",
+      "id": "msg_0b1f15c6a8291893016b17016aff3887d28bcae11fc6c67541",
+      "text": "Esami projekto testai praėjo: 107 iš 107. Nauji testai jau dengia visų keturių pasirinktų vietų šakas; dabar tikslinu jų tikrinimo kodą ir matavimo skriptus prieš užfiksuodamas pradinę versiją.\n\nVienas svarbus patikrinimo rezultatas: vietinio `595514c` ir GitHub `main` commit `f99efb9` failų medžiai sutampa, nors commit istorija skiriasi. Taigi pasirinkta vietinė pradžia turi tą patį programos kodą kaip atsisiųsta `main` versija.\n",
+      "phase": "commentary"
+    },
+    {
+      "type": "agentMessage",
+      "id": "msg_0b1f15c6a8291893016b170239efc887d2ba3f9d0819b8a067",
+      "text": "Pradinė palyginimo versija jau užfiksuota: `c9d328a` (`nd2-before`). Joje yra testai ir analizės įrankiai, o programos failai dar nepakeisti. Praėjo 124 nauji vienetų testai ir 107 esami testai; pasirinktos srities eilučių, šakų ir funkcijų padengimas – 100 %.\n\nMI pavyko atkartoti tuo pačiu „es6-plato“ varikliu: `jobs.js` – 75,220, CV validacija – 75,591, CV maršrutai – 85,124 iš 171. Šios reikšmės sutampa su ND1 apvalinimu. Toliau kiekvieną iš keturių refaktoringų atliksiu ir patikrinsiu atskirai.\n",
+      "phase": "commentary"
+    },
+    {
+      "type": "agentMessage",
+      "id": "msg_0b1f15c6a8291893016b17030afe3887d2a810654fff4492de",
+      "text": "Visi keturi refaktoringai atlikti, testai praėjo po kiekvieno. Bendras pasirinktų keturių failų maksimalus CC sumažėjo nuo 29 iki 12, maksimalus Cognitive – nuo 26 iki 10, o statinės analizės radinių liko 5 iš 13.\n\nRezultatai nėra vienodi visur: iškėlus `loadJobs` puslapių gavimą, tos srities CC suma padidėjo nuo 13 iki 14, o Cognitive suma liko 15. Tai aiškiai parodysiu ataskaitoje – funkcijas lengviau skaityti atskirai, bet pats puslapiavimo algoritmas nepasidarė paprastesnis. Dabar tikrinu abi išsaugotas versijas atskiruose aplankuose ir ruošiu demonstraciją su izoliuotomis DB.\n",
+      "phase": "commentary"
+    },
+    {
+      "type": "agentMessage",
+      "id": "msg_0b1f15c6a8291893016b17035b2bb487d29689f9a9cb307601",
+      "text": "Abi išsaugotos versijos atskiruose `git worktree` aplankuose pakartotinai praėjo tuos pačius testus ir matavimus. Paleidau ir tikrą „JobSeeker“ serverį abiem versijoms: prieš – 3101, po – 3102 prievade. Kiekviena naudoja atskirą demonstracinę SQLite duomenų bazę.\n\nPristatymui naudoju „Presentations“ įgūdį. Perimsiu ND1 skaidrių stilių, o ilgus paaiškinimus, komandas ir atsakymus į gynimo klausimus sudėsiu į atskirą vadovą.\n",
+      "phase": "commentary"
+    }
+  ]
+}

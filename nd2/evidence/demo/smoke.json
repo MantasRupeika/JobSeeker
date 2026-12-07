@@ -1,0 +1,240 @@
+{
+  "node": "v24.22.3",
+  "result": "passed",
+  "results": [
+    {
+      "label": "before",
+      "port": 3101,
+      "checks": [
+        "real login",
+        "3 API jobs including null location",
+        "2 visible UI jobs",
+        "SQL filters and pagination",
+        "invalid salary HTTP 400",
+        "CV create/list/update/delete",
+        "updated_at response asymmetry",
+        "UI location filter",
+        "UI authenticated save",
+        "UI invalid salary",
+        "no JS page errors"
+      ],
+      "mapLibraryLoaded": true,
+      "networkErrors": [
+        {
+          "url": "https://a.basemaps.cartocdn.com/light_all/7/72/40.png",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://d.basemaps.cartocdn.com/light_all/7/72/39.png",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://d.basemaps.cartocdn.com/light_all/7/71/40.png",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://b.basemaps.cartocdn.com/light_all/7/73/40.png",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://b.basemaps.cartocdn.com/light_all/7/72/41.png",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://c.basemaps.cartocdn.com/light_all/7/71/39.png",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://a.basemaps.cartocdn.com/light_all/7/73/39.png",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://a.basemaps.cartocdn.com/light_all/7/71/41.png",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://c.basemaps.cartocdn.com/light_all/7/73/41.png",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "apiShape": {
+        "jobs": {
+          "jobs": [
+            {
+              "id": 1,
+              "title": "JavaScript programuotojas",
+              "company": "ND2 demonstracija",
+              "location": "Vilnius",
+              "lat": 54.6872,
+              "lng": 25.2797,
+              "salaryMin": 1800,
+              "salaryMax": 2600,
+              "jobType": "full-time",
+              "url": "https://example.test/jobs/1",
+              "scrapedAt": "2026-12-01 12:00:00"
+            },
+            {
+              "id": 2,
+              "title": "Testuotojas",
+              "company": "ND2 demonstracija",
+              "location": "Kaunas",
+              "lat": 54.8985,
+              "lng": 23.9036,
+              "salaryMin": 1400,
+              "salaryMax": 2100,
+              "jobType": "contract",
+              "url": "https://example.test/jobs/2",
+              "scrapedAt": "2026-12-01 11:00:00"
+            },
+            {
+              "id": 3,
+              "title": "Skelbimas be vietovės",
+              "company": "ND2 demonstracija",
+              "location": null,
+              "lat": null,
+              "lng": null,
+              "salaryMin": 1200,
+              "salaryMax": 1900,
+              "jobType": "full-time",
+              "url": "https://example.test/jobs/3",
+              "scrapedAt": "2026-12-01 10:00:00"
+            }
+          ],
+          "pagination": {
+            "total": 3,
+            "page": 1,
+            "pageSize": 20,
+            "totalPages": 1
+          }
+        },
+        "pagination": {
+          "total": 1,
+          "page": 1,
+          "pageSize": 1,
+          "totalPages": 1
+        },
+        "invalid": {
+          "error": "salaryMin negali būti didesnis už salaryMax"
+        }
+      },
+      "pageErrors": []
+    },
+    {
+      "label": "after",
+      "port": 3102,
+      "checks": [
+        "real login",
+        "3 API jobs including null location",
+        "2 visible UI jobs",
+        "SQL filters and pagination",
+        "invalid salary HTTP 400",
+        "CV create/list/update/delete",
+        "updated_at response asymmetry",
+        "UI location filter",
+        "UI authenticated save",
+        "UI invalid salary",
+        "no JS page errors"
+      ],
+      "mapLibraryLoaded": true,
+      "networkErrors": [
+        {
+          "url": "https://a.basemaps.cartocdn.com/light_all/7/72/40.png",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://d.basemaps.cartocdn.com/light_all/7/72/39.png",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://d.basemaps.cartocdn.com/light_all/7/71/40.png",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://b.basemaps.cartocdn.com/light_all/7/73/40.png",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://b.basemaps.cartocdn.com/light_all/7/72/41.png",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://c.basemaps.cartocdn.com/light_all/7/71/39.png",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://a.basemaps.cartocdn.com/light_all/7/73/39.png",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://a.basemaps.cartocdn.com/light_all/7/71/41.png",
+          "error": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://c.basemaps.cartocdn.com/light_all/7/73/41.png",
+          "error": "net::ERR_ABORTED"
+        }
+      ],
+      "apiShape": {
+        "jobs": {
+          "jobs": [
+            {
+              "id": 1,
+              "title": "JavaScript programuotojas",
+              "company": "ND2 demonstracija",
+              "location": "Vilnius",
+              "lat": 54.6872,
+              "lng": 25.2797,
+              "salaryMin": 1800,
+              "salaryMax": 2600,
+              "jobType": "full-time",
+              "url": "https://example.test/jobs/1",
+              "scrapedAt": "2026-12-01 12:00:00"
+            },
+            {
+              "id": 2,
+              "title": "Testuotojas",
+              "company": "ND2 demonstracija",
+              "location": "Kaunas",
+              "lat": 54.8985,
+              "lng": 23.9036,
+              "salaryMin": 1400,
+              "salaryMax": 2100,
+              "jobType": "contract",
+              "url": "https://example.test/jobs/2",
+              "scrapedAt": "2026-12-01 11:00:00"
+            },
+            {
+              "id": 3,
+              "title": "Skelbimas be vietovės",
+              "company": "ND2 demonstracija",
+              "location": null,
+              "lat": null,
+              "lng": null,
+              "salaryMin": 1200,
+              "salaryMax": 1900,
+              "jobType": "full-time",
+              "url": "https://example.test/jobs/3",
+              "scrapedAt": "2026-12-01 10:00:00"
+            }
+          ],
+          "pagination": {
+            "total": 3,
+            "page": 1,
+            "pageSize": 20,
+            "totalPages": 1
+          }
+        },
+        "pagination": {
+          "total": 1,
+          "page": 1,
+          "pageSize": 1,
+          "totalPages": 1
+        },
+        "invalid": {
+          "error": "salaryMin negali būti didesnis už salaryMax"
+        }
+      },
+      "pageErrors": []
+    }
+  ]
+}

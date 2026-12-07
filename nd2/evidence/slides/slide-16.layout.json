@@ -1,0 +1,22 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/xh693k","index":15,"layout":{"id":"ly/8z6hcny1","name":"Blank"},"backgroundColor":"rgba(23,27,32,1)","position":{"left":0,"top":0,"width":1280,"height":720}},
+"elements":[
+{"id":"sh/f6l4vu90","kind":"shape","position":{"left":15,"top":0,"width":1.6,"height":200},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/e5s3mp8f","kind":"shape","position":{"left":9,"top":194,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/i107uxsn","kind":"shape","position":{"left":30,"top":0,"width":1.6,"height":150},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/3m9832t8","kind":"shape","position":{"left":24,"top":144,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/4nipw7at","kind":"shape","position":{"left":45,"top":0,"width":1.6,"height":105},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/5obq5cbe","kind":"shape","position":{"left":39,"top":99,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/ux07qxsr","kind":"shape","position":{"left":16,"top":500,"width":1.6,"height":220},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/vy98z2tc","kind":"shape","position":{"left":10,"top":494,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/gzipsnax","kind":"shape","position":{"left":33,"top":565,"width":1.6,"height":155},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/h0rq1sbi","kind":"shape","position":{"left":27,"top":559,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/6tg7mdsv","kind":"shape","position":{"left":1260,"top":0,"width":1.6,"height":170},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/7upovit0","kind":"shape","position":{"left":1254,"top":164,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/pofa1gvy","kind":"shape","position":{"left":1240,"top":540,"width":1.6,"height":180},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/on6t8bud","kind":"shape","position":{"left":1234,"top":534,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/nmdsz6ds","kind":"textbox","name":"Title","position":{"left":120,"top":72,"width":1050,"height":66},"text":"MI matuotas tuo pačiu ND1 varikliu","style":{"fontSize":42.67,"typeface":"Arial","color":"#FFFFFF","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"tb/dwzml8r6","kind":"table","position":{"left":120,"top":220,"width":1040,"height":300},"text":"Failas\tMI prieš /171\tMI po /171\tPokytis\njob-search.js\t108,46\t109,20\t+0,74\nroutes/jobs.js\t75,22\t90,08\t+14,86\nvalidation/cv.js\t75,59\t96,56\t+20,97\nroutes/cv.js\t85,12\t92,76\t+7,63","rows":5,"cols":4},
+{"id":"sh/1kvaxgvm","kind":"textbox","name":"Qualification","position":{"left":125,"top":592,"width":1035,"height":48},"text":"Tas pats es6-plato variklis. Pokytis skaičiuotas iš neapvalintų reikšmių.","style":{"fontSize":24,"typeface":"Arial","color":"#BDECF5","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/0jmt4bu1","kind":"textbox","name":"Source","position":{"left":120,"top":660,"width":1000,"height":30},"text":"Šaltinis: nd2/measure.cjs ir *.plato.json","style":{"fontSize":14.67,"typeface":"Arial","color":"#ADB7C0","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/fidsv6dg","kind":"textbox","name":"Page","position":{"left":1160,"top":660,"width":40,"height":30},"text":"16","style":{"fontSize":16,"typeface":"Arial","color":"#ADB7C0","alignment":"left"},"geometry":"rect","lineWidth":0}
+]}

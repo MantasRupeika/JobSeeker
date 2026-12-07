@@ -1,0 +1,11 @@
+PASS nd2/tests/load-jobs.test.cjs
+PASS nd2/tests/cv-routes.test.cjs
+PASS nd2/tests/jobs.test.cjs
+PASS nd2/tests/validation.test.cjs
+
+Test Suites: 4 passed, 4 total
+Tests:       124 passed, 124 total
+Snapshots:   0 total
+Time:        1.896 s, estimated 2 s
+Ran all test suites.
+Test results written to: nd2\runs\step2\tests.json

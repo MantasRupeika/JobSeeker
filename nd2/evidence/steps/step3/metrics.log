@@ -1,0 +1,89 @@
+{
+  "head": "c9c0e634d7c679b07878f9b5b49539fb08b023fc",
+  "totals": {
+    "functions": 44,
+    "ccMax": 29,
+    "ccSum": 196,
+    "cognitiveMax": 24,
+    "cognitiveSum": 127,
+    "findings": 7
+  },
+  "files": [
+    {
+      "file": "frontend/job-search.js",
+      "mi171": 109.2,
+      "allFunctions": {
+        "functions": 34,
+        "ccMax": 9,
+        "ccSum": 118,
+        "cognitiveMax": 9,
+        "cognitiveSum": 69
+      },
+      "selectedFunctions": {
+        "functions": 2,
+        "ccMax": 8,
+        "ccSum": 14,
+        "cognitiveMax": 9,
+        "cognitiveSum": 15
+      },
+      "findings": 2
+    },
+    {
+      "file": "backend/routes/jobs.js",
+      "mi171": 75.22,
+      "allFunctions": {
+        "functions": 2,
+        "ccMax": 29,
+        "ccSum": 30,
+        "cognitiveMax": 24,
+        "cognitiveSum": 24
+      },
+      "selectedFunctions": {
+        "functions": 2,
+        "ccMax": 29,
+        "ccSum": 30,
+        "cognitiveMax": 24,
+        "cognitiveSum": 24
+      },
+      "findings": 3
+    },
+    {
+      "file": "backend/validation/cv.js",
+      "mi171": 96.56,
+      "allFunctions": {
+        "functions": 2,
+        "ccMax": 11,
+        "ccSum": 17,
+        "cognitiveMax": 8,
+        "cognitiveSum": 13
+      },
+      "selectedFunctions": {
+        "functions": 2,
+        "ccMax": 11,
+        "ccSum": 17,
+        "cognitiveMax": 8,
+        "cognitiveSum": 13
+      },
+      "findings": 2
+    },
+    {
+      "file": "backend/routes/cv.js",
+      "mi171": 92.757,
+      "allFunctions": {
+        "functions": 6,
+        "ccMax": 11,
+        "ccSum": 31,
+        "cognitiveMax": 8,
+        "cognitiveSum": 21
+      },
+      "selectedFunctions": {
+        "functions": 6,
+        "ccMax": 11,
+        "ccSum": 31,
+        "cognitiveMax": 8,
+        "cognitiveSum": 21
+      },
+      "findings": 0
+    }
+  ]
+}

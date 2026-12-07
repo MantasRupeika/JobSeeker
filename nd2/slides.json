@@ -1,0 +1,751 @@
+[
+  {
+    "title": "PROGRAMŲ SISTEMŲ KOKYBĖ\nNAMŲ DARBAS 2",
+    "subtitle": "JobSeeker kodo refaktoringas\nAtliko Mantas Rupeika, PRIf 23/3, individualiai",
+    "source": "PSK ND1.pptx stilius, 2 Namų Darbas.html",
+    "cues": [
+      "Pristatysiu keturias ND1 nustatytas vietas ir faktiškai įrankiais išmatuotą pakeitimų poveikį."
+    ]
+  },
+  {
+    "title": "Keturi pakeitimai ir patikrinti rezultatai",
+    "subtitle": "Pasirinkti keturi JavaScript failai, programos elgesio sutartis išlaikyta",
+    "table": [
+      [
+        "Rodiklis",
+        "Prieš",
+        "Po"
+      ],
+      [
+        "Maksimalus CC",
+        29,
+        12
+      ],
+      [
+        "Maksimalus Cognitive",
+        26,
+        10
+      ],
+      [
+        "Statinės analizės radiniai",
+        13,
+        5
+      ],
+      [
+        "Nauji vienetų testai",
+        124,
+        124
+      ],
+      [
+        "Esami regresijos testai",
+        107,
+        107
+      ]
+    ],
+    "widths": [
+      560,
+      240,
+      240
+    ],
+    "tableHeight": 350,
+    "note": "Maksimumai apima visų keturių failų funkcijas, įskaitant naujus helperius.",
+    "source": "nd2/evidence/before ir after, metrics.json",
+    "cues": [
+      "Skaičiai gauti tais pačiais įrankiais ir tomis pačiomis taisyklėmis. Ne visi suminiai rodikliai pagerėjo."
+    ]
+  },
+  {
+    "title": "Vietų pasirinkimas pagal ND1",
+    "table": [
+      [
+        "Vieta",
+        "ND1 problema",
+        "Pertvarkymo tikslas"
+      ],
+      [
+        "loadJobs",
+        "CC 13, Cognitive 15",
+        "Atskirti puslapių gavimą"
+      ],
+      [
+        "routes/jobs.js",
+        "MI 75,22, vienas didelis handleris",
+        "Atskirti filtrų ir puslapiavimo logiką"
+      ],
+      [
+        "validation/cv.js",
+        "MI 75,59, trys vienodi blokai",
+        "Bendra teksto arba masyvo patikra"
+      ],
+      [
+        "routes/cv.js",
+        "Trys atsakymo formavimo kopijos",
+        "Bendra toCv funkcija"
+      ]
+    ],
+    "widths": [
+      240,
+      380,
+      420
+    ],
+    "tableHeight": 330,
+    "tableSize": 18,
+    "source": "PSK ND1.pptx, 6, 8, 12, 18 ir 27 skaidrės",
+    "cues": [
+      "Individualiai atlikau keturias vietas. Bendras bent keturių vietų reikalavimas galioja ir dirbant vienam."
+    ]
+  },
+  {
+    "title": "Versijų atsekamumas",
+    "table": [
+      [
+        "Versija",
+        "Commit SHA pradžia",
+        "Paskirtis"
+      ],
+      [
+        "Originalas",
+        "595514c643c0",
+        "Vietinio develop pradinis kodas"
+      ],
+      [
+        "Prieš",
+        "c9d328a08c4b",
+        "Testai ir įrankiai prieš programos pakeitimus"
+      ],
+      [
+        "Po",
+        "fcc0a2c172bf",
+        "Ketvirtas refaktoringas, visi testai praeina"
+      ]
+    ],
+    "widths": [
+      180,
+      280,
+      580
+    ],
+    "tableHeight": 280,
+    "note": "Šaka nd2/individual-refactoring. Atskiros nd2-before ir nd2-after worktree kopijos. Jokio remote push.",
+    "source": "Git log, nd2/evidence/history.txt",
+    "cues": [
+      "Prieš: c9d328a08c4bdb3d41038ea140d777074767a981. Po: fcc0a2c172bfc0f5ade980bcbe9397ca9aa6aa0c.",
+      "Originalas 595514c643c05a474a13f5c04ce3ba447c140ca4. Darbalaukio untracked failas paliktas nepakeistas. GitHub main f99efb9 turi tą patį failų medį kaip originalas."
+    ]
+  },
+  {
+    "title": "Fiksuotos įrankių versijos",
+    "table": [
+      [
+        "Įrankis",
+        "Versija",
+        "Paskirtis"
+      ],
+      [
+        "Node.js / pnpm",
+        "24.22.3 / 11.25.0",
+        "Vienoda paleidimo aplinka"
+      ],
+      [
+        "Jest / Istanbul instrumenter",
+        "29.7.0 / 6.0.3",
+        "Testai ir padengimas"
+      ],
+      [
+        "ESLint / SonarJS",
+        "9.39.1 / 3.0.5",
+        "CC, Cognitive, statinės taisyklės"
+      ],
+      [
+        "es6-plato / jo variklis",
+        "1.2.3 / 0.0.12",
+        "MI 0–171"
+      ],
+      [
+        "Babel parser / TypeScript",
+        "7.29.0 / 5.9.3",
+        "AST ir suderinamumas"
+      ]
+    ],
+    "widths": [
+      420,
+      240,
+      380
+    ],
+    "tableHeight": 350,
+    "tableSize": 18,
+    "source": "package.json, pnpm-lock.yaml, pnpm-workspace.yaml",
+    "cues": [
+      "Root ND2 paketas nekeičia backend package.json. Lock failas fiksuoja ir tranzityvias priklausomybes. TypeScript override pašalina nesuderinamos 7 versijos problemą."
+    ]
+  },
+  {
+    "title": "Pradiniai keturi kokybės rodikliai",
+    "subtitle": "CC ir Cognitive yra viso failo funkcijų maksimumai",
+    "table": [
+      [
+        "Failas",
+        "CC max",
+        "Cognitive max",
+        "MI /171",
+        "Radiniai"
+      ],
+      [
+        "job-search.js",
+        13,
+        15,
+        "108,46",
+        4
+      ],
+      [
+        "routes/jobs.js",
+        29,
+        24,
+        "75,22",
+        3
+      ],
+      [
+        "validation/cv.js",
+        26,
+        26,
+        "75,59",
+        4
+      ],
+      [
+        "routes/cv.js",
+        14,
+        11,
+        "85,12",
+        2
+      ]
+    ],
+    "widths": [
+      440,
+      130,
+      180,
+      160,
+      130
+    ],
+    "tableHeight": 300,
+    "source": "nd2/evidence/before/metrics.json",
+    "cues": [
+      "Prieš numatyta sumažinti didžiausias funkcijų reikšmes ir pasikartojimą. MI turėtų didėti, bet jis priklauso ir nuo funkcijų dydžio bei Halstead."
+    ]
+  },
+  {
+    "title": "Testai parašyti prieš refaktoringą",
+    "body": [
+      "124 charakterizacijos vienetų testai užfiksuoja dabartinius rezultatus ir klaidas.",
+      "DB mockai izoliuoja maršrutų logiką. Frontend AST testavimo prieiga iškerpa tikras funkcijas.",
+      "107 esami projekto testai papildomai tikrina regresijas.",
+      "Po kiekvieno atskiro pakeitimo paleisti tie patys testai ir analizė."
+    ],
+    "bodySize": 22,
+    "bodyStep": 83,
+    "source": "nd2/tests, nd2/evidence/steps ir before/after/tests.json",
+    "cues": [
+      "Testai negali būti parašyti vien pagal pageidaujamą refaktoringo rezultatą. Jie turi pirma praeiti su senu kodu. Unit testai tiesiogiai kviečia Express handlerius, middleware ir reali DB atskirai tikrinami integracijoje."
+    ]
+  },
+  {
+    "title": "Pasirinktos srities testų padengimas",
+    "table": [
+      [
+        "Rodiklis",
+        "Prieš",
+        "Po"
+      ],
+      [
+        "lines",
+        "178/178 (100 %)",
+        "186/186 (100 %)"
+      ],
+      [
+        "statements",
+        "181/181 (100 %)",
+        "189/189 (100 %)"
+      ],
+      [
+        "functions",
+        "9/9 (100 %)",
+        "15/15 (100 %)"
+      ],
+      [
+        "branches",
+        "175/175 (100 %)",
+        "147/147 (100 %)"
+      ]
+    ],
+    "widths": [
+      400,
+      320,
+      320
+    ],
+    "tableHeight": 310,
+    "note": "Frontend apimtis: loadJobs ir naujasis fetchAllJobs. Backend: visi trys pasirinkti failai.",
+    "source": "before/after/coverage/coverage-summary.json",
+    "cues": [
+      "Tai nėra viso projekto 100 %. Sumažėjęs šakų skaičius atsiranda pašalinus dubliuotą CV logiką. 100 % šakų neįrodo visų įvesčių kombinacijų teisingumo."
+    ]
+  },
+  {
+    "title": "1. Darbo skelbimų puslapių gavimas",
+    "columns": [
+      {
+        "heading": "Prieš: loadJobs daro abu darbus",
+        "text": "Gauna pirmą puslapį\nCiklu gauna likusius puslapius\nFiltruoja vietoves\nValdo sąsajos būseną ir klaidas"
+      },
+      {
+        "heading": "Po: dvi aiškios atsakomybės",
+        "text": "fetchAllJobs(filterState)\nGauna puslapius ir filtruoja.\n\nloadJobs()\nValdo užklausos ir sąsajos būseną."
+      }
+    ],
+    "note": "loadJobs CC 13 / 8, Cognitive 15 / 9. Helperio CC 6, Cognitive 6.",
+    "source": "frontend/job-search.js, commit 313a538",
+    "cues": [
+      "Nuoseklus užklausų vykdymas išlaikytas. Vietovės filtras liko. Senos užklausos vis dar ignoruojamos pagal requestId. SRP čia taikomas funkcijų atsakomybėms."
+    ]
+  },
+  {
+    "title": "Sudėtingumas nepasislėpė helperyje",
+    "table": [
+      [
+        "Sritis",
+        "CC max",
+        "CC suma",
+        "Cognitive max",
+        "Cognitive suma"
+      ],
+      [
+        "loadJobs prieš",
+        13,
+        13,
+        15,
+        15
+      ],
+      [
+        "loadJobs + fetchAllJobs po",
+        8,
+        14,
+        9,
+        15
+      ]
+    ],
+    "widths": [
+      460,
+      145,
+      145,
+      145,
+      145
+    ],
+    "tableHeight": 230,
+    "note": "CC suma padidėjo dėl papildomos funkcijos bazinio kelio. Cognitive suma nepasikeitė.",
+    "source": "metrics.json, selectedFunctions ir functions",
+    "cues": [
+      "Vien funkcijos maksimumo sumažėjimas neįrodo algoritminio supaprastinimo. Čia gerėja skaitymo struktūra, o puslapiavimo sprendimų skaičius iš esmės išliko."
+    ]
+  },
+  {
+    "title": "2. CV pasikartojančios validacijos",
+    "columns": [
+      {
+        "heading": "Prieš: trys taisyklių kopijos",
+        "text": "experience: tekstas arba masyvas\neducation: tekstas arba masyvas\nskills: tekstas arba masyvas\n\nKiekvienoje kopijoje riba 5000."
+      },
+      {
+        "heading": "Po: validateTextOrArray",
+        "text": "validateTextOrArray(\n  experience, \"experience\", errors\n)\n\nTa pati patikra taikoma visiems trims laukams."
+      }
+    ],
+    "note": "Failo CC suma 26 / 17, Cognitive suma 26 / 13. Klaidos ir jų eilė išlaikytos.",
+    "source": "backend/validation/cv.js, commit c947a9a",
+    "cues": [
+      "Helperis turi vieną aiškią taisyklę. null ir undefined praleidžiami, masyvo turinys papildomai netikrinamas, tekstas netrumpinamas. DRY pašalina tris kopijas, KISS išvengia bendro validavimo karkaso."
+    ]
+  },
+  {
+    "title": "3. CV atsakymų formavimas",
+    "columns": [
+      {
+        "heading": "Prieš: trys objektų kopijos",
+        "text": "GET sąraše\nPOST atsakyme\nPUT atsakyme\n\nVisur kartojamas JSON.parse."
+      },
+      {
+        "heading": "Po: viena toCv(cv)",
+        "text": "Bendras laukų ir JSON formavimas.\n\nGET papildomai prideda updated_at.\nPOST ir PUT jo toliau negrąžina."
+      }
+    ],
+    "note": "Failo CC suma 36 / 31, Cognitive suma 27 / 21. MI 85,12 / 92,76.",
+    "source": "backend/routes/cv.js, commit c9c0e63",
+    "cues": [
+      "updated_at asimetrija išlaikyta sąmoningai. Jos taisymas būtų atskiras funkcionalumo pakeitimas. GRASP Information Expert: atsakymo laukų žinios vienoje funkcijoje."
+    ]
+  },
+  {
+    "title": "4. Darbo skelbimų filtrų logika",
+    "body": [
+      "parseSalaryRange tikrina atlyginimo parametrus ir jų eilę.",
+      "buildJobFilters formuoja WHERE sąlygas ir parametrų seką.",
+      "parsePagination tikrina puslapį, dydį ir numatytąsias reikšmes.",
+      "Handleris išlaiko SQL vykdymą, laukų formavimą ir HTTP atsakymą."
+    ],
+    "bodySize": 22,
+    "bodyStep": 80,
+    "note": "Handlerio CC 29 / 4. Visų failo funkcijų maksimumas po pakeitimo: 12.",
+    "source": "backend/routes/jobs.js, commit fcc0a2c",
+    "cues": [
+      "Pagalbinės funkcijos yra tame pačiame modulyje, todėl naujų modulių priklausomybių neatsirado. SQL ir klaidų prioritetas liko tokie patys. DB ir HTTP atskyrimas dar nėra pilna repository architektūra."
+    ]
+  },
+  {
+    "title": "Ciklomatinio sudėtingumo palyginimas",
+    "table": [
+      [
+        "Failas",
+        "Max prieš",
+        "Max po",
+        "Suma prieš",
+        "Suma po"
+      ],
+      [
+        "job-search.js",
+        13,
+        9,
+        117,
+        118
+      ],
+      [
+        "routes/jobs.js",
+        29,
+        12,
+        30,
+        35
+      ],
+      [
+        "validation/cv.js",
+        26,
+        11,
+        26,
+        17
+      ],
+      [
+        "routes/cv.js",
+        14,
+        11,
+        36,
+        31
+      ],
+      [
+        "Visi keturi failai",
+        29,
+        12,
+        209,
+        201
+      ]
+    ],
+    "widths": [
+      440,
+      150,
+      150,
+      150,
+      150
+    ],
+    "tableHeight": 340,
+    "note": "Įtrauktos visos funkcijos ir nauji helperiai. Funkcijų skaičius: 41 / 47.",
+    "source": "nd2/evidence/before ir after, metrics.json",
+    "cues": [
+      "jobs failo CC suma padidėjo 30 iki 35. Dalis priežasties yra trijų helperių baziniai keliai, taip pat papildomas rezultatų error tikrinimas handleryje."
+    ]
+  },
+  {
+    "title": "Cognitive sudėtingumo palyginimas",
+    "table": [
+      [
+        "Failas",
+        "Max prieš",
+        "Max po",
+        "Suma prieš",
+        "Suma po"
+      ],
+      [
+        "job-search.js",
+        15,
+        9,
+        69,
+        69
+      ],
+      [
+        "routes/jobs.js",
+        24,
+        10,
+        24,
+        26
+      ],
+      [
+        "validation/cv.js",
+        26,
+        8,
+        26,
+        13
+      ],
+      [
+        "routes/cv.js",
+        11,
+        8,
+        27,
+        21
+      ],
+      [
+        "Visi keturi failai",
+        26,
+        10,
+        146,
+        129
+      ]
+    ],
+    "widths": [
+      440,
+      150,
+      150,
+      150,
+      150
+    ],
+    "tableHeight": 340,
+    "note": "jobs failo suma 24 / 26. Frontend failo suma 69 / 69.",
+    "source": "nd2/evidence/before ir after, metrics.json",
+    "cues": [
+      "Nepasikeitusi arba pablogėjusi suma įtraukiama į išvadas. Tikras pasikartojimo mažinimo laimėjimas matomas CV validacijoje ir toCv."
+    ]
+  },
+  {
+    "title": "MI matuotas tuo pačiu ND1 varikliu",
+    "table": [
+      [
+        "Failas",
+        "MI prieš /171",
+        "MI po /171",
+        "Pokytis"
+      ],
+      [
+        "job-search.js",
+        "108,46",
+        "109,20",
+        "+0,74"
+      ],
+      [
+        "routes/jobs.js",
+        "75,22",
+        "90,08",
+        "+14,86"
+      ],
+      [
+        "validation/cv.js",
+        "75,59",
+        "96,56",
+        "+20,97"
+      ],
+      [
+        "routes/cv.js",
+        "85,12",
+        "92,76",
+        "+7,63"
+      ]
+    ],
+    "widths": [
+      440,
+      200,
+      200,
+      200
+    ],
+    "tableHeight": 300,
+    "note": "Tas pats es6-plato variklis. Pokytis skaičiuotas iš neapvalintų reikšmių.",
+    "source": "nd2/measure.cjs ir *.plato.json",
+    "cues": [
+      "ND1 trijų backend failų MI reikšmes atkartojome. MI yra sudėtinis modelis, o ne kokybės įrodymas. Kodo skaidymas trumpina vidutines funkcijas, todėl gali pats didinti MI."
+    ]
+  },
+  {
+    "title": "Statinės analizės radiniai",
+    "table": [
+      [
+        "Taisyklė",
+        "Prieš",
+        "Po"
+      ],
+      [
+        "max-lines-per-function",
+        5,
+        3
+      ],
+      [
+        "sonarjs/cognitive-complexity",
+        4,
+        0
+      ],
+      [
+        "complexity",
+        2,
+        0
+      ],
+      [
+        "sonarjs/no-collapsible-if",
+        2,
+        2
+      ],
+      [
+        "Iš viso",
+        13,
+        5
+      ]
+    ],
+    "widths": [
+      640,
+      200,
+      200
+    ],
+    "tableHeight": 340,
+    "tableSize": 18,
+    "note": "Matavimo slenkstis 0 nėra radinys. Kokybės slenksčiai: CC >15, Cognitive >10, funkcija >40 eilučių.",
+    "source": "measure.cjs staticRules ir before/after/metrics.json",
+    "cues": [
+      "Likę trys per ilgi metodai: updateMap, renderJobs ir jobs handleris. Likę du sujungiami if: email ir phone validacija. ND1 Semgrep ir viso projekto SonarQube auditas čia nekartotas."
+    ]
+  },
+  {
+    "title": "Kokį elgesį saugo testai",
+    "body": [
+      "Atlyginimų ribos, tuščios reikšmės, SQL parametrų ir klaidų tvarka.",
+      "CV JSON, prieigos tikrinimas handleriuose ir atsakymo laukų asimetrija.",
+      "Puslapių tvarka, pasenusių užklausų ignoravimas ir nesėkmių apdorojimas.",
+      "Tikras API, SQLite ir naršyklės srautas papildomai patikrinti abiem versijoms."
+    ],
+    "bodySize": 22,
+    "bodyStep": 83,
+    "source": "nd2/tests ir nd2/evidence/demo/smoke.json",
+    "cues": [
+      "Vienetų testai naudoja dublius. Integracinis smoke naudoja realų serverį, realią auth ir atskiras demonstracines SQLite bazes."
+    ]
+  },
+  {
+    "title": "Tikro puslapio demonstracija",
+    "subtitle": "Prieš: localhost:3101. Po: localhost:3102. Duomenų bazės atskiros",
+    "image": "evidence/demo/after-page.png",
+    "note": "Žymekliai veikia. Esamas CARTO fonas prašo API rakto abiejose versijose.",
+    "source": "nd2/evidence/demo, realaus puslapio ekrano nuotrauka",
+    "cues": [
+      "Naršyklėje parodyti paiešką pagal Vilnių, atlyginimo klaidą, išsaugojimą ir CV. Nepainioti išorinio žemėlapio apribojimo su refaktoringo rezultatu."
+    ]
+  },
+  {
+    "title": "Taikyti projektavimo principai",
+    "table": [
+      [
+        "Principas",
+        "Konkretus pritaikymas"
+      ],
+      [
+        "SRP, separation of concerns",
+        "Puslapių gavimas atskirtas nuo UI būsenos. Filtrų ir puslapiavimo taisyklės turi savo funkcijas."
+      ],
+      [
+        "DRY",
+        "Viena CV teksto patikra ir viena CV atsakymo formavimo funkcija."
+      ],
+      [
+        "KISS, high cohesion",
+        "Trumpi helperiai tame pačiame modulyje, vienas aiškus tikslas."
+      ],
+      [
+        "GRASP Information Expert",
+        "CV atsakymo laukų žinios sutelktos toCv funkcijoje."
+      ]
+    ],
+    "widths": [
+      300,
+      740
+    ],
+    "tableHeight": 350,
+    "tableSize": 19,
+    "source": "Keturių programos failų Git diff",
+    "cues": [
+      "Neteigiu, kad įgyvendinti visi SOLID principai. DIP architektūra neįvesta. Modulių dependency edge skaičius nepadidėjo, bet kiekybinio cohesion/coupling tyrimo šiame ND2 neatlikau."
+    ]
+  },
+  {
+    "title": "Ribotumai ir tolesni darbai",
+    "body": [
+      "jobs failo suminiai CC ir Cognitive padidėjo, nors didžiausia funkcija supaprastėjo.",
+      "loadJobs ir helperio Cognitive suma liko 15. Algoritmo sudėtingumas iš esmės išliko.",
+      "Liko penki statiniai radiniai. 100 % pasirinktos srities padengimas neapima viso projekto.",
+      "updated_at, skelbimų be vietovės ir CARTO rakto klausimai palikti atskiriems darbams."
+    ],
+    "bodySize": 21,
+    "bodyStep": 86,
+    "source": "nd2/evidence/before ir after, metrics.json ir tikro puslapio patikra",
+    "cues": [
+      "Ateityje galima atskirti SQL nuo HTTP ir papildyti integracinius testus. Funkcinius taisymus pradėti su atskiromis elgesio specifikacijomis."
+    ]
+  },
+  {
+    "title": "Bendrosios išvados",
+    "body": [
+      "Pašalinau CV validacijos ir atsakymų formavimo pasikartojimą.",
+      "Visų keturių failų MI padidėjo. Bendros CC ir Cognitive sumos sumažėjo.",
+      "Tos pačios testų sutartys praėjo prieš ir po pakeitimų, taip pat realaus puslapio patikra.",
+      "Refaktoringo vertę pagrindžia kodas, testai ir kelios metrikos kartu."
+    ],
+    "bodySize": 23,
+    "bodyStep": 84,
+    "source": "before/after rezultatai ir nd2/evidence/refactoring.diff",
+    "cues": [
+      "Svarbiausias praktinis pokytis: taisyklės turi aiškias vietas, o ateities keitimams jau yra regresijos testai."
+    ]
+  },
+  {
+    "title": "AI naudojimo deklaracija",
+    "body": [
+      "Naudotas ChatGPT / Codex: kodo analizei, testams, refaktoringui, matavimo skriptams ir ataskaitai.",
+      "Skaičius patikrino realūs ESLint, SonarJS, Plato ir Jest paleidimai.",
+      "Elgesį papildomai tikrino realaus serverio ir naršyklės scenarijai.",
+      "Studentas turi išsaugoti AI pokalbius, pats pakartoti komandas ir gebėti paaiškinti kodą."
+    ],
+    "bodySize": 22,
+    "bodyStep": 85,
+    "source": "2 Namų Darbas.html, AI naudojimo gairės",
+    "cues": [
+      "AI nėra galutinis metrikų ar klaidų vertinimo šaltinis. Kodo autorystės ir pagalbos apimtis deklaruojama atvirai. Ši skaidrė neteigia, kad Mantas jau asmeniškai pakartojo visą gynimą."
+    ]
+  },
+  {
+    "title": "Gyvas rezultatų atkartojimas",
+    "body": [
+      "1. git log ir git diff: parodyti testų commit ir keturis pakeitimus.",
+      "2. nd2-before worktree: node nd2/verify.cjs gyvai-pries.",
+      "3. nd2-after worktree: node nd2/verify.cjs gyvai-po.",
+      "4. Atverti coverage HTML ir metrics.json, tada abi veikiančias puslapio versijas."
+    ],
+    "bodySize": 22,
+    "bodyStep": 85,
+    "note": "Konkrečios Windows komandos, klaidų sprendimas ir klausimai pateikti atskirame gynimo vadove.",
+    "source": "nd2/ND2_GYNIMO_VADOVAS.html",
+    "cues": [
+      "Patogiausia naudoti du terminalus ir atskirus worktree aplankus. Išsamus vadovas nustato NODE_PATH bendrai įrankių instaliacijai."
+    ]
+  },
+  {
+    "title": "Šaltiniai ir įrodymai",
+    "body": [
+      "ND1: PSK ND1.pptx. Užduotis: 2 Namų Darbas.html.",
+      "Saugykla: github.com/MantasRupeika/JobSeeker. Vietinė ND2 šaka ir tagai.",
+      "nd2/evidence: testų JSON, padengimas, metrikos, Git diff ir demonstracijos įrodymai.",
+      "ESLint complexity dokumentacija, SonarSource SonarJS ir es6-plato variklio kodas."
+    ],
+    "bodySize": 21,
+    "bodyStep": 84,
+    "source": "nd2/sources, nd2/METODIKA.md, nd2/evidence",
+    "cues": [
+      "https://eslint.org/docs/latest/rules/complexity",
+      "https://github.com/SonarSource/SonarJS",
+      "https://github.com/the-simian/es6-plato"
+    ]
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "FirstLine": "cd C:\\Users\\manta\\Documents\\ChatGPT\\Studijos\\JobSeeker",
+    "Errors": []
+  },
+  {
+    "FirstLine": "git worktree add --detach ..\\JobSeeker-ND2-before nd2-before",
+    "Errors": []
+  },
+  {
+    "FirstLine": "cd C:\\Users\\manta\\Documents\\ChatGPT\\Studijos\\JobSeeker",
+    "Errors": []
+  },
+  {
+    "FirstLine": "& $nd2Node ..\\JobSeeker-ND2-before\\nd2\\verify.cjs gyvai-pries",
+    "Errors": []
+  },
+  {
+    "FirstLine": "# Vienetų testai ir coverage pasirinktoje versijoje",
+    "Errors": []
+  },
+  {
+    "FirstLine": "Start-Process .\\nd2\\evidence\\before\\coverage\\index.html",
+    "Errors": []
+  },
+  {
+    "FirstLine": "# Pagrindiniame ND2 aplanke, tik demonstracijai",
+    "Errors": []
+  },
+  {
+    "FirstLine": "& $nd2Node nd2/smoke.cjs",
+    "Errors": []
+  }
+]

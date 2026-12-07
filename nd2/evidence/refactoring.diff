@@ -1,0 +1,314 @@
+diff --git a/backend/routes/cv.js b/backend/routes/cv.js
+index a683644..56f9abe 100644
+--- a/backend/routes/cv.js
++++ b/backend/routes/cv.js
+@@ -5,6 +5,20 @@ const { validateCvInput } = require('../validation/cv');
+ 
+ const router = express.Router();
+ 
++function toCv(cv) {
++  return {
++    id: cv.id,
++    user_id: cv.user_id,
++    name: cv.name,
++    email: cv.email,
++    phone: cv.phone,
++    experience: cv.experience ? JSON.parse(cv.experience) : null,
++    education: cv.education ? JSON.parse(cv.education) : null,
++    skills: cv.skills ? JSON.parse(cv.skills) : null,
++    created_at: cv.created_at,
++  };
++}
++
+ router.get('/', authMiddleware, (req, res) => {
+   try {
+     const rows = db
+@@ -12,15 +26,7 @@ router.get('/', authMiddleware, (req, res) => {
+       .all(req.user.id);
+ 
+     const result = rows.map((cv) => ({
+-      id: cv.id,
+-      user_id: cv.user_id,
+-      name: cv.name,
+-      email: cv.email,
+-      phone: cv.phone,
+-      experience: cv.experience ? JSON.parse(cv.experience) : null,
+-      education: cv.education ? JSON.parse(cv.education) : null,
+-      skills: cv.skills ? JSON.parse(cv.skills) : null,
+-      created_at: cv.created_at,
++      ...toCv(cv),
+       updated_at: cv.updated_at,
+     }));
+ 
+@@ -59,17 +65,7 @@ router.post('/', authMiddleware, (req, res) => {
+ 
+     const cv = db.prepare('SELECT * FROM cvs WHERE id = ?').get(result.lastInsertRowid);
+ 
+-    return res.status(201).json({
+-      id: cv.id,
+-      user_id: cv.user_id,
+-      name: cv.name,
+-      email: cv.email,
+-      phone: cv.phone,
+-      experience: cv.experience ? JSON.parse(cv.experience) : null,
+-      education: cv.education ? JSON.parse(cv.education) : null,
+-      skills: cv.skills ? JSON.parse(cv.skills) : null,
+-      created_at: cv.created_at,
+-    });
++    return res.status(201).json(toCv(cv));
+   } catch (err) {
+     console.error(err);
+     return res.status(500).json({ error: 'Serverio klaida' });
+@@ -110,17 +106,7 @@ router.put('/:id', authMiddleware, (req, res) => {
+ 
+     const updated = db.prepare('SELECT * FROM cvs WHERE id = ?').get(cvId);
+ 
+-    return res.status(200).json({
+-      id: updated.id,
+-      user_id: updated.user_id,
+-      name: updated.name,
+-      email: updated.email,
+-      phone: updated.phone,
+-      experience: updated.experience ? JSON.parse(updated.experience) : null,
+-      education: updated.education ? JSON.parse(updated.education) : null,
+-      skills: updated.skills ? JSON.parse(updated.skills) : null,
+-      created_at: updated.created_at,
+-    });
++    return res.status(200).json(toCv(updated));
+   } catch (err) {
+     console.error(err);
+     return res.status(500).json({ error: 'Serverio klaida' });
+diff --git a/backend/routes/jobs.js b/backend/routes/jobs.js
+index e159328..fbeb797 100644
+--- a/backend/routes/jobs.js
++++ b/backend/routes/jobs.js
+@@ -3,62 +3,79 @@ const db = require('../db/database');
+ 
+ const router = express.Router();
+ 
+-router.get('/', (req, res) => {
+-  try {
+-    const { jobType, location, salaryMin, salaryMax, page, pageSize } = req.query;
+-    const where = [];
+-    const params = [];
+-
+-    const hasSalaryMin = salaryMin !== undefined && String(salaryMin).trim() !== '';
+-    const hasSalaryMax = salaryMax !== undefined && String(salaryMax).trim() !== '';
+-
+-    const minValue = hasSalaryMin ? Number(salaryMin) : null;
+-    const maxValue = hasSalaryMax ? Number(salaryMax) : null;
+-
+-    if (hasSalaryMin && !Number.isFinite(minValue)) {
+-      return res.status(400).json({ error: 'salaryMin turi būti skaičius' });
+-    }
+-
+-    if (hasSalaryMax && !Number.isFinite(maxValue)) {
+-      return res.status(400).json({ error: 'salaryMax turi būti skaičius' });
+-    }
++function parseSalaryRange(salaryMin, salaryMax) {
++  const hasSalaryMin = salaryMin !== undefined && String(salaryMin).trim() !== '';
++  const hasSalaryMax = salaryMax !== undefined && String(salaryMax).trim() !== '';
++  const minValue = hasSalaryMin ? Number(salaryMin) : null;
++  const maxValue = hasSalaryMax ? Number(salaryMax) : null;
++
++  if (hasSalaryMin && !Number.isFinite(minValue)) {
++    return { error: 'salaryMin turi būti skaičius' };
++  }
++  if (hasSalaryMax && !Number.isFinite(maxValue)) {
++    return { error: 'salaryMax turi būti skaičius' };
++  }
++  if (hasSalaryMin && hasSalaryMax && minValue > maxValue) {
++    return { error: 'salaryMin negali būti didesnis už salaryMax' };
++  }
+ 
+-    if (hasSalaryMin && hasSalaryMax && minValue > maxValue) {
+-      return res.status(400).json({ error: 'salaryMin negali būti didesnis už salaryMax' });
+-    }
++  return { hasSalaryMin, hasSalaryMax, minValue, maxValue };
++}
+ 
+-    if (jobType && String(jobType).trim() !== '') {
+-      where.push("LOWER(COALESCE(job_type, '')) = LOWER(?)");
+-      params.push(String(jobType).trim());
+-    }
++function buildJobFilters(jobType, location, salary) {
++  const { hasSalaryMin, hasSalaryMax, minValue, maxValue } = salary;
++  const where = [];
++  const params = [];
+ 
+-    if (location && String(location).trim() !== '') {
+-      where.push("LOWER(COALESCE(address, '')) LIKE LOWER(?)");
+-      params.push(`%${String(location).trim()}%`);
+-    }
++  if (jobType && String(jobType).trim() !== '') {
++    where.push("LOWER(COALESCE(job_type, '')) = LOWER(?)");
++    params.push(String(jobType).trim());
++  }
++  if (location && String(location).trim() !== '') {
++    where.push("LOWER(COALESCE(address, '')) LIKE LOWER(?)");
++    params.push(`%${String(location).trim()}%`);
++  }
++  if (hasSalaryMin) {
++    where.push('(COALESCE(salary_min, salary_max) IS NOT NULL AND COALESCE(salary_min, salary_max) >= ?)');
++    params.push(minValue);
++  }
++  if (hasSalaryMax) {
++    where.push('(COALESCE(salary_max, salary_min) IS NOT NULL AND COALESCE(salary_max, salary_min) <= ?)');
++    params.push(maxValue);
++  }
+ 
+-    if (hasSalaryMin) {
+-      where.push('(COALESCE(salary_min, salary_max) IS NOT NULL AND COALESCE(salary_min, salary_max) >= ?)');
+-      params.push(minValue);
+-    }
++  const whereClause = where.length > 0 ? ` WHERE ${where.join(' AND ')}` : '';
++  return { whereClause, params };
++}
+ 
+-    if (hasSalaryMax) {
+-      where.push('(COALESCE(salary_max, salary_min) IS NOT NULL AND COALESCE(salary_max, salary_min) <= ?)');
+-      params.push(maxValue);
+-    }
++function parsePagination(page, pageSize) {
++  const pageNum = page !== undefined && String(page).trim() !== '' ? Number(page) : 1;
++  const pageSizeNum = pageSize !== undefined && String(pageSize).trim() !== '' ? Number(pageSize) : 20;
+ 
+-    const whereClause = where.length > 0 ? ` WHERE ${where.join(' AND ')}` : '';
++  if (!Number.isInteger(pageNum) || pageNum < 1) {
++    return { error: 'page turi būti teigiamas sveikas skaičius' };
++  }
++  if (!Number.isInteger(pageSizeNum) || pageSizeNum < 1 || pageSizeNum > 100) {
++    return { error: 'pageSize turi būti sveikas skaičius nuo 1 iki 100' };
++  }
+ 
+-    const pageNum = page !== undefined && String(page).trim() !== '' ? Number(page) : 1;
+-    const pageSizeNum = pageSize !== undefined && String(pageSize).trim() !== '' ? Number(pageSize) : 20;
++  return { pageNum, pageSizeNum };
++}
+ 
+-    if (!Number.isInteger(pageNum) || pageNum < 1) {
+-      return res.status(400).json({ error: 'page turi būti teigiamas sveikas skaičius' });
++router.get('/', (req, res) => {
++  try {
++    const { jobType, location, salaryMin, salaryMax, page, pageSize } = req.query;
++    const salary = parseSalaryRange(salaryMin, salaryMax);
++    if (salary.error) {
++      return res.status(400).json({ error: salary.error });
+     }
+ 
+-    if (!Number.isInteger(pageSizeNum) || pageSizeNum < 1 || pageSizeNum > 100) {
+-      return res.status(400).json({ error: 'pageSize turi būti sveikas skaičius nuo 1 iki 100' });
++    const { whereClause, params } = buildJobFilters(jobType, location, salary);
++    const pagination = parsePagination(page, pageSize);
++    if (pagination.error) {
++      return res.status(400).json({ error: pagination.error });
+     }
++    const { pageNum, pageSizeNum } = pagination;
+ 
+     const offset = (pageNum - 1) * pageSizeNum;
+ 
+diff --git a/backend/validation/cv.js b/backend/validation/cv.js
+index c736ef8..5d8110f 100644
+--- a/backend/validation/cv.js
++++ b/backend/validation/cv.js
+@@ -3,6 +3,18 @@ const PHONE_REGEX = /^\+?[\d\s\-().]{7,20}$/;
+ const MAX_NAME_LENGTH = 100;
+ const MAX_TEXT_LENGTH = 5000;
+ 
++function validateTextOrArray(value, field, errors) {
++  if (value == null) {
++    return;
++  }
++
++  if (typeof value !== 'string' && !Array.isArray(value)) {
++    errors.push(`${field} turi būti tekstas arba masyvas`);
++  } else if (typeof value === 'string' && value.length > MAX_TEXT_LENGTH) {
++    errors.push(`${field} negali viršyti ${MAX_TEXT_LENGTH} simbolių`);
++  }
++}
++
+ function validateCvInput({ name, email, phone, experience, education, skills }) {
+   const errors = [];
+ 
+@@ -27,32 +39,9 @@ function validateCvInput({ name, email, phone, experience, education, skills })
+     }
+   }
+ 
+-  // experience: optional, must be string or array if provided
+-  if (experience != null) {
+-    if (typeof experience !== 'string' && !Array.isArray(experience)) {
+-      errors.push('experience turi būti tekstas arba masyvas');
+-    } else if (typeof experience === 'string' && experience.length > MAX_TEXT_LENGTH) {
+-      errors.push(`experience negali viršyti ${MAX_TEXT_LENGTH} simbolių`);
+-    }
+-  }
+-
+-  // education: optional, must be string or array if provided
+-  if (education != null) {
+-    if (typeof education !== 'string' && !Array.isArray(education)) {
+-      errors.push('education turi būti tekstas arba masyvas');
+-    } else if (typeof education === 'string' && education.length > MAX_TEXT_LENGTH) {
+-      errors.push(`education negali viršyti ${MAX_TEXT_LENGTH} simbolių`);
+-    }
+-  }
+-
+-  // skills: optional, must be string or array if provided
+-  if (skills != null) {
+-    if (typeof skills !== 'string' && !Array.isArray(skills)) {
+-      errors.push('skills turi būti tekstas arba masyvas');
+-    } else if (typeof skills === 'string' && skills.length > MAX_TEXT_LENGTH) {
+-      errors.push(`skills negali viršyti ${MAX_TEXT_LENGTH} simbolių`);
+-    }
+-  }
++  validateTextOrArray(experience, 'experience', errors);
++  validateTextOrArray(education, 'education', errors);
++  validateTextOrArray(skills, 'skills', errors);
+ 
+   return errors;
+ }
+diff --git a/frontend/job-search.js b/frontend/job-search.js
+index 19a63c3..a7d5c56 100644
+--- a/frontend/job-search.js
++++ b/frontend/job-search.js
+@@ -420,6 +420,21 @@
+     return data;
+   }
+ 
++  async function fetchAllJobs(filterState) {
++    var firstPage = await fetchJobsPage(filterState, 1);
++    var jobs = Array.isArray(firstPage.jobs) ? firstPage.jobs.slice() : [];
++    var totalPages = firstPage.pagination && firstPage.pagination.totalPages ? firstPage.pagination.totalPages : 1;
++
++    for (var page = 2; page <= totalPages; page += 1) {
++      var pageData = await fetchJobsPage(filterState, page);
++      if (Array.isArray(pageData.jobs)) {
++        jobs = jobs.concat(pageData.jobs);
++      }
++    }
++
++    return jobs.filter(hasValidLocation);
++  }
++
+   async function loadJobs() {
+     var filterState = getFilterState();
+     var validationError = validateFilterState(filterState);
+@@ -438,18 +453,7 @@
+     setMapStatus("Loading map data...", false);
+ 
+     try {
+-      var firstPage = await fetchJobsPage(filterState, 1);
+-      var jobs = Array.isArray(firstPage.jobs) ? firstPage.jobs.slice() : [];
+-      var totalPages = firstPage.pagination && firstPage.pagination.totalPages ? firstPage.pagination.totalPages : 1;
+-
+-      for (var page = 2; page <= totalPages; page += 1) {
+-        var pageData = await fetchJobsPage(filterState, page);
+-        if (Array.isArray(pageData.jobs)) {
+-          jobs = jobs.concat(pageData.jobs);
+-        }
+-      }
+-
+-      jobs = jobs.filter(hasValidLocation);
++      var jobs = await fetchAllJobs(filterState);
+ 
+       if (requestId !== activeRequestId) {
+         return;

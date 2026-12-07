@@ -1,0 +1,2314 @@
+{
+  "methodAggregate": {
+    "cyclomatic": 83,
+    "cyclomaticDensity": 28.328,
+    "halstead": {
+      "bugs": 4.761,
+      "difficulty": 45.84,
+      "effort": 654753.177,
+      "length": 1722,
+      "time": 36375.176,
+      "vocabulary": 314,
+      "volume": 14283.337,
+      "operands": {
+        "distinct": 285,
+        "total": 901,
+        "identifiers": [
+          "<anonymous>",
+          "API_BASE_URL",
+          "window",
+          "location",
+          "protocol",
+          "\"file:\"",
+          "\"http://localhost:3000\"",
+          "\"\"",
+          "TOKEN_STORAGE_KEY",
+          "\"jobseeker_jwt\"",
+          "RESULTS_PAGE_SIZE",
+          "100",
+          "FILTER_DEBOUNCE_MS",
+          "250",
+          "jobGrid",
+          "document",
+          "getElementById",
+          "\"jobGrid\"",
+          "jobCardTemplate",
+          "\"jobCardTemplate\"",
+          "jobsStatus",
+          "\"jobsStatus\"",
+          "jobsCount",
+          "\"jobsCount\"",
+          "jobMapElement",
+          "\"jobMap\"",
+          "jobMapStatus",
+          "\"jobMapStatus\"",
+          "jobTypeFilter",
+          "\"jobTypeFilter\"",
+          "locationFilter",
+          "\"locationFilter\"",
+          "salaryMinFilter",
+          "\"salaryMinFilter\"",
+          "salaryMaxFilter",
+          "\"salaryMaxFilter\"",
+          "renderedJobs",
+          "activeRequestId",
+          "0",
+          "filterDebounceId",
+          "null",
+          "mapInstance",
+          "markerLayer",
+          "mapUpdateToken",
+          "initializeMap",
+          "setStatus",
+          "message",
+          "isError",
+          "isLoading",
+          "textContent",
+          "classList",
+          "toggle",
+          "\"is-error\"",
+          "Boolean",
+          "\"is-loading\"",
+          "setMapStatus",
+          "formatSalary",
+          "salaryMin",
+          "salaryMax",
+          "min",
+          "Number",
+          "max",
+          "hasMin",
+          "isFinite",
+          "hasMax",
+          "\" - \"",
+          "\" EUR / month\"",
+          "\"From \"",
+          "\"Up to \"",
+          "\"Not specified\"",
+          "normalizeText",
+          "value",
+          "String",
+          "trim",
+          "hasValidLocation",
+          "job",
+          "length",
+          "parseNumberFilter",
+          "input",
+          "rawValue",
+          "parsedValue",
+          "getFilterState",
+          "jobType",
+          "validateFilterState",
+          "filterState",
+          "\"Minimum salary cannot be greater than maximum salary.\"",
+          "buildJobsUrl",
+          "page",
+          "params",
+          "URLSearchParams",
+          "set",
+          "\"page\"",
+          "\"pageSize\"",
+          "\"jobType\"",
+          "\"location\"",
+          "\"salaryMin\"",
+          "\"salaryMax\"",
+          "\"/api/jobs?\"",
+          "toString",
+          "formatJobTypeLabel",
+          "split",
+          "/[-_\\s]+/",
+          "filter",
+          "map",
+          "part",
+          "charAt",
+          "toUpperCase",
+          "slice",
+          "1",
+          "toLowerCase",
+          "join",
+          "\" \"",
+          "updateJobTypeFilterOptions",
+          "jobs",
+          "currentValue",
+          "distinctTypes",
+          "seenTypes",
+          "forEach",
+          "normalizedKey",
+          "true",
+          "push",
+          "unshift",
+          "innerHTML",
+          "allOption",
+          "createElement",
+          "\"option\"",
+          "\"All types\"",
+          "appendChild",
+          "sort",
+          "left",
+          "right",
+          "localeCompare",
+          "option",
+          "disabled",
+          "escapeHtml",
+          "replace",
+          "/&/g",
+          "\"&amp;\"",
+          "/</g",
+          "\"&lt;\"",
+          "/>/g",
+          "\"&gt;\"",
+          "/\\\"/g",
+          "\"&quot;\"",
+          "/'/g",
+          "\"&#39;\"",
+          "getToken",
+          "localStorage",
+          "getItem",
+          "saveJob",
+          "jobId",
+          "token",
+          "\"You must be logged in to save jobs.\"",
+          "false",
+          "response",
+          "fetch",
+          "\"/api/saved-jobs\"",
+          "method",
+          "\"POST\"",
+          "headers",
+          "\"Content-Type\"",
+          "\"application/json\"",
+          "\"Authorization\"",
+          "\"Bearer \"",
+          "body",
+          "JSON",
+          "stringify",
+          "data",
+          "json",
+          "ok",
+          "Error",
+          "error",
+          "\"Failed to save job.\"",
+          "\"Job saved successfully.\"",
+          "L",
+          "scrollWheelZoom",
+          "setView",
+          "55.1694",
+          "23.8813",
+          "7",
+          "tileLayer",
+          "\"https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png\"",
+          "subdomains",
+          "\"abcd\"",
+          "maxZoom",
+          "20",
+          "attribution",
+          "\"&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors &copy; <a href=\"https://carto.com/attributions\">CARTO</a>\"",
+          "addTo",
+          "layerGroup",
+          "\"Map is ready.\"",
+          "buildPopupHtml",
+          "jobUrl",
+          "url",
+          "\"<article class=\"map-job-card\">\"",
+          "\"<h3 class=\"map-job-title\">\"",
+          "title",
+          "\"Untitled role\"",
+          "\"</h3>\"",
+          "\"<p class=\"map-job-meta\"><span class=\"map-job-label\">Company:</span> \"",
+          "company",
+          "\"</p>\"",
+          "\"<p class=\"map-job-meta\"><span class=\"map-job-label\">Location:</span> \"",
+          "\"<p class=\"map-job-meta\"><span class=\"map-job-label\">Salary:</span> \"",
+          "\"<p class=\"map-job-meta\"><span class=\"map-job-label\">Type:</span> \"",
+          "\"<a class=\"map-job-link\" href=\"\"",
+          "\"\" target=\"_blank\" rel=\"noopener noreferrer\">Open listing</a>\"",
+          "\"</article>\"",
+          "getJobCoordinates",
+          "lat",
+          "lng",
+          "geocodingService",
+          "geocodeAddress",
+          "\"function\"",
+          "country",
+          "\"Lithuania\"",
+          "updateMap",
+          "updateToken",
+          "clearLayers",
+          "\"No jobs to plot for the current filters.\"",
+          "\"Updating map...\"",
+          "mappedJobs",
+          "Promise",
+          "all",
+          "coordinates",
+          "visibleJobs",
+          "\"No mappable jobs in the current results.\"",
+          "bounds",
+          "entry",
+          "marker",
+          "bindPopup",
+          "maxWidth",
+          "320",
+          "className",
+          "\"job-map-popup\"",
+          "11",
+          "fitBounds",
+          "padding",
+          "30",
+          "\" mapped jobs shown on the map.\"",
+          "renderJobs",
+          "\" jobs found\"",
+          "\"No jobs match current filters.\"",
+          "fragment",
+          "createDocumentFragment",
+          "clone",
+          "content",
+          "cloneNode",
+          "titleNode",
+          "querySelector",
+          "\".job-title\"",
+          "companyNode",
+          "\"[data-job=\"company\"]\"",
+          "locationNode",
+          "\"[data-job=\"location\"]\"",
+          "salaryNode",
+          "\"[data-job=\"salary\"]\"",
+          "saveButton",
+          "\"[data-job=\"save-button\"]\"",
+          "addEventListener",
+          "\"click\"",
+          "id",
+          "fetchJobsPage",
+          "\"Failed to load jobs.\"",
+          "fetchAllJobs",
+          "firstPage",
+          "Array",
+          "isArray",
+          "totalPages",
+          "pagination",
+          "2",
+          "pageData",
+          "concat",
+          "loadJobs",
+          "validationError",
+          "requestId",
+          "\"Loading jobs...\"",
+          "\"Loading map data...\"",
+          "\"0 jobs found\"",
+          "\"Map data could not be loaded.\"",
+          "scheduleLoadJobs",
+          "clearTimeout",
+          "setTimeout",
+          "\"input\"",
+          "\"change\""
+        ]
+      },
+      "operators": {
+        "distinct": 29,
+        "total": 821,
+        "identifiers": [
+          "()",
+          "function",
+          "var",
+          "=",
+          "||",
+          ".",
+          ":?",
+          "===",
+          "[]",
+          "if",
+          "! (prefix)",
+          "return",
+          "&&",
+          "+",
+          ">",
+          "{}",
+          ":",
+          "!==",
+          "new",
+          "try",
+          "throw",
+          "catch",
+          ",",
+          "typeof (prefix)",
+          "++ (prefix)",
+          "else",
+          "for",
+          "<=",
+          "+="
+        ]
+      }
+    },
+    "params": 32,
+    "sloc": {
+      "logical": 293,
+      "physical": 508
+    }
+  },
+  "settings": {
+    "commonjs": false,
+    "forin": false,
+    "logicalor": true,
+    "switchcase": true,
+    "trycatch": false,
+    "newmi": false
+  },
+  "classes": [],
+  "dependencies": [],
+  "errors": [],
+  "lineEnd": 508,
+  "lineStart": 1,
+  "maintainability": 109.2,
+  "methods": [
+    {
+      "cyclomatic": 5,
+      "cyclomaticDensity": 10.204,
+      "halstead": {
+        "bugs": 0.429,
+        "difficulty": 9.463,
+        "effort": 12179.085,
+        "length": 203,
+        "time": 676.616,
+        "vocabulary": 81,
+        "volume": 1286.99,
+        "operands": {
+          "distinct": 68,
+          "total": 99,
+          "identifiers": [
+            "API_BASE_URL",
+            "window",
+            "location",
+            "protocol",
+            "\"file:\"",
+            "\"http://localhost:3000\"",
+            "\"\"",
+            "TOKEN_STORAGE_KEY",
+            "\"jobseeker_jwt\"",
+            "RESULTS_PAGE_SIZE",
+            "100",
+            "FILTER_DEBOUNCE_MS",
+            "250",
+            "jobGrid",
+            "document",
+            "getElementById",
+            "\"jobGrid\"",
+            "jobCardTemplate",
+            "\"jobCardTemplate\"",
+            "jobsStatus",
+            "\"jobsStatus\"",
+            "jobsCount",
+            "\"jobsCount\"",
+            "jobMapElement",
+            "\"jobMap\"",
+            "jobMapStatus",
+            "\"jobMapStatus\"",
+            "jobTypeFilter",
+            "\"jobTypeFilter\"",
+            "locationFilter",
+            "\"locationFilter\"",
+            "salaryMinFilter",
+            "\"salaryMinFilter\"",
+            "salaryMaxFilter",
+            "\"salaryMaxFilter\"",
+            "renderedJobs",
+            "activeRequestId",
+            "0",
+            "filterDebounceId",
+            "null",
+            "mapInstance",
+            "markerLayer",
+            "mapUpdateToken",
+            "initializeMap",
+            "setStatus",
+            "setMapStatus",
+            "formatSalary",
+            "normalizeText",
+            "hasValidLocation",
+            "parseNumberFilter",
+            "getFilterState",
+            "validateFilterState",
+            "buildJobsUrl",
+            "formatJobTypeLabel",
+            "updateJobTypeFilterOptions",
+            "escapeHtml",
+            "getToken",
+            "saveJob",
+            "buildPopupHtml",
+            "getJobCoordinates",
+            "updateMap",
+            "renderJobs",
+            "fetchJobsPage",
+            "fetchAllJobs",
+            "loadJobs",
+            "scheduleLoadJobs",
+            "forEach",
+            "<anonymous>"
+          ]
+        },
+        "operators": {
+          "distinct": 13,
+          "total": 104,
+          "identifiers": [
+            "var",
+            "=",
+            "||",
+            ".",
+            ":?",
+            "===",
+            "()",
+            "[]",
+            "if",
+            "! (prefix)",
+            "return",
+            "function",
+            ","
+          ]
+        }
+      },
+      "params": 0,
+      "sloc": {
+        "logical": 49,
+        "physical": 507
+      },
+      "errors": [],
+      "lineEnd": 507,
+      "lineStart": 1,
+      "name": "<anonymous>"
+    },
+    {
+      "cyclomatic": 3,
+      "cyclomaticDensity": 60,
+      "halstead": {
+        "bugs": 0.047,
+        "difficulty": 6.364,
+        "effort": 902.22,
+        "length": 34,
+        "time": 50.123,
+        "vocabulary": 18,
+        "volume": 141.777,
+        "operands": {
+          "distinct": 11,
+          "total": 20,
+          "identifiers": [
+            "message",
+            "isError",
+            "isLoading",
+            "jobsStatus",
+            "textContent",
+            "\"\"",
+            "classList",
+            "toggle",
+            "\"is-error\"",
+            "Boolean",
+            "\"is-loading\""
+          ]
+        },
+        "operators": {
+          "distinct": 7,
+          "total": 14,
+          "identifiers": [
+            "if",
+            "! (prefix)",
+            "return",
+            "=",
+            ".",
+            "||",
+            "()"
+          ]
+        }
+      },
+      "params": 3,
+      "sloc": {
+        "logical": 5,
+        "physical": 9
+      },
+      "errors": [],
+      "lineEnd": 39,
+      "lineStart": 31,
+      "name": "setStatus"
+    },
+    {
+      "cyclomatic": 3,
+      "cyclomaticDensity": 75,
+      "halstead": {
+        "bugs": 0.031,
+        "difficulty": 5.056,
+        "effort": 465.111,
+        "length": 23,
+        "time": 25.84,
+        "vocabulary": 16,
+        "volume": 92,
+        "operands": {
+          "distinct": 9,
+          "total": 13,
+          "identifiers": [
+            "message",
+            "isError",
+            "jobMapStatus",
+            "textContent",
+            "\"\"",
+            "classList",
+            "toggle",
+            "\"is-error\"",
+            "Boolean"
+          ]
+        },
+        "operators": {
+          "distinct": 7,
+          "total": 10,
+          "identifiers": [
+            "if",
+            "! (prefix)",
+            "return",
+            "=",
+            ".",
+            "||",
+            "()"
+          ]
+        }
+      },
+      "params": 2,
+      "sloc": {
+        "logical": 4,
+        "physical": 8
+      },
+      "errors": [],
+      "lineEnd": 48,
+      "lineStart": 41,
+      "name": "setMapStatus"
+    },
+    {
+      "cyclomatic": 5,
+      "cyclomaticDensity": 45.455,
+      "halstead": {
+        "bugs": 0.088,
+        "difficulty": 9.538,
+        "effort": 2513.757,
+        "length": 60,
+        "time": 139.653,
+        "vocabulary": 21,
+        "volume": 263.539,
+        "operands": {
+          "distinct": 13,
+          "total": 31,
+          "identifiers": [
+            "salaryMin",
+            "salaryMax",
+            "min",
+            "Number",
+            "max",
+            "hasMin",
+            "isFinite",
+            "hasMax",
+            "\" - \"",
+            "\" EUR / month\"",
+            "\"From \"",
+            "\"Up to \"",
+            "\"Not specified\""
+          ]
+        },
+        "operators": {
+          "distinct": 8,
+          "total": 29,
+          "identifiers": [
+            "var",
+            "=",
+            "()",
+            ".",
+            "if",
+            "&&",
+            "return",
+            "+"
+          ]
+        }
+      },
+      "params": 2,
+      "sloc": {
+        "logical": 11,
+        "physical": 20
+      },
+      "errors": [],
+      "lineEnd": 69,
+      "lineStart": 50,
+      "name": "formatSalary"
+    },
+    {
+      "cyclomatic": 2,
+      "cyclomaticDensity": 200,
+      "halstead": {
+        "bugs": 0.01,
+        "difficulty": 2.5,
+        "effort": 75,
+        "length": 10,
+        "time": 4.167,
+        "vocabulary": 8,
+        "volume": 30,
+        "operands": {
+          "distinct": 4,
+          "total": 5,
+          "identifiers": [
+            "value",
+            "String",
+            "\"\"",
+            "trim"
+          ]
+        },
+        "operators": {
+          "distinct": 4,
+          "total": 5,
+          "identifiers": [
+            "return",
+            "()",
+            ".",
+            "||"
+          ]
+        }
+      },
+      "params": 1,
+      "sloc": {
+        "logical": 1,
+        "physical": 3
+      },
+      "errors": [],
+      "lineEnd": 73,
+      "lineStart": 71,
+      "name": "normalizeText"
+    },
+    {
+      "cyclomatic": 2,
+      "cyclomaticDensity": 200,
+      "halstead": {
+        "bugs": 0.014,
+        "difficulty": 3.5,
+        "effort": 151.148,
+        "length": 13,
+        "time": 8.397,
+        "vocabulary": 10,
+        "volume": 43.185,
+        "operands": {
+          "distinct": 5,
+          "total": 7,
+          "identifiers": [
+            "job",
+            "normalizeText",
+            "location",
+            "length",
+            "0"
+          ]
+        },
+        "operators": {
+          "distinct": 5,
+          "total": 6,
+          "identifiers": [
+            "return",
+            ">",
+            ".",
+            "()",
+            "&&"
+          ]
+        }
+      },
+      "params": 1,
+      "sloc": {
+        "logical": 1,
+        "physical": 3
+      },
+      "errors": [],
+      "lineEnd": 77,
+      "lineStart": 75,
+      "name": "hasValidLocation"
+    },
+    {
+      "cyclomatic": 4,
+      "cyclomaticDensity": 57.143,
+      "halstead": {
+        "bugs": 0.045,
+        "difficulty": 8.5,
+        "effort": 1156,
+        "length": 34,
+        "time": 64.222,
+        "vocabulary": 16,
+        "volume": 136,
+        "operands": {
+          "distinct": 8,
+          "total": 17,
+          "identifiers": [
+            "input",
+            "null",
+            "rawValue",
+            "normalizeText",
+            "value",
+            "parsedValue",
+            "Number",
+            "isFinite"
+          ]
+        },
+        "operators": {
+          "distinct": 8,
+          "total": 17,
+          "identifiers": [
+            "if",
+            "! (prefix)",
+            "return",
+            "var",
+            "=",
+            "()",
+            ".",
+            ":?"
+          ]
+        }
+      },
+      "params": 1,
+      "sloc": {
+        "logical": 7,
+        "physical": 13
+      },
+      "errors": [],
+      "lineEnd": 91,
+      "lineStart": 79,
+      "name": "parseNumberFilter"
+    },
+    {
+      "cyclomatic": 3,
+      "cyclomaticDensity": 60,
+      "halstead": {
+        "bugs": 0.041,
+        "difficulty": 4.364,
+        "effort": 535.086,
+        "length": 30,
+        "time": 29.727,
+        "vocabulary": 17,
+        "volume": 122.624,
+        "operands": {
+          "distinct": 11,
+          "total": 16,
+          "identifiers": [
+            "jobType",
+            "normalizeText",
+            "jobTypeFilter",
+            "value",
+            "location",
+            "locationFilter",
+            "salaryMin",
+            "parseNumberFilter",
+            "salaryMinFilter",
+            "salaryMax",
+            "salaryMaxFilter"
+          ]
+        },
+        "operators": {
+          "distinct": 6,
+          "total": 14,
+          "identifiers": [
+            "return",
+            "{}",
+            ":",
+            "()",
+            "&&",
+            "."
+          ]
+        }
+      },
+      "params": 0,
+      "sloc": {
+        "logical": 5,
+        "physical": 8
+      },
+      "errors": [],
+      "lineEnd": 100,
+      "lineStart": 93,
+      "name": "getFilterState"
+    },
+    {
+      "cyclomatic": 4,
+      "cyclomaticDensity": 133.333,
+      "halstead": {
+        "bugs": 0.03,
+        "difficulty": 6.5,
+        "effort": 582.556,
+        "length": 25,
+        "time": 32.364,
+        "vocabulary": 12,
+        "volume": 89.624,
+        "operands": {
+          "distinct": 6,
+          "total": 13,
+          "identifiers": [
+            "filterState",
+            "salaryMin",
+            "null",
+            "salaryMax",
+            "\"Minimum salary cannot be greater than maximum salary.\"",
+            "\"\""
+          ]
+        },
+        "operators": {
+          "distinct": 6,
+          "total": 12,
+          "identifiers": [
+            "if",
+            "&&",
+            "!==",
+            ".",
+            ">",
+            "return"
+          ]
+        }
+      },
+      "params": 1,
+      "sloc": {
+        "logical": 3,
+        "physical": 11
+      },
+      "errors": [],
+      "lineEnd": 112,
+      "lineStart": 102,
+      "name": "validateFilterState"
+    },
+    {
+      "cyclomatic": 5,
+      "cyclomaticDensity": 41.667,
+      "halstead": {
+        "bugs": 0.144,
+        "difficulty": 10.714,
+        "effort": 4626.497,
+        "length": 88,
+        "time": 257.028,
+        "vocabulary": 30,
+        "volume": 431.806,
+        "operands": {
+          "distinct": 21,
+          "total": 50,
+          "identifiers": [
+            "filterState",
+            "page",
+            "params",
+            "URLSearchParams",
+            "set",
+            "\"page\"",
+            "String",
+            "\"pageSize\"",
+            "RESULTS_PAGE_SIZE",
+            "jobType",
+            "\"jobType\"",
+            "location",
+            "\"location\"",
+            "salaryMin",
+            "null",
+            "\"salaryMin\"",
+            "salaryMax",
+            "\"salaryMax\"",
+            "API_BASE_URL",
+            "\"/api/jobs?\"",
+            "toString"
+          ]
+        },
+        "operators": {
+          "distinct": 9,
+          "total": 38,
+          "identifiers": [
+            "var",
+            "=",
+            "new",
+            "()",
+            ".",
+            "if",
+            "!==",
+            "return",
+            "+"
+          ]
+        }
+      },
+      "params": 2,
+      "sloc": {
+        "logical": 12,
+        "physical": 23
+      },
+      "errors": [],
+      "lineEnd": 136,
+      "lineStart": 114,
+      "name": "buildJobsUrl"
+    },
+    {
+      "cyclomatic": 1,
+      "cyclomaticDensity": 100,
+      "halstead": {
+        "bugs": 0.028,
+        "difficulty": 2.2,
+        "effort": 184.276,
+        "length": 22,
+        "time": 10.238,
+        "vocabulary": 14,
+        "volume": 83.762,
+        "operands": {
+          "distinct": 10,
+          "total": 11,
+          "identifiers": [
+            "jobType",
+            "String",
+            "split",
+            "/[-_\\s]+/",
+            "filter",
+            "Boolean",
+            "map",
+            "<anonymous>",
+            "join",
+            "\" \""
+          ]
+        },
+        "operators": {
+          "distinct": 4,
+          "total": 11,
+          "identifiers": [
+            "return",
+            "()",
+            ".",
+            "function"
+          ]
+        }
+      },
+      "params": 1,
+      "sloc": {
+        "logical": 1,
+        "physical": 9
+      },
+      "errors": [],
+      "lineEnd": 146,
+      "lineStart": 138,
+      "name": "formatJobTypeLabel"
+    },
+    {
+      "cyclomatic": 1,
+      "cyclomaticDensity": 100,
+      "halstead": {
+        "bugs": 0.022,
+        "difficulty": 2.571,
+        "effort": 169.018,
+        "length": 19,
+        "time": 9.39,
+        "vocabulary": 11,
+        "volume": 65.729,
+        "operands": {
+          "distinct": 7,
+          "total": 9,
+          "identifiers": [
+            "part",
+            "charAt",
+            "0",
+            "toUpperCase",
+            "slice",
+            "1",
+            "toLowerCase"
+          ]
+        },
+        "operators": {
+          "distinct": 4,
+          "total": 10,
+          "identifiers": [
+            "return",
+            "+",
+            "()",
+            "."
+          ]
+        }
+      },
+      "params": 1,
+      "sloc": {
+        "logical": 1,
+        "physical": 3
+      },
+      "errors": [],
+      "lineEnd": 144,
+      "lineStart": 142,
+      "name": "<anonymous>"
+    },
+    {
+      "cyclomatic": 4,
+      "cyclomaticDensity": 25,
+      "halstead": {
+        "bugs": 0.164,
+        "difficulty": 11.75,
+        "effort": 5770.929,
+        "length": 95,
+        "time": 320.607,
+        "vocabulary": 36,
+        "volume": 491.143,
+        "operands": {
+          "distinct": 24,
+          "total": 47,
+          "identifiers": [
+            "jobs",
+            "jobTypeFilter",
+            "currentValue",
+            "normalizeText",
+            "value",
+            "distinctTypes",
+            "seenTypes",
+            "forEach",
+            "<anonymous>",
+            "toLowerCase",
+            "unshift",
+            "innerHTML",
+            "\"\"",
+            "allOption",
+            "document",
+            "createElement",
+            "\"option\"",
+            "textContent",
+            "\"All types\"",
+            "appendChild",
+            "sort",
+            "disabled",
+            "length",
+            "0"
+          ]
+        },
+        "operators": {
+          "distinct": 12,
+          "total": 48,
+          "identifiers": [
+            "if",
+            "! (prefix)",
+            "return",
+            "var",
+            "=",
+            "()",
+            ".",
+            "[]",
+            "{}",
+            "function",
+            "&&",
+            "==="
+          ]
+        }
+      },
+      "params": 1,
+      "sloc": {
+        "logical": 16,
+        "physical": 44
+      },
+      "errors": [],
+      "lineEnd": 191,
+      "lineStart": 148,
+      "name": "updateJobTypeFilterOptions"
+    },
+    {
+      "cyclomatic": 3,
+      "cyclomaticDensity": 50,
+      "halstead": {
+        "bugs": 0.047,
+        "difficulty": 8.5,
+        "effort": 1205.108,
+        "length": 34,
+        "time": 66.95,
+        "vocabulary": 18,
+        "volume": 141.777,
+        "operands": {
+          "distinct": 9,
+          "total": 17,
+          "identifiers": [
+            "job",
+            "jobType",
+            "normalizeText",
+            "normalizedKey",
+            "toLowerCase",
+            "seenTypes",
+            "true",
+            "distinctTypes",
+            "push"
+          ]
+        },
+        "operators": {
+          "distinct": 9,
+          "total": 17,
+          "identifiers": [
+            "var",
+            "=",
+            "()",
+            ".",
+            "if",
+            "||",
+            "! (prefix)",
+            "[]",
+            "return"
+          ]
+        }
+      },
+      "params": 1,
+      "sloc": {
+        "logical": 6,
+        "physical": 11
+      },
+      "errors": [],
+      "lineEnd": 167,
+      "lineStart": 157,
+      "name": "<anonymous>"
+    },
+    {
+      "cyclomatic": 1,
+      "cyclomaticDensity": 100,
+      "halstead": {
+        "bugs": 0.007,
+        "difficulty": 2.5,
+        "effort": 51.699,
+        "length": 8,
+        "time": 2.872,
+        "vocabulary": 6,
+        "volume": 20.68,
+        "operands": {
+          "distinct": 3,
+          "total": 5,
+          "identifiers": [
+            "left",
+            "right",
+            "localeCompare"
+          ]
+        },
+        "operators": {
+          "distinct": 3,
+          "total": 3,
+          "identifiers": [
+            "return",
+            "()",
+            "."
+          ]
+        }
+      },
+      "params": 2,
+      "sloc": {
+        "logical": 1,
+        "physical": 3
+      },
+      "errors": [],
+      "lineEnd": 182,
+      "lineStart": 180,
+      "name": "<anonymous>"
+    },
+    {
+      "cyclomatic": 1,
+      "cyclomaticDensity": 25,
+      "halstead": {
+        "bugs": 0.033,
+        "difficulty": 3,
+        "effort": 296.974,
+        "length": 26,
+        "time": 16.499,
+        "vocabulary": 14,
+        "volume": 98.991,
+        "operands": {
+          "distinct": 10,
+          "total": 15,
+          "identifiers": [
+            "jobType",
+            "option",
+            "document",
+            "createElement",
+            "\"option\"",
+            "value",
+            "textContent",
+            "formatJobTypeLabel",
+            "jobTypeFilter",
+            "appendChild"
+          ]
+        },
+        "operators": {
+          "distinct": 4,
+          "total": 11,
+          "identifiers": [
+            "var",
+            "=",
+            "()",
+            "."
+          ]
+        }
+      },
+      "params": 1,
+      "sloc": {
+        "logical": 4,
+        "physical": 6
+      },
+      "errors": [],
+      "lineEnd": 187,
+      "lineStart": 182,
+      "name": "<anonymous>"
+    },
+    {
+      "cyclomatic": 2,
+      "cyclomaticDensity": 200,
+      "halstead": {
+        "bugs": 0.044,
+        "difficulty": 2.714,
+        "effort": 362.188,
+        "length": 32,
+        "time": 20.122,
+        "vocabulary": 18,
+        "volume": 133.438,
+        "operands": {
+          "distinct": 14,
+          "total": 19,
+          "identifiers": [
+            "value",
+            "String",
+            "\"\"",
+            "replace",
+            "/&/g",
+            "\"&amp;\"",
+            "/</g",
+            "\"&lt;\"",
+            "/>/g",
+            "\"&gt;\"",
+            "/\\\"/g",
+            "\"&quot;\"",
+            "/'/g",
+            "\"&#39;\""
+          ]
+        },
+        "operators": {
+          "distinct": 4,
+          "total": 13,
+          "identifiers": [
+            "return",
+            "()",
+            ".",
+            "||"
+          ]
+        }
+      },
+      "params": 1,
+      "sloc": {
+        "logical": 1,
+        "physical": 8
+      },
+      "errors": [],
+      "lineEnd": 200,
+      "lineStart": 193,
+      "name": "escapeHtml"
+    },
+    {
+      "cyclomatic": 1,
+      "cyclomaticDensity": 100,
+      "halstead": {
+        "bugs": 0.005,
+        "difficulty": 1.5,
+        "effort": 23.265,
+        "length": 6,
+        "time": 1.292,
+        "vocabulary": 6,
+        "volume": 15.51,
+        "operands": {
+          "distinct": 3,
+          "total": 3,
+          "identifiers": [
+            "localStorage",
+            "getItem",
+            "TOKEN_STORAGE_KEY"
+          ]
+        },
+        "operators": {
+          "distinct": 3,
+          "total": 3,
+          "identifiers": [
+            "return",
+            "()",
+            "."
+          ]
+        }
+      },
+      "params": 0,
+      "sloc": {
+        "logical": 1,
+        "physical": 3
+      },
+      "errors": [],
+      "lineEnd": 204,
+      "lineStart": 202,
+      "name": "getToken"
+    },
+    {
+      "cyclomatic": 5,
+      "cyclomaticDensity": 27.778,
+      "halstead": {
+        "bugs": 0.155,
+        "difficulty": 11.638,
+        "effort": 5400.602,
+        "length": 85,
+        "time": 300.033,
+        "vocabulary": 44,
+        "volume": 464.052,
+        "operands": {
+          "distinct": 29,
+          "total": 45,
+          "identifiers": [
+            "jobId",
+            "token",
+            "getToken",
+            "setStatus",
+            "\"You must be logged in to save jobs.\"",
+            "true",
+            "false",
+            "response",
+            "fetch",
+            "API_BASE_URL",
+            "\"/api/saved-jobs\"",
+            "method",
+            "\"POST\"",
+            "headers",
+            "\"Content-Type\"",
+            "\"application/json\"",
+            "\"Authorization\"",
+            "\"Bearer \"",
+            "body",
+            "JSON",
+            "stringify",
+            "data",
+            "json",
+            "ok",
+            "Error",
+            "error",
+            "\"Failed to save job.\"",
+            "\"Job saved successfully.\"",
+            "message"
+          ]
+        },
+        "operators": {
+          "distinct": 15,
+          "total": 40,
+          "identifiers": [
+            "var",
+            "=",
+            "()",
+            "if",
+            "! (prefix)",
+            "return",
+            "try",
+            "+",
+            "{}",
+            ":",
+            ".",
+            "throw",
+            "new",
+            "||",
+            "catch"
+          ]
+        }
+      },
+      "params": 1,
+      "sloc": {
+        "logical": 18,
+        "physical": 29
+      },
+      "errors": [],
+      "lineEnd": 234,
+      "lineStart": 206,
+      "name": "saveJob"
+    },
+    {
+      "cyclomatic": 4,
+      "cyclomaticDensity": 40,
+      "halstead": {
+        "bugs": 0.118,
+        "difficulty": 8.25,
+        "effort": 2919.844,
+        "length": 69,
+        "time": 162.214,
+        "vocabulary": 35,
+        "volume": 353.921,
+        "operands": {
+          "distinct": 24,
+          "total": 36,
+          "identifiers": [
+            "jobMapElement",
+            "window",
+            "L",
+            "mapInstance",
+            "map",
+            "scrollWheelZoom",
+            "false",
+            "setView",
+            "55.1694",
+            "23.8813",
+            "7",
+            "tileLayer",
+            "\"https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png\"",
+            "subdomains",
+            "\"abcd\"",
+            "maxZoom",
+            "20",
+            "attribution",
+            "\"&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors &copy; <a href=\"https://carto.com/attributions\">CARTO</a>\"",
+            "addTo",
+            "markerLayer",
+            "layerGroup",
+            "setMapStatus",
+            "\"Map is ready.\""
+          ]
+        },
+        "operators": {
+          "distinct": 11,
+          "total": 33,
+          "identifiers": [
+            "if",
+            "||",
+            "! (prefix)",
+            ".",
+            "return",
+            "=",
+            "()",
+            "{}",
+            ":",
+            "[]",
+            ","
+          ]
+        }
+      },
+      "params": 0,
+      "sloc": {
+        "logical": 10,
+        "physical": 18
+      },
+      "errors": [],
+      "lineEnd": 253,
+      "lineStart": 236,
+      "name": "initializeMap"
+    },
+    {
+      "cyclomatic": 5,
+      "cyclomaticDensity": 166.667,
+      "halstead": {
+        "bugs": 0.167,
+        "difficulty": 9.074,
+        "effort": 4538.013,
+        "length": 96,
+        "time": 252.112,
+        "vocabulary": 37,
+        "volume": 500.108,
+        "operands": {
+          "distinct": 27,
+          "total": 49,
+          "identifiers": [
+            "job",
+            "jobUrl",
+            "url",
+            "String",
+            "trim",
+            "\"\"",
+            "\"<article class=\"map-job-card\">\"",
+            "\"<h3 class=\"map-job-title\">\"",
+            "escapeHtml",
+            "title",
+            "\"Untitled role\"",
+            "\"</h3>\"",
+            "\"<p class=\"map-job-meta\"><span class=\"map-job-label\">Company:</span> \"",
+            "company",
+            "\"</p>\"",
+            "\"<p class=\"map-job-meta\"><span class=\"map-job-label\">Location:</span> \"",
+            "location",
+            "\"<p class=\"map-job-meta\"><span class=\"map-job-label\">Salary:</span> \"",
+            "formatSalary",
+            "salaryMin",
+            "salaryMax",
+            "\"<p class=\"map-job-meta\"><span class=\"map-job-label\">Type:</span> \"",
+            "jobType",
+            "\"<a class=\"map-job-link\" href=\"\"",
+            "\"\" target=\"_blank\" rel=\"noopener noreferrer\">Open listing</a>\"",
+            "\"</article>\"",
+            "join"
+          ]
+        },
+        "operators": {
+          "distinct": 10,
+          "total": 47,
+          "identifiers": [
+            "var",
+            "=",
+            ":?",
+            ".",
+            "()",
+            "return",
+            "[]",
+            ",",
+            "+",
+            "||"
+          ]
+        }
+      },
+      "params": 1,
+      "sloc": {
+        "logical": 3,
+        "physical": 14
+      },
+      "errors": [],
+      "lineEnd": 268,
+      "lineStart": 255,
+      "name": "buildPopupHtml"
+    },
+    {
+      "cyclomatic": 7,
+      "cyclomaticDensity": 70,
+      "halstead": {
+        "bugs": 0.107,
+        "difficulty": 14.808,
+        "effort": 4752.49,
+        "length": 70,
+        "time": 264.027,
+        "vocabulary": 24,
+        "volume": 320.947,
+        "operands": {
+          "distinct": 13,
+          "total": 35,
+          "identifiers": [
+            "job",
+            "lat",
+            "Number",
+            "lng",
+            "isFinite",
+            "window",
+            "geocodingService",
+            "geocodeAddress",
+            "\"function\"",
+            "location",
+            "country",
+            "\"Lithuania\"",
+            "null"
+          ]
+        },
+        "operators": {
+          "distinct": 11,
+          "total": 35,
+          "identifiers": [
+            "var",
+            "=",
+            "()",
+            "&&",
+            ".",
+            "if",
+            "return",
+            "{}",
+            ":",
+            "===",
+            "typeof (prefix)"
+          ]
+        }
+      },
+      "params": 1,
+      "sloc": {
+        "logical": 10,
+        "physical": 16
+      },
+      "errors": [],
+      "lineEnd": 285,
+      "lineStart": 270,
+      "name": "getJobCoordinates"
+    },
+    {
+      "cyclomatic": 9,
+      "cyclomaticDensity": 33.333,
+      "halstead": {
+        "bugs": 0.244,
+        "difficulty": 16.2,
+        "effort": 11877.416,
+        "length": 128,
+        "time": 659.856,
+        "vocabulary": 53,
+        "volume": 733.174,
+        "operands": {
+          "distinct": 35,
+          "total": 63,
+          "identifiers": [
+            "jobs",
+            "jobMapElement",
+            "window",
+            "L",
+            "initializeMap",
+            "mapInstance",
+            "markerLayer",
+            "updateToken",
+            "mapUpdateToken",
+            "clearLayers",
+            "length",
+            "0",
+            "setMapStatus",
+            "\"No jobs to plot for the current filters.\"",
+            "false",
+            "\"Updating map...\"",
+            "mappedJobs",
+            "Promise",
+            "all",
+            "map",
+            "<anonymous>",
+            "visibleJobs",
+            "filter",
+            "Boolean",
+            "\"No mappable jobs in the current results.\"",
+            "bounds",
+            "forEach",
+            "1",
+            "setView",
+            "11",
+            "fitBounds",
+            "padding",
+            "30",
+            "maxZoom",
+            "\" mapped jobs shown on the map.\""
+          ]
+        },
+        "operators": {
+          "distinct": 18,
+          "total": 65,
+          "identifiers": [
+            "if",
+            "||",
+            "! (prefix)",
+            ".",
+            "return",
+            "()",
+            "var",
+            "=",
+            "++ (prefix)",
+            "===",
+            "function",
+            "!==",
+            "[]",
+            "else",
+            "{}",
+            ":",
+            ",",
+            "+"
+          ]
+        }
+      },
+      "params": 1,
+      "sloc": {
+        "logical": 27,
+        "physical": 70
+      },
+      "errors": [],
+      "lineEnd": 356,
+      "lineStart": 287,
+      "name": "updateMap"
+    },
+    {
+      "cyclomatic": 2,
+      "cyclomaticDensity": 33.333,
+      "halstead": {
+        "bugs": 0.024,
+        "difficulty": 10,
+        "effort": 716.993,
+        "length": 20,
+        "time": 39.833,
+        "vocabulary": 12,
+        "volume": 71.699,
+        "operands": {
+          "distinct": 4,
+          "total": 10,
+          "identifiers": [
+            "job",
+            "coordinates",
+            "getJobCoordinates",
+            "null"
+          ]
+        },
+        "operators": {
+          "distinct": 8,
+          "total": 10,
+          "identifiers": [
+            "var",
+            "=",
+            "()",
+            "if",
+            "! (prefix)",
+            "return",
+            "{}",
+            ":"
+          ]
+        }
+      },
+      "params": 1,
+      "sloc": {
+        "logical": 6,
+        "physical": 12
+      },
+      "errors": [],
+      "lineEnd": 320,
+      "lineStart": 309,
+      "name": "<anonymous>"
+    },
+    {
+      "cyclomatic": 1,
+      "cyclomaticDensity": 16.667,
+      "halstead": {
+        "bugs": 0.092,
+        "difficulty": 6.889,
+        "effort": 1910.468,
+        "length": 59,
+        "time": 106.137,
+        "vocabulary": 26,
+        "volume": 277.326,
+        "operands": {
+          "distinct": 18,
+          "total": 31,
+          "identifiers": [
+            "entry",
+            "marker",
+            "window",
+            "L",
+            "coordinates",
+            "lat",
+            "lng",
+            "bindPopup",
+            "buildPopupHtml",
+            "job",
+            "maxWidth",
+            "320",
+            "className",
+            "\"job-map-popup\"",
+            "addTo",
+            "markerLayer",
+            "bounds",
+            "push"
+          ]
+        },
+        "operators": {
+          "distinct": 8,
+          "total": 28,
+          "identifiers": [
+            "var",
+            "=",
+            "()",
+            ".",
+            "[]",
+            ",",
+            "{}",
+            ":"
+          ]
+        }
+      },
+      "params": 1,
+      "sloc": {
+        "logical": 6,
+        "physical": 9
+      },
+      "errors": [],
+      "lineEnd": 344,
+      "lineStart": 336,
+      "name": "<anonymous>"
+    },
+    {
+      "cyclomatic": 3,
+      "cyclomaticDensity": 25,
+      "halstead": {
+        "bugs": 0.092,
+        "difficulty": 8.421,
+        "effort": 2331.831,
+        "length": 57,
+        "time": 129.546,
+        "vocabulary": 29,
+        "volume": 276.905,
+        "operands": {
+          "distinct": 19,
+          "total": 32,
+          "identifiers": [
+            "jobGrid",
+            "innerHTML",
+            "\"\"",
+            "jobsCount",
+            "textContent",
+            "renderedJobs",
+            "length",
+            "\" jobs found\"",
+            "0",
+            "setStatus",
+            "\"No jobs match current filters.\"",
+            "false",
+            "updateMap",
+            "fragment",
+            "document",
+            "createDocumentFragment",
+            "forEach",
+            "<anonymous>",
+            "appendChild"
+          ]
+        },
+        "operators": {
+          "distinct": 10,
+          "total": 25,
+          "identifiers": [
+            "=",
+            ".",
+            "if",
+            "+",
+            "===",
+            "()",
+            "[]",
+            "return",
+            "var",
+            "function"
+          ]
+        }
+      },
+      "params": 0,
+      "sloc": {
+        "logical": 12,
+        "physical": 53
+      },
+      "errors": [],
+      "lineEnd": 410,
+      "lineStart": 358,
+      "name": "renderJobs"
+    },
+    {
+      "cyclomatic": 8,
+      "cyclomaticDensity": 47.059,
+      "halstead": {
+        "bugs": 0.192,
+        "difficulty": 6.661,
+        "effort": 3845.377,
+        "length": 110,
+        "time": 213.632,
+        "vocabulary": 38,
+        "volume": 577.272,
+        "operands": {
+          "distinct": 31,
+          "total": 59,
+          "identifiers": [
+            "job",
+            "clone",
+            "jobCardTemplate",
+            "content",
+            "cloneNode",
+            "true",
+            "titleNode",
+            "querySelector",
+            "\".job-title\"",
+            "textContent",
+            "title",
+            "\"Untitled role\"",
+            "companyNode",
+            "\"[data-job=\"company\"]\"",
+            "company",
+            "\"\"",
+            "locationNode",
+            "\"[data-job=\"location\"]\"",
+            "location",
+            "salaryNode",
+            "\"[data-job=\"salary\"]\"",
+            "formatSalary",
+            "salaryMin",
+            "salaryMax",
+            "saveButton",
+            "\"[data-job=\"save-button\"]\"",
+            "addEventListener",
+            "\"click\"",
+            "<anonymous>",
+            "fragment",
+            "appendChild"
+          ]
+        },
+        "operators": {
+          "distinct": 7,
+          "total": 51,
+          "identifiers": [
+            "var",
+            "=",
+            "()",
+            ".",
+            "if",
+            "||",
+            "function"
+          ]
+        }
+      },
+      "params": 1,
+      "sloc": {
+        "logical": 17,
+        "physical": 32
+      },
+      "errors": [],
+      "lineEnd": 406,
+      "lineStart": 375,
+      "name": "<anonymous>"
+    },
+    {
+      "cyclomatic": 1,
+      "cyclomaticDensity": 100,
+      "halstead": {
+        "bugs": 0.004,
+        "difficulty": 1,
+        "effort": 11.61,
+        "length": 5,
+        "time": 0.645,
+        "vocabulary": 5,
+        "volume": 11.61,
+        "operands": {
+          "distinct": 3,
+          "total": 3,
+          "identifiers": [
+            "saveJob",
+            "job",
+            "id"
+          ]
+        },
+        "operators": {
+          "distinct": 2,
+          "total": 2,
+          "identifiers": [
+            "()",
+            "."
+          ]
+        }
+      },
+      "params": 0,
+      "sloc": {
+        "logical": 1,
+        "physical": 3
+      },
+      "errors": [],
+      "lineEnd": 402,
+      "lineStart": 400,
+      "name": "<anonymous>"
+    },
+    {
+      "cyclomatic": 3,
+      "cyclomaticDensity": 60,
+      "halstead": {
+        "bugs": 0.048,
+        "difficulty": 7.727,
+        "effort": 1120.041,
+        "length": 33,
+        "time": 62.224,
+        "vocabulary": 21,
+        "volume": 144.946,
+        "operands": {
+          "distinct": 11,
+          "total": 17,
+          "identifiers": [
+            "filterState",
+            "page",
+            "response",
+            "fetch",
+            "buildJobsUrl",
+            "data",
+            "json",
+            "ok",
+            "Error",
+            "error",
+            "\"Failed to load jobs.\""
+          ]
+        },
+        "operators": {
+          "distinct": 10,
+          "total": 16,
+          "identifiers": [
+            "var",
+            "=",
+            "()",
+            ".",
+            "if",
+            "! (prefix)",
+            "throw",
+            "new",
+            "||",
+            "return"
+          ]
+        }
+      },
+      "params": 2,
+      "sloc": {
+        "logical": 5,
+        "physical": 10
+      },
+      "errors": [],
+      "lineEnd": 421,
+      "lineStart": 412,
+      "name": "fetchJobsPage"
+    },
+    {
+      "cyclomatic": 6,
+      "cyclomaticDensity": 66.667,
+      "halstead": {
+        "bugs": 0.138,
+        "difficulty": 16.875,
+        "effort": 6976.674,
+        "length": 86,
+        "time": 387.593,
+        "vocabulary": 28,
+        "volume": 413.433,
+        "operands": {
+          "distinct": 16,
+          "total": 45,
+          "identifiers": [
+            "filterState",
+            "firstPage",
+            "fetchJobsPage",
+            "1",
+            "jobs",
+            "Array",
+            "isArray",
+            "slice",
+            "totalPages",
+            "pagination",
+            "page",
+            "2",
+            "pageData",
+            "concat",
+            "filter",
+            "hasValidLocation"
+          ]
+        },
+        "operators": {
+          "distinct": 12,
+          "total": 41,
+          "identifiers": [
+            "var",
+            "=",
+            "()",
+            ":?",
+            ".",
+            "[]",
+            "&&",
+            "for",
+            "<=",
+            "+=",
+            "if",
+            "return"
+          ]
+        }
+      },
+      "params": 1,
+      "sloc": {
+        "logical": 9,
+        "physical": 14
+      },
+      "errors": [],
+      "lineEnd": 436,
+      "lineStart": 423,
+      "name": "fetchAllJobs"
+    },
+    {
+      "cyclomatic": 7,
+      "cyclomaticDensity": 23.333,
+      "halstead": {
+        "bugs": 0.188,
+        "difficulty": 11.226,
+        "effort": 6335.077,
+        "length": 104,
+        "time": 351.949,
+        "vocabulary": 43,
+        "volume": 564.332,
+        "operands": {
+          "distinct": 31,
+          "total": 58,
+          "identifiers": [
+            "filterState",
+            "getFilterState",
+            "validationError",
+            "validateFilterState",
+            "renderedJobs",
+            "renderJobs",
+            "setStatus",
+            "true",
+            "false",
+            "activeRequestId",
+            "1",
+            "requestId",
+            "\"Loading jobs...\"",
+            "setMapStatus",
+            "\"Loading map data...\"",
+            "jobs",
+            "fetchAllJobs",
+            "updateJobTypeFilterOptions",
+            "error",
+            "jobGrid",
+            "innerHTML",
+            "\"\"",
+            "mapUpdateToken",
+            "markerLayer",
+            "clearLayers",
+            "jobsCount",
+            "textContent",
+            "\"0 jobs found\"",
+            "message",
+            "\"Failed to load jobs.\"",
+            "\"Map data could not be loaded.\""
+          ]
+        },
+        "operators": {
+          "distinct": 12,
+          "total": 46,
+          "identifiers": [
+            "var",
+            "=",
+            "()",
+            "if",
+            "[]",
+            "return",
+            "+=",
+            "try",
+            "!==",
+            "catch",
+            ".",
+            "||"
+          ]
+        }
+      },
+      "params": 0,
+      "sloc": {
+        "logical": 30,
+        "physical": 48
+      },
+      "errors": [],
+      "lineEnd": 485,
+      "lineStart": 438,
+      "name": "loadJobs"
+    },
+    {
+      "cyclomatic": 2,
+      "cyclomaticDensity": 66.667,
+      "halstead": {
+        "bugs": 0.018,
+        "difficulty": 3.75,
+        "effort": 207.566,
+        "length": 16,
+        "time": 11.531,
+        "vocabulary": 11,
+        "volume": 55.351,
+        "operands": {
+          "distinct": 6,
+          "total": 9,
+          "identifiers": [
+            "filterDebounceId",
+            "window",
+            "clearTimeout",
+            "setTimeout",
+            "<anonymous>",
+            "FILTER_DEBOUNCE_MS"
+          ]
+        },
+        "operators": {
+          "distinct": 5,
+          "total": 7,
+          "identifiers": [
+            "if",
+            "()",
+            ".",
+            "=",
+            "function"
+          ]
+        }
+      },
+      "params": 0,
+      "sloc": {
+        "logical": 3,
+        "physical": 9
+      },
+      "errors": [],
+      "lineEnd": 495,
+      "lineStart": 487,
+      "name": "scheduleLoadJobs"
+    },
+    {
+      "cyclomatic": 1,
+      "cyclomaticDensity": 100,
+      "halstead": {
+        "bugs": 0.001,
+        "difficulty": 0.5,
+        "effort": 1,
+        "length": 2,
+        "time": 0.056,
+        "vocabulary": 2,
+        "volume": 2,
+        "operands": {
+          "distinct": 1,
+          "total": 1,
+          "identifiers": [
+            "loadJobs"
+          ]
+        },
+        "operators": {
+          "distinct": 1,
+          "total": 1,
+          "identifiers": [
+            "()"
+          ]
+        }
+      },
+      "params": 0,
+      "sloc": {
+        "logical": 1,
+        "physical": 3
+      },
+      "errors": [],
+      "lineEnd": 494,
+      "lineStart": 492,
+      "name": "<anonymous>"
+    },
+    {
+      "cyclomatic": 2,
+      "cyclomaticDensity": 50,
+      "halstead": {
+        "bugs": 0.019,
+        "difficulty": 5,
+        "effort": 282.364,
+        "length": 17,
+        "time": 15.687,
+        "vocabulary": 10,
+        "volume": 56.473,
+        "operands": {
+          "distinct": 5,
+          "total": 10,
+          "identifiers": [
+            "filter",
+            "addEventListener",
+            "\"input\"",
+            "scheduleLoadJobs",
+            "\"change\""
+          ]
+        },
+        "operators": {
+          "distinct": 5,
+          "total": 7,
+          "identifiers": [
+            "if",
+            "! (prefix)",
+            "return",
+            "()",
+            "."
+          ]
+        }
+      },
+      "params": 1,
+      "sloc": {
+        "logical": 4,
+        "physical": 8
+      },
+      "errors": [],
+      "lineEnd": 504,
+      "lineStart": 497,
+      "name": "<anonymous>"
+    }
+  ],
+  "methodAverage": {
+    "cyclomatic": 3.412,
+    "cyclomaticDensity": 73.803,
+    "halstead": {
+      "bugs": 0.083,
+      "difficulty": 7.037,
+      "effort": 2484.626,
+      "length": 50.559,
+      "time": 138.035,
+      "vocabulary": 22.647,
+      "volume": 250.357,
+      "operands": {
+        "distinct": 14.971,
+        "total": 26.471
+      },
+      "operators": {
+        "distinct": 7.676,
+        "total": 24.088
+      }
+    },
+    "params": 0.941,
+    "sloc": {
+      "logical": 8.559,
+      "physical": 30.588
+    }
+  }
+}

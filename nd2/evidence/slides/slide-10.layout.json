@@ -1,0 +1,22 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/tf34vy","index":9,"layout":{"id":"ly/8z6hcny1","name":"Blank"},"backgroundColor":"rgba(23,27,32,1)","position":{"left":0,"top":0,"width":1280,"height":720}},
+"elements":[
+{"id":"sh/kfml0j6h","kind":"shape","position":{"left":15,"top":0,"width":1.6,"height":200},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/lgv29o72","kind":"shape","position":{"left":9,"top":194,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/yd43y9or","kind":"shape","position":{"left":30,"top":0,"width":1.6,"height":150},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/jedk7epc","kind":"shape","position":{"left":24,"top":144,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/wr2lwj6l","kind":"shape","position":{"left":45,"top":0,"width":1.6,"height":105},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/xsb25476","kind":"shape","position":{"left":39,"top":99,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/2xsjipg7","kind":"shape","position":{"left":16,"top":500,"width":1.6,"height":220},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/3ylkruhs","kind":"shape","position":{"left":10,"top":494,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/oju1kzyd","kind":"shape","position":{"left":33,"top":565,"width":1.6,"height":155},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/pk32t4fy","kind":"shape","position":{"left":27,"top":559,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/qlcjm9gj","kind":"shape","position":{"left":1260,"top":0,"width":1.6,"height":170},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/bmlkvex4","kind":"shape","position":{"left":1254,"top":164,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/cnu1ozy9","kind":"shape","position":{"left":1240,"top":540,"width":1.6,"height":180},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/do32x4fu","kind":"shape","position":{"left":1234,"top":534,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/ypw3q9gf","kind":"textbox","name":"Title","position":{"left":120,"top":72,"width":1050,"height":66},"text":"Sudėtingumas nepasislėpė helperyje","style":{"fontSize":42.67,"typeface":"Arial","color":"#FFFFFF","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"tb/obad07yl","kind":"table","position":{"left":120,"top":220,"width":1040,"height":230},"text":"Sritis\tCC max\tCC suma\tCognitive max\tCognitive suma\nloadJobs prieš\t13\t13\t15\t15\nloadJobs + fetchAllJobs po\t8\t14\t9\t15","rows":3,"cols":5},
+{"id":"sh/9k7mp8z2","kind":"textbox","name":"Qualification","position":{"left":125,"top":592,"width":1035,"height":48},"text":"CC suma padidėjo dėl papildomos funkcijos bazinio kelio. Cognitive suma nepasikeitė.","style":{"fontSize":24,"typeface":"Arial","color":"#BDECF5","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/8jy5w3ih","kind":"textbox","name":"Source","position":{"left":120,"top":660,"width":1000,"height":30},"text":"Šaltinis: metrics.json, selectedFunctions ir functions","style":{"fontSize":14.67,"typeface":"Arial","color":"#ADB7C0","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/nip4nyhc","kind":"textbox","name":"Page","position":{"left":1160,"top":660,"width":40,"height":30},"text":"10","style":{"fontSize":16,"typeface":"Arial","color":"#ADB7C0","alignment":"left"},"geometry":"rect","lineWidth":0}
+]}

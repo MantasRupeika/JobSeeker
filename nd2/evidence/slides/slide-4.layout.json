@@ -1,0 +1,22 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/z7ni90","index":3,"layout":{"id":"ly/8z6hcny1","name":"Blank"},"backgroundColor":"rgba(23,27,32,1)","position":{"left":0,"top":0,"width":1280,"height":720}},
+"elements":[
+{"id":"sh/yp4zmlkz","kind":"shape","position":{"left":15,"top":0,"width":1.6,"height":200},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/jad0vq1k","kind":"shape","position":{"left":9,"top":194,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/kbmhov25","kind":"shape","position":{"left":30,"top":0,"width":1.6,"height":150},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/lcvix0jq","kind":"shape","position":{"left":24,"top":144,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/il8jyp0j","kind":"shape","position":{"left":45,"top":0,"width":1.6,"height":105},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/36h07u1o","kind":"shape","position":{"left":39,"top":99,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/r2d0bat8","kind":"shape","position":{"left":16,"top":500,"width":1.6,"height":220},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/q14zipsn","kind":"shape","position":{"left":10,"top":494,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/d4vidkby","kind":"shape","position":{"left":33,"top":565,"width":1.6,"height":155},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/c3m1kfad","kind":"shape","position":{"left":27,"top":559,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/3yt07atw","kind":"shape","position":{"left":1260,"top":0,"width":1.6,"height":170},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/2xkze5sb","kind":"shape","position":{"left":1254,"top":164,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/p0vi9kb2","kind":"shape","position":{"left":1240,"top":540,"width":1.6,"height":180},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/4zmhgfah","kind":"shape","position":{"left":1234,"top":534,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/fat03qt0","kind":"textbox","name":"Title","position":{"left":120,"top":72,"width":1050,"height":66},"text":"Versijų atsekamumas","style":{"fontSize":42.67,"typeface":"Arial","color":"#FFFFFF","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"tb/9svuls7y","kind":"table","position":{"left":120,"top":220,"width":1040,"height":280},"text":"Versija\tCommit SHA pradžia\tPaskirtis\nOriginalas\t595514c643c0\tVietinio develop pradinis kodas\nPrieš\tc9d328a08c4b\tTestai ir įrankiai prieš programos pakeitimus\nPo\tfcc0a2c172bf\tKetvirtas refaktoringas, visi testai praeina","rows":4,"cols":3},
+{"id":"sh/k3ypo7m1","kind":"textbox","name":"Qualification","position":{"left":125,"top":592,"width":1035,"height":48},"text":"Šaka nd2/individual-refactoring. Atskiros nd2-before ir nd2-after worktree kopijos. Jokio remote push.","style":{"fontSize":24,"typeface":"Arial","color":"#BDECF5","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/l476xcnm","kind":"textbox","name":"Source","position":{"left":120,"top":660,"width":1000,"height":30},"text":"Šaltinis: Git log, nd2/evidence/history.txt","style":{"fontSize":14.67,"typeface":"Arial","color":"#ADB7C0","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/y1wnmx4v","kind":"textbox","name":"Page","position":{"left":1160,"top":660,"width":40,"height":30},"text":"4","style":{"fontSize":16,"typeface":"Arial","color":"#ADB7C0","alignment":"left"},"geometry":"rect","lineWidth":0}
+]}

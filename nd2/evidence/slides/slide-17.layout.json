@@ -1,0 +1,22 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/wocsrw","index":16,"layout":{"id":"ly/8z6hcny1","name":"Blank"},"backgroundColor":"rgba(23,27,32,1)","position":{"left":0,"top":0,"width":1280,"height":720}},
+"elements":[
+{"id":"sh/fqpkv2l4","kind":"shape","position":{"left":15,"top":0,"width":1.6,"height":200},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/upwjmx4j","kind":"shape","position":{"left":9,"top":194,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/ton2ts3e","kind":"shape","position":{"left":30,"top":0,"width":1.6,"height":150},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/sne1knmt","kind":"shape","position":{"left":24,"top":144,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/7m5kril8","kind":"shape","position":{"left":45,"top":0,"width":1.6,"height":105},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/61wjid4n","kind":"shape","position":{"left":39,"top":99,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/dkr25w3i","kind":"shape","position":{"left":16,"top":500,"width":1.6,"height":220},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/cjilwrmx","kind":"shape","position":{"left":10,"top":494,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/krm10nih","kind":"shape","position":{"left":33,"top":565,"width":1.6,"height":155},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/lsvi9sz2","kind":"shape","position":{"left":27,"top":559,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/yp4jyd0b","kind":"shape","position":{"left":1260,"top":0,"width":1.6,"height":170},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/zqd07ihw","kind":"shape","position":{"left":1254,"top":164,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/8fm147id","kind":"shape","position":{"left":1240,"top":540,"width":1.6,"height":180},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/9gf2dczy","kind":"shape","position":{"left":1234,"top":534,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/mt4j2x0n","kind":"textbox","name":"Title","position":{"left":120,"top":72,"width":1050,"height":66},"text":"Statinės analizės radiniai","style":{"fontSize":42.67,"typeface":"Arial","color":"#FFFFFF","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"tb/ozmtw3qp","kind":"table","position":{"left":120,"top":220,"width":1040,"height":340},"text":"Taisyklė\tPrieš\tPo\nmax-lines-per-function\t5\t3\nsonarjs/cognitive-complexity\t4\t0\ncomplexity\t2\t0\nsonarjs/no-collapsible-if\t2\t2\nIš viso\t13\t5","rows":6,"cols":3},
+{"id":"sh/wj6187ip","kind":"textbox","name":"Qualification","position":{"left":125,"top":592,"width":1035,"height":48},"text":"Matavimo slenkstis 0 nėra radinys. Kokybės slenksčiai: CC >15, Cognitive >10, funkcija >40 eilučių.","style":{"fontSize":24,"typeface":"Arial","color":"#BDECF5","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/hkf2hcza","kind":"textbox","name":"Source","position":{"left":120,"top":660,"width":1000,"height":30},"text":"Šaltinis: measure.cjs staticRules ir before/after/metrics.json","style":{"fontSize":14.67,"typeface":"Arial","color":"#ADB7C0","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/rq1cna5o","kind":"textbox","name":"Page","position":{"left":1160,"top":660,"width":40,"height":30},"text":"17","style":{"fontSize":16,"typeface":"Arial","color":"#ADB7C0","alignment":"left"},"geometry":"rect","lineWidth":0}
+]}

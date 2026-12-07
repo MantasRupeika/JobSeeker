@@ -1,0 +1,20 @@
+{
+  "source": "read_thread, user-facing messages only",
+  "threadId": "01a251d7-d6fe-76c0-b7a7-ea4a7cc9af9e",
+  "title": "Atlikti PSK ND2 refaktoringą",
+  "page": 1,
+  "messages": [
+    {
+      "type": "agentMessage",
+      "id": "msg_0b1f15c6a8291893016b1704aeb6ac87d28b55b0774ca5a508",
+      "text": "Tikro puslapio patikra praėjo abiem versijoms: prisijungimas, filtravimas, skelbimo išsaugojimas, CV sukūrimas, sąrašo gavimas, atnaujinimas ir ištrynimas. Patikrintas elgesys sutapo.\n\nDemonstracijoje matomas ir esamas išorinio žemėlapio apribojimas: žymekliai rodomi, bet CARTO fonas pateikia „API key required“. Tai vienoda abiejose versijose. Ataskaitoje šį apribojimą nurodysiu atskirai, kad galėtum tiksliai paaiškinti, kas patikrinta.\n",
+      "phase": "commentary"
+    },
+    {
+      "type": "agentMessage",
+      "id": "msg_0b1f15c6a8291893016b1706645be087d2b09c55693fde74b1",
+      "text": "Parengiau išsamų lietuvišką gynimo vadovą: jame yra tikslūs SHA, PowerShell komandos abiem versijoms matuoti, kiekvieno pakeitimo paaiškinimas, metrikų ribos ir galimi dėstytojo klausimai. Atskiroje rezultatų ataskaitoje pateikiau visas funkcijas ir visus statinės analizės radinius.\n\nDabar baigiu 25 skaidrių pristatymą ir tikrinu jo vaizdą. Taip pat paruošiu vietinį Git istorijos paketą, kad keturis commit ir pradinę versiją galėtum perduoti nepaskelbęs jų GitHub.\n",
+      "phase": "commentary"
+    }
+  ]
+}

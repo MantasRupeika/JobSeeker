@@ -1,0 +1,212 @@
+{
+  "methodAggregate": {
+    "cyclomatic": 26,
+    "cyclomaticDensity": 59.091,
+    "halstead": {
+      "bugs": 0.482,
+      "difficulty": 30.079,
+      "effort": 43495.102,
+      "length": 249,
+      "time": 2416.395,
+      "vocabulary": 56,
+      "volume": 1446.031,
+      "operands": {
+        "distinct": 38,
+        "total": 127,
+        "identifiers": [
+          "EMAIL_REGEX",
+          "/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/",
+          "PHONE_REGEX",
+          "/^\\+?[\\d\\s\\-().]{7,20}$/",
+          "MAX_NAME_LENGTH",
+          "100",
+          "MAX_TEXT_LENGTH",
+          "5000",
+          "validateCvInput",
+          "name",
+          "email",
+          "phone",
+          "experience",
+          "education",
+          "skills",
+          "errors",
+          "\"string\"",
+          "trim",
+          "\"\"",
+          "push",
+          "\"name yra privalomas\"",
+          "length",
+          "name negali būti ilgesnis nei ",
+          " simbolių",
+          "null",
+          "test",
+          "\"email formatas neteisingas\"",
+          "\"phone formatas neteisingas (pvz. +370 600 00000)\"",
+          "Array",
+          "isArray",
+          "\"experience turi būti tekstas arba masyvas\"",
+          "experience negali viršyti ",
+          "\"education turi būti tekstas arba masyvas\"",
+          "education negali viršyti ",
+          "\"skills turi būti tekstas arba masyvas\"",
+          "skills negali viršyti ",
+          "module",
+          "exports"
+        ]
+      },
+      "operators": {
+        "distinct": 18,
+        "total": 122,
+        "identifiers": [
+          "const",
+          "=",
+          "function",
+          "{}",
+          "[]",
+          "if",
+          "else",
+          "||",
+          "! (prefix)",
+          "!==",
+          "typeof (prefix)",
+          "===",
+          "()",
+          ".",
+          ">",
+          "!=",
+          "&&",
+          "return"
+        ]
+      }
+    },
+    "params": 1,
+    "sloc": {
+      "logical": 44,
+      "physical": 61
+    }
+  },
+  "settings": {
+    "commonjs": false,
+    "forin": false,
+    "logicalor": true,
+    "switchcase": true,
+    "trycatch": false,
+    "newmi": false
+  },
+  "classes": [],
+  "dependencies": [],
+  "errors": [],
+  "lineEnd": 61,
+  "lineStart": 1,
+  "maintainability": 75.591,
+  "methods": [
+    {
+      "cyclomatic": 26,
+      "cyclomaticDensity": 70.27,
+      "halstead": {
+        "bugs": 0.417,
+        "difficulty": 31.258,
+        "effort": 39104.826,
+        "length": 224,
+        "time": 2172.49,
+        "vocabulary": 48,
+        "volume": 1251.032,
+        "operands": {
+          "distinct": 31,
+          "total": 114,
+          "identifiers": [
+            "name",
+            "email",
+            "phone",
+            "experience",
+            "education",
+            "skills",
+            "errors",
+            "\"string\"",
+            "trim",
+            "\"\"",
+            "push",
+            "\"name yra privalomas\"",
+            "length",
+            "MAX_NAME_LENGTH",
+            "name negali būti ilgesnis nei ",
+            " simbolių",
+            "null",
+            "EMAIL_REGEX",
+            "test",
+            "\"email formatas neteisingas\"",
+            "PHONE_REGEX",
+            "\"phone formatas neteisingas (pvz. +370 600 00000)\"",
+            "Array",
+            "isArray",
+            "\"experience turi būti tekstas arba masyvas\"",
+            "MAX_TEXT_LENGTH",
+            "experience negali viršyti ",
+            "\"education turi būti tekstas arba masyvas\"",
+            "education negali viršyti ",
+            "\"skills turi būti tekstas arba masyvas\"",
+            "skills negali viršyti "
+          ]
+        },
+        "operators": {
+          "distinct": 17,
+          "total": 110,
+          "identifiers": [
+            "{}",
+            "const",
+            "=",
+            "[]",
+            "if",
+            "else",
+            "||",
+            "! (prefix)",
+            "!==",
+            "typeof (prefix)",
+            "===",
+            "()",
+            ".",
+            ">",
+            "!=",
+            "&&",
+            "return"
+          ]
+        }
+      },
+      "params": 1,
+      "sloc": {
+        "logical": 37,
+        "physical": 53
+      },
+      "errors": [],
+      "lineEnd": 58,
+      "lineStart": 6,
+      "name": "validateCvInput"
+    }
+  ],
+  "methodAverage": {
+    "cyclomatic": 26,
+    "cyclomaticDensity": 70.27,
+    "halstead": {
+      "bugs": 0.417,
+      "difficulty": 31.258,
+      "effort": 39104.826,
+      "length": 224,
+      "time": 2172.49,
+      "vocabulary": 48,
+      "volume": 1251.032,
+      "operands": {
+        "distinct": 31,
+        "total": 114
+      },
+      "operators": {
+        "distinct": 17,
+        "total": 110
+      }
+    },
+    "params": 1,
+    "sloc": {
+      "logical": 37,
+      "physical": 53
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{"schema":"openai.presentation.layout/v5","unit":"px","slide":{"id":"sl/p1okwb","index":14,"layout":{"id":"ly/8z6hcny1","name":"Blank"},"backgroundColor":"rgba(23,27,32,1)","position":{"left":0,"top":0,"width":1280,"height":720}},
+"elements":[
+{"id":"sh/a9kjudsb","kind":"shape","position":{"left":15,"top":0,"width":1.6,"height":200},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/rits7q1s","kind":"shape","position":{"left":9,"top":194,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/qhkrylk7","kind":"shape","position":{"left":30,"top":0,"width":1.6,"height":150},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/dkba90jy","kind":"shape","position":{"left":24,"top":144,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/sj290v2d","kind":"shape","position":{"left":45,"top":0,"width":1.6,"height":105},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/3u9s3q1g","kind":"shape","position":{"left":39,"top":99,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/it0rulkb","kind":"shape","position":{"left":16,"top":500,"width":1.6,"height":220},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/5gba5gjm","kind":"shape","position":{"left":10,"top":494,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/4v29wv21","kind":"shape","position":{"left":33,"top":565,"width":1.6,"height":155},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/nqdsfa10","kind":"shape","position":{"left":27,"top":559,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/2p4b65kf","kind":"shape","position":{"left":1260,"top":0,"width":1.6,"height":170},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/kvep07ix","kind":"shape","position":{"left":1254,"top":164,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/lw76tczi","kind":"shape","position":{"left":1240,"top":540,"width":1.6,"height":180},"geometry":"rect","fillColor":"#63CDE3","lineWidth":0},
+{"id":"sh/ytw7yx0r","kind":"shape","position":{"left":1234,"top":534,"width":13,"height":13},"geometry":"ellipse","fillColor":"#171B20","lineColor":"#82FFFF","lineWidth":1.5},
+{"id":"sh/ju5or21c","kind":"textbox","name":"Title","position":{"left":120,"top":72,"width":1050,"height":66},"text":"Cognitive sudėtingumo palyginimas","style":{"fontSize":42.67,"typeface":"Arial","color":"#FFFFFF","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"tb/vuhkfet0","kind":"table","position":{"left":120,"top":220,"width":1040,"height":340},"text":"Failas\tMax prieš\tMax po\tSuma prieš\tSuma po\njob-search.js\t15\t9\t69\t69\nroutes/jobs.js\t24\t10\t24\t26\nvalidation/cv.js\t26\t8\t26\t13\nroutes/cv.js\t11\t8\t27\t21\nVisi keturi failai\t26\t10\t146\t129","rows":6,"cols":5},
+{"id":"sh/t07qxcze","kind":"textbox","name":"Qualification","position":{"left":125,"top":592,"width":1035,"height":48},"text":"jobs failo suma 24 / 26. Frontend failo suma 69 / 69.","style":{"fontSize":24,"typeface":"Arial","color":"#BDECF5","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/6xg72h03","kind":"textbox","name":"Source","position":{"left":120,"top":660,"width":1000,"height":30},"text":"Šaltinis: nd2/evidence/before ir after, metrics.json","style":{"fontSize":14.67,"typeface":"Arial","color":"#ADB7C0","alignment":"left"},"geometry":"rect","lineWidth":0},
+{"id":"sh/7ypovmh8","kind":"textbox","name":"Page","position":{"left":1160,"top":660,"width":40,"height":30},"text":"15","style":{"fontSize":16,"typeface":"Arial","color":"#ADB7C0","alignment":"left"},"geometry":"rect","lineWidth":0}
+]}

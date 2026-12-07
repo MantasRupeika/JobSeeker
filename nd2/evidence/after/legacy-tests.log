@@ -1,0 +1,16 @@
+PASS backend/tests/frontend/job-search.test.js
+PASS backend/tests/routes/cv.test.js
+PASS backend/tests/routes/jobs.test.js
+PASS backend/tests/routes/auth.test.js
+PASS backend/tests/routes/saved-jobs.test.js
+PASS backend/tests/middleware/auth.test.js
+PASS backend/tests/validation/cv.test.js
+PASS backend/tests/frontend/geocoding-service.test.js
+PASS backend/tests/frontend/job-search-map-popup.test.js
+PASS backend/tests/frontend/job-search-coordinates.test.js
+
+Test Suites: 10 passed, 10 total
+Tests:       107 passed, 107 total
+Snapshots:   0 total
+Time:        3.102 s, estimated 4 s
+Test results written to: nd2\runs\after\legacy-tests.json

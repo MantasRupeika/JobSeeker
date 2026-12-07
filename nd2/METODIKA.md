@@ -26,3 +26,11 @@ Vienetų testai sumažina regresijos riziką, bet neįrodo matematinio visos pro
 Iš projekto šaknies: `node nd2/verify.cjs before` (ar kitas aiškus etiketės vardas). Skriptas išsaugo pilnus testų išrašus, Jest JSON, HTML/LCOV/JSON padengimą, metrikų JSON/Markdown, žalius MI duomenis ir komandas `nd2/runs/<etiketė>`. Klaidos stabdo vykdymą. Oficialūs before/after rezultatai kopijuojami į versijuojamą `nd2/evidence`, o pakartotiniams bandymams naudojamas ignoruojamas `runs`.
 
 Fiksuotų versijų metodo šaltiniai: https://eslint.org/docs/latest/rules/complexity, https://github.com/SonarSource/SonarJS, https://github.com/the-simian/es6-plato ir įdiegtas šių paketų kodas. CC = 1 + sprendimų taškai yra mokomasis orientyras: konkrečius &&, ||, ?:, catch ir numatytųjų parametrų atvejus apibrėžia pasirinktas įrankis.
+
+## Galutinio paaiškinimo patikslinimas
+
+„MI /171“ reiškia pirminį variklio indeksą su viršutine riba 171. Su `newmi:false` jis teoriškai gali būti neigiamas (variklis neapriboja ties nuliu). Visos šio palyginimo reikšmės teigiamos, todėl patikslinimas skaičių nekeičia. 0–100 perskaičiavimas šiuose rezultatuose yra tiesinis.
+
+Galutinė programos versija: `fcc0a2c172bfc0f5ade980bcbe9397ca9aa6aa0c` (`nd2-after`). 124 nauji ir 107 esami testai praėjo abiem versijoms ir po kiekvieno pakeitimo. `evidence/replay` bei `evidence/steps` išsaugo pakartotinius matavimus iš konkrečių commit worktree. Vėlesni dokumentų commit nekeičia palyginamos programos versijos.
+
+`demo.cjs` naudoja atskirą paleidimo aplinkos DB injekciją per Node require cache, todėl produkcijos database.js nereikėjo testavimo pakeitimų. Tikri serveriai naudoja atskiras sintetines DB, tikrą auth ir migracijas. Smoke patikroje CV CRUD vykdomas per HTTP, darbo paieška ir išsaugojimas tikrinami tikroje naršyklėje. CARTO fonas abiem versijoms rodė API rakto reikalavimą, Leaflet ir žymekliai užsikrovė. Tai dokumentuota, bet šiame refaktoringe netaisyta.
