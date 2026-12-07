@@ -1,0 +1,9 @@
+
+Algorithm : SHA256
+Hash      : 10E5021F96F02FB2046DC0BC9BA319989C488CB039AE53C146FD72045B8B4CC2
+Path      : C:\Users\manta\Documents\ChatGPT\Studijos\JobSeeker\nd2\sources\2 Namų Darbas.html
+
+Algorithm : SHA256
+Hash      : C87E0E25B2CE8D51AD6EA3F8A6C268B318FFB3A599766F62AC65AD437A6FF171
+Path      : C:\Users\manta\Documents\ChatGPT\Studijos\JobSeeker\nd2\sources\PSK ND1.pptx
+

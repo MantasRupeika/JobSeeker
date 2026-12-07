@@ -1,0 +1,8 @@
+node_modules/
+**/node_modules/
+nd2/runs/
+nd2/build/
+nd2/demo-data/
+backend/data/*.db*
+*.log
+.env

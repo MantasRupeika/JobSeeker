@@ -1,0 +1,32 @@
+{
+  "name": "jobseeker-nd2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Isolated, pinned ND2 characterization and measurement tools; backend manifest unchanged",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": "24.22.3"
+  },
+  "scripts": {
+    "test": "jest --config nd2/jest.config.cjs --runInBand",
+    "test:legacy": "jest --config nd2/jest.legacy.cjs --runInBand",
+    "measure": "node nd2/measure.cjs",
+    "verify": "node nd2/verify.cjs"
+  },
+  "devDependencies": {
+    "@babel/parser": "7.29.0",
+    "bcrypt": "5.1.1",
+    "dotenv": "16.4.5",
+    "es6-plato": "1.2.3",
+    "eslint": "9.39.1",
+    "eslint-plugin-sonarjs": "3.0.5",
+    "express": "5.0.1",
+    "istanbul-lib-coverage": "3.2.2",
+    "istanbul-lib-instrument": "6.0.3",
+    "jest": "29.7.0",
+    "jsdom": "26.0.0",
+    "jsonwebtoken": "9.0.2",
+    "supertest": "7.0.0",
+    "typescript": "5.9.3"
+  }
+}

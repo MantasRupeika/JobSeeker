@@ -1,0 +1,42 @@
+commit 595514c643c05a474a13f5c04ce3ba447c140ca4
+Author:     mantas <mantasrupeika@gmail.com>
+AuthorDate: Sun Apr 19 23:43:33 2026 +0300
+Commit:     mantas <mantasrupeika@gmail.com>
+CommitDate: Sun Apr 19 23:43:33 2026 +0300
+
+    Added DoD
+
+commit 2eacebe13dd4c17fdd51abf827471d62b5a13f37
+Author:     Danielius Butrimovičius <danielius.butrimovicius@stud.vilniustech.lt>
+AuthorDate: Sun Apr 19 23:02:10 2026 +0300
+Commit:     Danielius Butrimovičius <danielius.butrimovicius@stud.vilniustech.lt>
+CommitDate: Sun Apr 19 23:02:10 2026 +0300
+
+    KAN-125-fix-cv-saving
+
+commit f8669d444b15d8e0799bec7ece653934dbfea752
+Author:     Arminas Pelėda <arminas.peleda@gmail.com>
+AuthorDate: Sun Apr 19 22:09:49 2026 +0300
+Commit:     Arminas Pelėda <arminas.peleda@gmail.com>
+CommitDate: Sun Apr 19 22:09:49 2026 +0300
+
+    KAN-124 : fix JWT auth and add route protection
+
+commit 7cfa62b4ef1fa74934267e1bcb293d0e1eea3473
+Merge: a852758 4436df9
+Author:     Banana_Jesus <danielius.butrimovicius@stud.vilniustech.lt>
+AuthorDate: Sat Apr 18 11:13:38 2026 +0300
+Commit:     GitHub <noreply@github.com>
+CommitDate: Sat Apr 18 11:13:38 2026 +0300
+
+    Merge pull request #20 from MantasRupeika/bug/KAN-121-filtravimo-nuo-iki-taisymas
+    
+    KAN-121 fix filter from to
+
+commit 4436df9738378f35ab274955508c4abd5d651f67
+Author:     Danielius Butrimovičius <danielius.butrimovicius@stud.vilniustech.lt>
+AuthorDate: Sat Apr 18 11:08:02 2026 +0300
+Commit:     Danielius Butrimovičius <danielius.butrimovicius@stud.vilniustech.lt>
+CommitDate: Sat Apr 18 11:08:02 2026 +0300
+
+    KAN-121 fix filter from to

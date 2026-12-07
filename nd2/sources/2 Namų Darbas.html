@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2 namų darbas - Kodo kokybės metrikų gerinimas</title>
+  <style>
+    :root {
+      --text: #1f2933;
+      --muted: #5b6776;
+      --rule: #d8dee6;
+      --accent: #1f5f8b;
+      --paper: #ffffff;
+      --bg: #eef2f6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 11.5pt;
+      line-height: 1.45;
+    }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 16px auto;
+      padding: 18mm 20mm;
+      background: var(--paper);
+      box-shadow: 0 8px 30px rgba(31, 41, 51, 0.16);
+      break-after: page;
+    }
+
+    .sheet:last-child {
+      break-after: auto;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 1.2;
+      font-family: Cambria, Georgia, "Times New Roman", serif;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      font-size: 22pt;
+      font-weight: 700;
+    }
+
+    h2 {
+      margin-top: 20px;
+      margin-bottom: 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--rule);
+      color: var(--accent);
+      font-size: 15pt;
+    }
+
+    .subtitle {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 16pt;
+      font-weight: 600;
+    }
+
+    .cover {
+      display: flex;
+      min-height: 297mm;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .assignment-label {
+      margin-bottom: 18px;
+      color: var(--accent);
+      font-size: 16pt;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .cover h1 {
+      max-width: 150mm;
+      margin-bottom: 28px;
+      font-size: 28pt;
+    }
+
+    .lecturer {
+      color: var(--muted);
+      font-size: 13pt;
+    }
+
+    ol {
+      margin: 6px 0 0 22px;
+      padding: 0;
+    }
+
+    li {
+      margin: 0 0 9px;
+      padding-left: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    p {
+      margin: 0 0 10px;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 8px;
+      border-collapse: collapse;
+      font-size: 10.8pt;
+    }
+
+    th, td {
+      padding: 7px 8px;
+      border: 1px solid var(--rule);
+      vertical-align: top;
+    }
+
+    th {
+      background: #f3f6f9;
+      text-align: left;
+    }
+
+    td.points {
+      width: 74px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .note {
+      margin-top: 12px;
+      color: var(--muted);
+    }
+
+    a {
+      color: #0f5f9f;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    @page {
+      size: A4;
+      margin: 18mm 20mm;
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      .sheet {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="sheet cover" id="titulinis">
+      <p class="assignment-label">2 namų darbas</p>
+      <h1>Kodo kokybės metrikų gerinimas taikant kodo pertvarkymą</h1>
+      <p class="lecturer">Dėstytojas: dr. Justas Kazanavičius</p>
+    </section>
+
+    <section class="sheet toc-page" id="turinys">
+      <h2>Turinys</h2>
+      <ol class="toc-list">
+        <li><a href="#tikslai">Tikslai</a></li>
+        <li><a href="#ai-naudojimo-gaires">AI naudojimo gairės</a></li>
+        <li><a href="#uzduotys">Užduotys</a></li>
+        <li><a href="#ataskaita">Ataskaitos ir pristatymo reikalavimai</a></li>
+        <li><a href="#vertinimas">Vertinimas</a></li>
+        <li><a href="#literatura">Literatūra</a></li>
+      </ol>
+    </section>
+
+    <section class="sheet" id="tikslai-page">
+      <h2 id="tikslai">Tikslai</h2>
+      <ol>
+        <li>Taikyti kodo pertvarkymą remiantis pirmame darbe atlikta kodo kokybės analize: metrikų rezultatais, prižiūrimumo rodikliais, cohesion / coupling įvertinimu, statinės kodo analizės radiniais ir kodo peržiūros pasiūlymais.</li>
+        <li>Pagerinti pasirinktos programų sistemos kodo kokybę nekeičiant jos funkcionalumo.</li>
+        <li>Išmokti pagrįsti kodo pertvarkymo sprendimus, palyginti kodo kokybės būklę prieš ir po pertvarkymo bei įvertinti, ar atlikti pakeitimai realiai pagerino kodo skaitomumą, testuojamumą, prižiūrimumą ir struktūrą.</li>
+      </ol>
+    </section>
+
+    <section class="sheet" id="ai-naudojimo-gaires">
+      <h2>AI naudojimo gairės</h2>
+      <p>Dirbtinio intelekto įrankius galima naudoti kaip pagalbinę priemonę: kodo supratimui, refaktoringo idėjoms, testavimo idėjoms, metrikų interpretacijai, statinės analizės radinių paaiškinimui ir ataskaitos teksto redagavimui. AI negali būti laikomas galutiniu metrikų, klaidų, testų ar kodo kokybės vertinimo šaltiniu. Visi AI pateikti teiginiai apie kodą, metrikas, klaidas ar siūlomus pakeitimus turi būti patikrinti naudojant pasirinktus įrankius, programos kodą, testus arba studentų pačių atliktą analizę.</p>
+      <p>Jeigu darbe buvo naudoti AI įrankiai, studentai turi išsaugoti AI susirašinėjimus ir, jei prašoma, pateikti juos dėstytojui. Ataskaitoje turi būti trumpai nurodyta, kokie AI įrankiai buvo naudoti, kokiu tikslu jie buvo naudoti ir kaip buvo patikrinti AI pateikti atsakymai. Studentai atsako už visų darbe pateiktų rezultatų teisingumą ir turi gebėti juos paaiškinti gynimo / pristatymo metu.</p>
+    </section>
+
+        <section class="sheet" id="uzduotys-page">
+      <h2 id="uzduotys">Užduotys</h2>
+      <ol>
+        <li>Remiantis pirmame darbe atlikta kodo kokybės analize, pasirinkti bent 4 kodo vietas, kurias būtų tikslinga pertvarkyti šiame darbe. Pasirinkimą pagrįsti pirmo darbo rezultatais: sudėtingumo metrikomis, prižiūrimumo rodikliu, cohesion / coupling analize, statinės analizės radiniais arba kodo peržiūros pasiūlymais. Kiekvienai pasirinktai vietai trumpai nurodyti, kokia problema pastebėta ir kokio pagerinimo siekiama.</li>
+        <li>Visi darbo metu atlikti pakeitimai turi būti saugomi versijų valdymo repozitorijoje. Turi būti aiškiai matoma, kaip kodas, vienetų testai ir refaktorinamos vietos atrodė prieš ir po kodo pertvarkymo. Studentai turi pateikti nuorodą į repozitoriją, nurodyti pradinį commit prieš pertvarkymą ir galutinį commit po pertvarkymo. Prireikus studentai turi gebėti parodyti dėstytojui atliktų pakeitimų istoriją, skirtumus tarp versijų ir testų pakeitimus.</li>
+        <li>Prieš atliekant kodo pertvarkymą, pasirinkti ir užfiksuoti bent 4 kodo kokybės metrikas ar rodiklius, pagal kuriuos bus vertinamas pertvarkymo poveikis. Rekomenduojama remtis pirmame darbe naudotomis metrikomis: cyclomatic complexity, cognitive complexity, maintainability index / rating, cohesion / coupling, statinės analizės radinių skaičiumi arba kitais pasirinkto įrankio pateikiamais rodikliais. Nurodyti pradines pasirinktų metrikų reikšmes ir paaiškinti, kokio pagerėjimo tikimasi po kodo pertvarkymo.</li>
+        <li>Prieš atliekant kodo pertvarkymą, pasirinktas kodo vietas padengti vienetų testais arba papildyti esamus testus. Testai turi patvirtinti dabartinę kodo elgseną, kad po pertvarkymo būtų galima įsitikinti, jog programos funkcionalumas nepasikeitė. Rekomenduojamas pasirinkto pertvarkomo kodo testų padengiamumas - 80-100%, jeigu tai įmanoma pagal pasirinktą technologiją. Pateikti testų vykdymo rezultatą prieš ir po kodo pertvarkymo. Pakomentuoti ciklomatinio sudėtingumo ir kodo testuojamumo ryšį bei paaiškinti, kodėl testai turi būti rašomi arba atnaujinami prieš atliekant kodo pertvarkymą.</li>
+        <li>Atlikti pasirinktų kodo vietų pertvarkymą nekeičiant programos funkcionalumo. Pertvarkymo metu taikyti clean code principus ir bent kelis projektavimo principus, pvz. SOLID, GRASP, DRY, KISS, separation of concerns, high cohesion, low coupling. Kiekvienas komandos narys turi pertvarkyti bent 2 metodus, funkcijas, klases ar modulius, priklausomai nuo pasirinktos programavimo kalbos ir sistemos struktūros. Prie kiekvieno reikšmingo pakeitimo paaiškinti, kokia problema buvo sprendžiama ir kodėl pasirinktas toks pertvarkymo būdas.</li>
+        <li>Po kodo pertvarkymo pakartotinai paleisti vienetų testus, statinės kodo analizės įrankius ir pakartotinai išmatuoti pasirinktas kodo kokybės metrikas. Pateikti rezultatus prieš ir po pertvarkymo bei aiškiai parodyti, kurios reikšmės pagerėjo, kurios nepasikeitė arba pablogėjo.</li>
+        <li>Įvertinti atlikto kodo pertvarkymo poveikį. Paaiškinti, kokios problemos buvo išspręstos, kokie code smells pašalinti, kokie clean code, SOLID / GRASP, cohesion / coupling principai buvo pritaikyti ir kaip tai paveikė kodo skaitomumą, testuojamumą, prižiūrimumą ar struktūrą.</li>
+        <li>Pateikti bendrąsias išvadas apie programos kodo kokybės pokyčius po kodo pertvarkymo. Išvadose nurodyti, kas pagerėjo, kas nepagerėjo arba pagerėjo mažiau nei tikėtasi, ir kokius tolesnius kodo gerinimo darbus būtų tikslinga atlikti ateityje.</li>
+      </ol>
+    </section>
+
+    <section class="sheet" id="ataskaita">
+      <h2>Ataskaitos ir pristatymo reikalavimai</h2>
+      <ol>
+        <li>Darbo ataskaita yra privaloma. Be parengtos ataskaitos darbo gintis negalima.</li>
+        <li>Ataskaitos formatą studentai pasirenka patys: tai gali būti Word dokumentas, PowerPoint pristatymas, Wiki puslapis, PDF ar kitas dėstytojui prieinamas formatas.</li>
+        <li>Ataskaitoje turi būti pateikti pagrindiniai darbo rezultatai: pasirinkta sistema, naudoti įrankiai, gautos metrikos / analizės rezultatai, atlikti pakeitimai, jeigu jie buvo atliekami, ir išvados.</li>
+        <li>Ataskaitoje pateikti rezultatai turi būti suprantami ir susieti su konkrečiomis kodo vietomis, kai tai aktualu. Vien tik nepaaiškintų ekrano nuotraukų ar įrankių išrašų nepakanka.</li>
+        <li>Gynimo / pristatymo metu studentai turi gebėti gyvai parodyti, kaip buvo gauti pagrindiniai darbo rezultatai: kaip buvo paleisti naudoti įrankiai, kaip buvo matuotos metrikos, kaip buvo tikrinami testai arba kaip buvo peržiūrėti atlikti pakeitimai.</li>
+        <li>Jeigu darbe buvo naudoti AI įrankiai, ataskaitoje turi būti trumpai nurodyta, kokie AI įrankiai buvo naudoti ir kokiu tikslu. AI susirašinėjimai turi būti išsaugoti ir prireikus pateikiami dėstytojui.</li>
+      </ol>
+    </section>
+
+    <section class="sheet">
+      <h2 id="vertinimas">Vertinimas</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Kriterijus</th>
+            <th class="points">Balai</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Refaktorinamų kodo vietų pasirinkimas ir pagrindimas pirmo darbo rezultatais</td><td class="points">10</td></tr>
+          <tr><td>Repozitorijos, pradinio ir galutinio commit pateikimas bei pakeitimų atsekamumas</td><td class="points">10</td></tr>
+          <tr><td>Pradinių metrikų / rodiklių pasirinkimas, išmatavimas ir laukiamo pagerėjimo pagrindimas</td><td class="points">10</td></tr>
+          <tr><td>Vienetų testų parengimas arba papildymas prieš kodo pertvarkymą ir testų rezultatų pateikimas</td><td class="points">10</td></tr>
+          <tr><td>Kodo pertvarkymo kokybė, funkcionalumo išsaugojimas ir clean code, SOLID / GRASP principų taikymas</td><td class="points">25</td></tr>
+          <tr><td>Pakartotinis metrikų, statinės analizės ir testų rezultatų palyginimas prieš ir po pertvarkymo</td><td class="points">10</td></tr>
+          <tr><td>Bendrosios išvados apie kodo kokybės pokyčius</td><td class="points">5</td></tr>
+          <tr><td>Pristatymas / gynimas, atliktų pakeitimų demonstravimas, testų paleidimas ir gebėjimas atsakyti į klausimus</td><td class="points">20</td></tr>
+          <tr><th>Iš viso</th><th class="points">100</th></tr>
+        </tbody>
+      </table>
+      <p class="note">Vertinamas ne tik atliktų pakeitimų kiekis, bet ir jų pagrįstumas, poveikis kodo kokybei, gebėjimas palyginti būklę prieš ir po pertvarkymo, gyvai parodyti atliktus pakeitimus bei atsakyti į klausimus. Jeigu darbe buvo naudoti AI įrankiai, vertinamas AI naudojimo gairių laikymasis: susirašinėjimų išsaugojimas, naudojimo tikslo nurodymas ir AI atsakymų patikrinimas.</p>
+    </section>
+
+    <section class="sheet">
+      <h2 id="literatura">Literatūra</h2>
+      <ol>
+        <li>Fowler, M. Refactoring: Improving the Design of Existing Code. Addison-Wesley, 2nd edition, 2018.</li>
+        <li>Fowler, M. Refactoring catalog. <a href="https://refactoring.com/catalog/">https://refactoring.com/catalog/</a></li>
+        <li>Fowler, M. Code Smell. <a href="https://martinfowler.com/bliki/CodeSmell.html">https://martinfowler.com/bliki/CodeSmell.html</a></li>
+        <li>Fowler, M. Technical Debt. <a href="https://martinfowler.com/bliki/TechnicalDebt.html">https://martinfowler.com/bliki/TechnicalDebt.html</a></li>
+        <li>Martin, R. C. Clean Code: A Handbook of Agile Software Craftsmanship. Prentice Hall, 2008.</li>
+        <li>Martin, R. C. Clean Architecture: A Craftsman's Guide to Software Structure and Design. Prentice Hall, 2017.</li>
+        <li>Feathers, M. C. Working Effectively with Legacy Code. Prentice Hall, 2004.</li>
+        <li>Beck, K. Test-Driven Development: By Example. Addison-Wesley, 2002.</li>
+        <li>Meszaros, G. xUnit Test Patterns: Refactoring Test Code. Addison-Wesley, 2007. <a href="https://xunitpatterns.com/">https://xunitpatterns.com/</a></li>
+        <li>Microsoft Learn. Unit testing best practices. <a href="https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices">https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices</a></li>
+        <li>Google Engineering Practices. Code Review Developer Guide. <a href="https://google.github.io/eng-practices/review/">https://google.github.io/eng-practices/review/</a></li>
+        <li>SonarSource. Metric definitions. <a href="https://docs.sonarsource.com/sonarqube-server/latest/user-guide/code-metrics/metrics-definition/">https://docs.sonarsource.com/sonarqube-server/latest/user-guide/code-metrics/metrics-definition/</a></li>
+        <li>SonarSource. Quality gates. <a href="https://docs.sonarsource.com/sonarqube-server/latest/quality-standards-administration/managing-quality-gates/introduction-to-quality-gates/">https://docs.sonarsource.com/sonarqube-server/latest/quality-standards-administration/managing-quality-gates/introduction-to-quality-gates/</a></li>
+        <li>Microsoft Learn. Code metrics values. <a href="https://learn.microsoft.com/en-us/visualstudio/code-quality/code-metrics-values">https://learn.microsoft.com/en-us/visualstudio/code-quality/code-metrics-values</a></li>
+        <li>Chacon, S., Straub, B. Pro Git. Apress, 2nd edition. <a href="https://git-scm.com/book/en/v2">https://git-scm.com/book/en/v2</a></li>
+        <li>Larman, C. Applying UML and Patterns: An Introduction to Object-Oriented Analysis and Design and Iterative Development. Prentice Hall, 3rd edition, 2004.</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>
+
