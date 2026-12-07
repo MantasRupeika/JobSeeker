@@ -420,6 +420,21 @@
     return data;
   }
 
+  async function fetchAllJobs(filterState) {
+    var firstPage = await fetchJobsPage(filterState, 1);
+    var jobs = Array.isArray(firstPage.jobs) ? firstPage.jobs.slice() : [];
+    var totalPages = firstPage.pagination && firstPage.pagination.totalPages ? firstPage.pagination.totalPages : 1;
+
+    for (var page = 2; page <= totalPages; page += 1) {
+      var pageData = await fetchJobsPage(filterState, page);
+      if (Array.isArray(pageData.jobs)) {
+        jobs = jobs.concat(pageData.jobs);
+      }
+    }
+
+    return jobs.filter(hasValidLocation);
+  }
+
   async function loadJobs() {
     var filterState = getFilterState();
     var validationError = validateFilterState(filterState);
@@ -438,18 +453,7 @@
     setMapStatus("Loading map data...", false);
 
     try {
-      var firstPage = await fetchJobsPage(filterState, 1);
-      var jobs = Array.isArray(firstPage.jobs) ? firstPage.jobs.slice() : [];
-      var totalPages = firstPage.pagination && firstPage.pagination.totalPages ? firstPage.pagination.totalPages : 1;
-
-      for (var page = 2; page <= totalPages; page += 1) {
-        var pageData = await fetchJobsPage(filterState, page);
-        if (Array.isArray(pageData.jobs)) {
-          jobs = jobs.concat(pageData.jobs);
-        }
-      }
-
-      jobs = jobs.filter(hasValidLocation);
+      var jobs = await fetchAllJobs(filterState);
 
       if (requestId !== activeRequestId) {
         return;
