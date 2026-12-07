@@ -3,6 +3,18 @@ const PHONE_REGEX = /^\+?[\d\s\-().]{7,20}$/;
 const MAX_NAME_LENGTH = 100;
 const MAX_TEXT_LENGTH = 5000;
 
+function validateTextOrArray(value, field, errors) {
+  if (value == null) {
+    return;
+  }
+
+  if (typeof value !== 'string' && !Array.isArray(value)) {
+    errors.push(`${field} turi būti tekstas arba masyvas`);
+  } else if (typeof value === 'string' && value.length > MAX_TEXT_LENGTH) {
+    errors.push(`${field} negali viršyti ${MAX_TEXT_LENGTH} simbolių`);
+  }
+}
+
 function validateCvInput({ name, email, phone, experience, education, skills }) {
   const errors = [];
 
@@ -27,32 +39,9 @@ function validateCvInput({ name, email, phone, experience, education, skills }) 
     }
   }
 
-  // experience: optional, must be string or array if provided
-  if (experience != null) {
-    if (typeof experience !== 'string' && !Array.isArray(experience)) {
-      errors.push('experience turi būti tekstas arba masyvas');
-    } else if (typeof experience === 'string' && experience.length > MAX_TEXT_LENGTH) {
-      errors.push(`experience negali viršyti ${MAX_TEXT_LENGTH} simbolių`);
-    }
-  }
-
-  // education: optional, must be string or array if provided
-  if (education != null) {
-    if (typeof education !== 'string' && !Array.isArray(education)) {
-      errors.push('education turi būti tekstas arba masyvas');
-    } else if (typeof education === 'string' && education.length > MAX_TEXT_LENGTH) {
-      errors.push(`education negali viršyti ${MAX_TEXT_LENGTH} simbolių`);
-    }
-  }
-
-  // skills: optional, must be string or array if provided
-  if (skills != null) {
-    if (typeof skills !== 'string' && !Array.isArray(skills)) {
-      errors.push('skills turi būti tekstas arba masyvas');
-    } else if (typeof skills === 'string' && skills.length > MAX_TEXT_LENGTH) {
-      errors.push(`skills negali viršyti ${MAX_TEXT_LENGTH} simbolių`);
-    }
-  }
+  validateTextOrArray(experience, 'experience', errors);
+  validateTextOrArray(education, 'education', errors);
+  validateTextOrArray(skills, 'skills', errors);
 
   return errors;
 }
