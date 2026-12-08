@@ -19,6 +19,56 @@ node -p "require('eslint-plugin-sonarjs/package.json').version"`;
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const box=text=>`<div class="command"><button type="button" class="copy">Kopijuoti komandą</button><pre><code>${esc(text)}</code></pre></div>`;
 const table=rows=>'<div class="wide"><table>'+rows.map((r,i)=>'<tr>'+r.map(v=>`<${i?'td':'th'}>${esc(v)}</${i?'td':'th'}>`).join('')+'</tr>').join('')+'</table></div>';
+const explanations={
+ 'backend/validation/cv.js':{
+  commit:'c947a9a3ebdedf67e35f3accfcc8efb73da7c29b',
+  purpose:'Šis failas tikrina vartotojo įvestus CV duomenis ir surenka klaidų pranešimus.',
+  before:'Patirties (experience), išsilavinimo (education) ir įgūdžių (skills) laukams buvo trys beveik vienodi tikrinimo blokai. Visur tikrinome tą pačią taisyklę: pateikta reikšmė turi būti tekstas arba masyvas, o tekstas negali viršyti 5000 simbolių. Šie trys laukai neprivalomi.',
+  after:'Vienodą tikrinimą perkėlėme į validateTextOrArray. Tai pagalbinė funkcija: jai perduodame reikšmę, lauko pavadinimą ir klaidų sąrašą. Ji patikrina vieną lauką. Pagrindinė validateCvInput ją iškviečia tris kartus:',
+  code:"validateTextOrArray(experience, 'experience', errors);\nvalidateTextOrArray(education, 'education', errors);\nvalidateTextOrArray(skills, 'skills', errors);",
+  benefit:'DRY reiškia „nekartok savęs“. Dabar bendra taisyklė parašyta vienoje vietoje. Jeigu ateityje ji keistųsi, nereikėtų taisyti trijų kopijų.',
+  preserved:'Tikrinimo taisyklės, klaidų tekstai ir jų eilės tvarka išliko. Vardo, el. pašto ir telefono patikros išliko. 5000 simbolių riba taikoma tekstui; tai nėra masyvo elementų skaičiaus riba.',
+  metric:'Prieš validateCvInput turėjo CC 26 ir Cognitive 26. Po jos CC 11 ir Cognitive 8, o naujos pagalbinės funkcijos CC 6 ir Cognitive 5. Viso failo suma yra CC 17 ir Cognitive 13. Gynime parodyk abi funkcijas.',
+  defense:'Trims CV laukams kartojome beveik vienodą tikrinimą. Iškėliau jį į bendrą pagalbinę funkciją. Tikrinimo taisyklės ir klaidų pranešimai išliko tokie patys.'
+ },
+ 'backend/routes/cv.js':{
+  commit:'c9c0e634d7c679b07878f9b5b49539fb08b023fc',
+  purpose:'Šis failas apdoroja CV užklausas: GET grąžina sąrašą, POST sukuria CV, PUT pakeičia CV, DELETE jį pašalina.',
+  before:'Gaunant sąrašą, sukuriant CV ir pakeičiant CV buvo atskirai surašomi tie patys atsakymo laukai: id, vardas, el. paštas, telefonas, patirtis, išsilavinimas ir kiti. Ta pati atsakymo formavimo logika kartojosi trijose vietose.',
+  after:'Sukūrėme toCv(cv). Ji iš duomenų bazės įrašo paruošia bendrus CV atsakymo laukus. Taip pat JSON.parse paverčia duomenų bazėje saugotą JSON tekstą atgal į reikšmę. Pavyzdžiui, kuriant CV dabar naudojama:',
+  code:'return res.status(201).json(toCv(cv));',
+  benefit:'Čia taip pat taikome DRY. Bendrus atsakymo laukus paruošia viena funkcija, todėl jų sąrašo nereikia kartoti trijose vietose.',
+  preserved:'GET sąrašo atsakyme updated_at laukas išliko, o POST ir PUT atsakymuose jo ir toliau nėra. PUT ir toliau nekeičia updated_at duomenų bazėje. Šie ankstesnio elgesio skirtumai sąmoningai išlaikyti; refaktoringas jų netaiso. DELETE atsakymas nekeistas.',
+  metric:'Viso failo CC suma sumažėjo nuo 36 iki 31, Cognitive suma – nuo 27 iki 21. Toliau esančios komandos parodo ir naujos toCv funkcijos sudėtingumą.',
+  defense:'CV atsakymo laukus kartojome trijose vietose. Sukūriau bendrą toCv funkciją, kuri paruošia tuos laukus. Išlaikiau ankstesnius atsakymų skirtumus, nes šiame darbe keičiau kodo struktūrą.'
+ },
+ 'frontend/job-search.js':{
+  commit:'313a5384eeb52109847178e3afda95cc810bc443',
+  purpose:'Šis failas valdo darbo skelbimų paieškos puslapį: filtrus, rezultatų gavimą, jų rodymą ir žemėlapio būseną.',
+  before:'loadJobs vienoje vietoje valdė puslapio būseną ir pati rinko skelbimus iš pirmo bei kitų rezultatų puslapių. Joje taip pat buvo paliekami tik tinkamą vietovę turintys skelbimai.',
+  after:'Skelbimų puslapių gavimą ir tą patį vietovės filtravimą perkėlėme į fetchAllJobs(filterState). loadJobs iš jos gauna skelbimus ir toliau valdo įkėlimo pranešimus, rezultatų rodymą bei klaidas. loadJobs viduje dabar yra:',
+  code:'var jobs = await fetchAllJobs(filterState);',
+  benefit:'Atskyrėme atsakomybes. Viena funkcija surenka duomenis, kita koordinuoja paieškos ir puslapio būseną. Tai siejasi su SRP: funkcija turi aiškią užduotį. Kode lengviau rasti duomenų gavimo dalį.',
+  preserved:'Puslapiai ir toliau gaunami nuosekliai, ta pačia tvarka. Tas pats vietovės filtras išliko. Pavėluotų ankstesnių užklausų rezultatų atmetimas, klaidų apdorojimas ir puslapio pranešimai išliko.',
+  metric:'loadJobs CC sumažėjo 13 → 8, Cognitive 15 → 9. Tačiau naujos fetchAllJobs CC yra 6, Cognitive 6. Šių dviejų funkcijų suma po pakeitimo: CC 14, Cognitive 15. Viso failo CC suma 117 → 118, Cognitive suma 69 → 69. Čia pagerėjo atskirų funkcijų aiškumas, o bendras Cognitive nesumažėjo. Dalį logikos perkėlėme į pagalbinę funkciją.',
+  defense:'Iš loadJobs iškėliau skelbimų puslapių gavimą į fetchAllJobs. Dabar viena funkcija rūpinasi gavimu, o kita – paieškos ir puslapio būsenos valdymu. Puslapių gavimo tvarka ir filtravimas išliko. Bendras Cognitive nesumažėjo, nes logika išliko ir buvo atskirta.'
+ },
+ 'backend/routes/jobs.js':{
+  commit:'fcc0a2c172bfc0f5ade980bcbe9397ca9aa6aa0c',
+  purpose:'Šis failas priima darbo skelbimų paieškos užklausą, patikrina filtrus ir iš duomenų bazės grąžina pasirinktą rezultatų puslapį.',
+  before:'Viena didelė GET užklausos funkcija tikrino atlyginimą ir puslapio numerius, sudarė duomenų bazės atrankos sąlygas, vykdė užklausas ir formavo atsakymą.',
+  after:'Išskyrėme tris pagalbines funkcijas. parseSalaryRange tikrina atlyginimo reikšmes ir ribas. buildJobFilters paruošia SQL atrankos sąlygas bei jų parametrus. parsePagination tikrina puslapį ir rezultatų kiekį puslapyje. Pagrindinė GET funkcija jas iškviečia ir naudoja jų rezultatus. Puslapiavimas reiškia rezultatų rodymą dalimis, pavyzdžiui, po 20 skelbimų.',
+  code:'const salary = parseSalaryRange(salaryMin, salaryMax);\n// Patikrinama salary.error; toliau sudaromi filtrai.\nconst { whereClause, params } = buildJobFilters(jobType, location, salary);\nconst pagination = parsePagination(page, pageSize);',
+  benefit:'Atskyrėme skirtingas užduotis ir suteikėme joms prasmingus pavadinimus. Tai siejasi su SRP ir atsakomybių atskyrimu: atlyginimo tikrinimą lengviau rasti atskirai nuo puslapiavimo.',
+  preserved:'SQL atrankos sąlygos, parametrų tvarka, grąžinami laukai, klaidų pranešimai ir tikrinimo eilės tvarka išliko. Numatyta reikšmė ir toliau yra 1 puslapis ir 20 rezultatų; leidžiama 1–100 rezultatų puslapyje.',
+  metric:'Pagrindinės GET funkcijos CC sumažėjo 29 → 4. Tačiau viso failo CC suma padidėjo 30 → 35, Cognitive suma 24 → 26. Naujos funkcijos turi savo bazinį CC, o pagrindinėje funkcijoje atsirado du pagalbinių funkcijų klaidų tikrinimai. Didžiausias vienos funkcijos CC sumažėjo 29 → 12, Cognitive 24 → 10. Struktūra aiškesnė, tačiau negalima sakyti, kad visi rodikliai pagerėjo.',
+  defense:'Viena funkcija atliko daug skirtingų patikrų. Atlyginimo, filtrų ir puslapiavimo logiką išskyriau į atskiras funkcijas. Išlaikiau tas pačias SQL sąlygas, parametrų tvarką ir klaidų pranešimus. Vienos funkcijos sudėtingumas sumažėjo, bet viso failo sumos padidėjo.'
+ }
+};
+function explainChange(file){
+ const e=explanations[file];
+ return `<div class="change-explanation"><p><a href="https://github.com/MantasRupeika/JobSeeker/commit/${e.commit}">GitHub: atverti šio failo pakeitimą prieš / po</a>. Žalia spalva rodo pridėtas eilutes, raudona – pašalintas.</p><p><b>Ką daro failas?</b> ${esc(e.purpose)}</p><p><b>Kaip buvo prieš?</b> ${esc(e.before)}</p><p><b>Ką pakeitėme?</b> ${esc(e.after)}</p><pre><code>${esc(e.code)}</code></pre><p>Tai kodo ištrauka paaiškinimui. Terminale vykdyk žemiau esančias matavimo komandas.</p><p><b>Kodėl taip aiškiau?</b> ${esc(e.benefit)}</p><p><b>Koks elgesys išliko?</b> ${esc(e.preserved)}</p><p><b>Kaip paaiškinti skaičius?</b> ${esc(e.metric)}</p><blockquote><b>Gynime gali sakyti:</b> „${esc(e.defense)}“</blockquote></div>`;
+}
 function functionTable(report,file){
  const f=report.files.find(f=>f.file===file);
  return table([['Funkcijos žyma','Eilutė','CC','Cognitive'],...f.functions.map(fn=>[fn.name,fn.line,fn.cc,fn.cognitive]),['Viso failo suma','',f.allFunctions.ccSum,f.allFunctions.cognitiveSum]]);
@@ -26,8 +76,8 @@ function functionTable(report,file){
 function extension(){
  const sections=files.map(([title,file,scope],i)=>{
   const b=before.files.find(f=>f.file===file),a=after.files.find(f=>f.file===file);
-  return `<section id="vieta-${i+1}"><h3>6.${i+1}. ${title}</h3><p><code>${file}</code>. Komanda matuoja: ${scope}. Visų šio failo funkcijų rezultatai gaunami automatiškai.</p><h4>PRIEŠ (before)</h4>${box(command('nd2-before',file))}<h4>PO (after)</h4>${box(command('nd2-after',file))}${table([['Viso failo rodiklis','Prieš','Po'],['CC maksimumas',b.allFunctions.ccMax,a.allFunctions.ccMax],['CC suma',b.allFunctions.ccSum,a.allFunctions.ccSum],['Cognitive maksimumas',b.allFunctions.cognitiveMax,a.allFunctions.cognitiveMax],['Cognitive suma',b.allFunctions.cognitiveSum,a.allFunctions.cognitiveSum]])}<details><summary>Visų šio failo funkcijų skaičiai: ką turiu pamatyti?</summary><p>Eilutė nurodo funkcijos vietą atitinkamoje Git versijoje. Bevardžių funkcijų žymos, pvz., get ar map, išvedamos pagal jų iškvietimo vietą. ESLint tekste jos gali vadintis Arrow function arba Function. Cognitive0 gali neturėti atskiros įspėjimo eilutės.</p><h4>Prieš</h4>${functionTable(before,file)}<h4>Po</h4>${functionTable(after,file)}</details></section>`;
- }).join('');
+  return `<section id="vieta-${i+1}"><h3>6.${i+1}. ${title}</h3><p><code>${file}</code>. Komanda matuoja: ${scope}. Visų šio failo funkcijų rezultatai gaunami automatiškai.</p>${explainChange(file)}<h4>PRIEŠ (before)</h4>${box(command('nd2-before',file))}<h4>PO (after)</h4>${box(command('nd2-after',file))}${table([['Viso failo rodiklis','Prieš','Po'],['CC maksimumas',b.allFunctions.ccMax,a.allFunctions.ccMax],['CC suma',b.allFunctions.ccSum,a.allFunctions.ccSum],['Cognitive maksimumas',b.allFunctions.cognitiveMax,a.allFunctions.cognitiveMax],['Cognitive suma',b.allFunctions.cognitiveSum,a.allFunctions.cognitiveSum]])}<details><summary>Visų šio failo funkcijų skaičiai: ką turiu pamatyti?</summary><p>Eilutė nurodo funkcijos vietą atitinkamoje Git versijoje. Bevardžių funkcijų žymos, pvz., get ar map, išvedamos pagal jų iškvietimo vietą. ESLint tekste jos gali vadintis Arrow function arba Function. Cognitive0 gali neturėti atskiros įspėjimo eilutės.</p><h4>Prieš</h4>${functionTable(before,file)}<h4>Po</h4>${functionTable(after,file)}</details></section>`;
+ }).join('')+'<p><b>Kaip pagrįsti, kad testuojamas elgesys išliko?</b> „Prieš refaktoringą užfiksavome dabartinį elgesį testais. Po pakeitimų tie patys 124 nauji ir 107 jau buvę testai praėjo. Taip patikrinome, kad testuojami scenarijai veikia kaip anksčiau.“ Išsaugoti rezultatai yra įrodymų failuose; kaip pačiam paleisti testus, žiūrėk 7 skyriuje. Sėkmingi testai patikrina pasirinktus scenarijus ir neįrodo visų įmanomų įvesčių.</p>';
  const focus=command('nd2-after','frontend/job-search.js')+' | Select-String -Pattern "loadJobs|fetchAllJobs" -Context 0,1';
  const glossary=terms.map(([name,lt,meaning])=>`<details class="term"><summary>${esc(name)} – ${esc(lt)}</summary><p>${esc(meaning)}</p></details>`).join('');
  const verification=String.raw`$env:NODE_PATH = Join-Path (Get-Location) 'node_modules'
